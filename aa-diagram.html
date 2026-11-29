@@ -643,856 +643,2630 @@
 // Exact verified dataset from Artificial Analysis
 // Point markers: circles scaled by reasoning level (low = 2.2, medium = 3.5, high = 4.8, xhigh = 6.1, max = 7.5)
 const DATA = [
-  // ================= CLAUDE =================
-  {
-    vendor: "Claude", model: "Opus 5.5", level: "low", shape: "circle",
-    ii: 34.8, so: 47.5, ei: 43.2,
-    costII: 0.976, costSO: 0.558, costEI: 0.678,
-    timeII: 3.0, timeSO: 2, timeEI: 2.2,
-    tokII: 19.1, tokSO: 12.4, tokEI: 13.9,
-    mult: { api: 1, "20": 42.00, "100": 41.00, "200": 44.00 },
-    color: "#c2593f", darkColor: "#f87171"
-  },
-  {
-    vendor: "Claude", model: "Opus 5.5", level: "medium", shape: "square",
-    ii: 48.2, so: 56, ei: 53.7,
-    costII: 2.451, costSO: 1.585, costEI: 1.824,
-    timeII: 6.8, timeSO: 4.7, timeEI: 5.2,
-    tokII: 43.8, tokSO: 30.6, tokEI: 33.8,
-    mult: { api: 1, "20": 44.00, "100": 42.00, "200": 45.00 },
-    color: "#c2593f", darkColor: "#f87171"
-  },
-  {
-    vendor: "Claude", model: "Opus 5.5", level: "high", shape: "triangle",
-    ii: 51.8, so: 57.6, ei: 57.8,
-    costII: 3.465, costSO: 2.17, costEI: 2.593,
-    timeII: 9.3, timeSO: 6.2, timeEI: 7.2,
-    tokII: 60.1, tokSO: 40.2, tokEI: 46.6,
-    mult: { api: 1, "20": 45.00, "100": 42.00, "200": 45.00 },
-    color: "#c2593f", darkColor: "#f87171"
-  },
-  {
-    vendor: "Claude", model: "Opus 5.5", level: "xhigh", shape: "diamond",
-    ii: 57.4, so: 59, ei: 62.9,
-    costII: 6.047, costSO: 4.04, costEI: 4.592,
-    timeII: 15.8, timeSO: 10.4, timeEI: 12.3,
-    tokII: 103.4, tokSO: 67.9, tokEI: 81.0,
-    mult: { api: 1, "20": 45.00, "100": 43.00, "200": 46.00 },
-    color: "#c2593f", darkColor: "#f87171"
-  },
-  {
-    vendor: "Claude", model: "Opus 5.5", level: "max", shape: "star",
-    ii: 59.1, so: 61.4, ei: 65.3,
-    costII: 10.036, costSO: 6.948, costEI: 7.699,
-    timeII: 24.6, timeSO: 17.9, timeEI: 19.8,
-    tokII: 173.3, tokSO: 120.7, tokEI: 139.8,
-    mult: { api: 1, "20": 45.00, "100": 43.00, "200": 46.00 },
-    color: "#c2593f", darkColor: "#f87171"
-  },
-
-  {
-    vendor: "Claude", model: "Sonnet 5.5", level: "low", shape: "circle",
-    ii: 25.6, so: 41.7, ei: 33.4,
-    costII: 0.511, costSO: 0.345, costEI: 0.37,
-    timeII: 2.6, timeSO: 2.2, timeEI: 2.0,
-    tokII: 20.9, tokSO: 17.8, tokEI: 16.2,
-    mult: { api: 1, "20": 48.00, "100": 46.00, "200": 49.00 },
-    color: "#d97757", darkColor: "#fca5a5"
-  },
-  {
-    vendor: "Claude", model: "Sonnet 5.5", level: "medium", shape: "square",
-    ii: 30.8, so: 46.7, ei: 37.3,
-    costII: 0.781, costSO: 0.529, costEI: 0.582,
-    timeII: 3.9, timeSO: 3.1, timeEI: 3.1,
-    tokII: 30.7, tokSO: 26, tokEI: 24.4,
-    mult: { api: 1, "20": 50.00, "100": 48.00, "200": 50.00 },
-    color: "#d97757", darkColor: "#fca5a5"
-  },
-  {
-    vendor: "Claude", model: "Sonnet 5.5", level: "high", shape: "triangle",
-    ii: 41.5, so: 51.2, ei: 46.2,
-    costII: 1.636, costSO: 1.113, costEI: 1.251,
-    timeII: 6.8, timeSO: 5.9, timeEI: 5.5,
-    tokII: 58.4, tokSO: 47.6, tokEI: 47.2,
-    mult: { api: 1, "20": 50.00, "100": 48.00, "200": 50.00 },
-    color: "#d97757", darkColor: "#fca5a5"
-  },
-  {
-    vendor: "Claude", model: "Sonnet 5.5", level: "xhigh", shape: "diamond",
-    ii: 49.9, so: 54.1, ei: 53.8,
-    costII: 4.092, costSO: 2.266, costEI: 3.08,
-    timeII: 14.2, timeSO: 9.6, timeEI: 11.2,
-    tokII: 122.2, tokSO: 80.6, tokEI: 96.6,
-    mult: { api: 1, "20": 52.00, "100": 50.00, "200": 52.00 },
-    color: "#d97757", darkColor: "#fca5a5"
-  },
-  {
-    vendor: "Claude", model: "Sonnet 5.5", level: "max", shape: "star",
-    ii: 54.5, so: 58.1, ei: 58.5,
-    costII: 10.021, costSO: 6.589, costEI: 7.661,
-    timeII: 32.3, timeSO: 25.1, timeEI: 26.2,
-    tokII: 285.4, tokSO: 215.6, tokEI: 231.7,
-    mult: { api: 1, "20": 52.00, "100": 50.00, "200": 52.00 },
-    color: "#d97757", darkColor: "#fca5a5"
-  },
-
-  {
-    vendor: "Claude", model: "Haiku 5.5", level: "low", shape: "circle",
-    ii: 18.6, so: 27.3, ei: 26.8,
-    costII: 0.044, costSO: 0.021, costEI: 0.031,
-    timeII: 2.2, timeSO: 1.3, timeEI: 1.7,
-    tokII: 28.2, tokSO: 16.9, tokEI: 21.1,
-    mult: { api: 1, "20": 58.00, "100": 56.00, "200": 59.00 },
-    color: "#e5987e", darkColor: "#fdba74"
-  },
-  {
-    vendor: "Claude", model: "Haiku 5.5", level: "medium", shape: "square",
-    ii: 24.6, so: 33, ei: 31.8,
-    costII: 0.092, costSO: 0.048, costEI: 0.067,
-    timeII: 4.0, timeSO: 2.7, timeEI: 3.1,
-    tokII: 53.3, tokSO: 36, tokEI: 41.5,
-    mult: { api: 1, "20": 60.00, "100": 58.00, "200": 60.00 },
-    color: "#e5987e", darkColor: "#fdba74"
-  },
-  {
-    vendor: "Claude", model: "Haiku 5.5", level: "high", shape: "triangle",
-    ii: 29.9, so: 37.1, ei: 36.5,
-    costII: 0.159, costSO: 0.076, costEI: 0.117,
-    timeII: 6.5, timeSO: 4, timeEI: 5.1,
-    tokII: 88.1, tokSO: 55.1, tokEI: 69.5,
-    mult: { api: 1, "20": 62.00, "100": 60.00, "200": 62.00 },
-    color: "#e5987e", darkColor: "#fdba74"
-  },
-  {
-    vendor: "Claude", model: "Haiku 5.5", level: "xhigh", shape: "diamond",
-    ii: 34.6, so: 39.1, ei: 40.6,
-    costII: 0.248, costSO: 0.121, costEI: 0.185,
-    timeII: 9.8, timeSO: 5.8, timeEI: 7.8,
-    tokII: 136.2, tokSO: 83.3, tokEI: 109.0,
-    mult: { api: 1, "20": 62.00, "100": 60.00, "200": 62.00 },
-    color: "#e5987e", darkColor: "#fdba74"
-  },
-  {
-    vendor: "Claude", model: "Haiku 5.5", level: "max", shape: "star",
-    ii: 36.5, so: 39.1, ei: 42.5,
-    costII: 0.411, costSO: 0.222, costEI: 0.309,
-    timeII: 14.7, timeSO: 10, timeEI: 11.9,
-    tokII: 226.0, tokSO: 152.6, tokEI: 184.2,
-    mult: { api: 1, "20": 62.00, "100": 60.00, "200": 62.00 },
-    color: "#e5987e", darkColor: "#fdba74"
-  },
-
-  {
-    vendor: "Claude", model: "Fable 5.2", level: "low", shape: "circle",
-    ii: 53.9, so: 61.3, ei: 61.6,
-    costII: 3.097, costSO: 2.214, costEI: 2.263,
-    timeII: 5.4, timeSO: 4, timeEI: 4.1,
-    tokII: 35.9, tokSO: 25.8, tokEI: 27.1,
-    mult: { api: 1, "20": 20.00, "100": 19.00, "200": 21.00 },
-    color: "#9a3412", darkColor: "#fb923c"
-  },
-  {
-    vendor: "Claude", model: "Fable 5.2", level: "medium", shape: "square",
-    ii: 56.4, so: 62, ei: 64.7,
-    costII: 3.803, costSO: 2.599, costEI: 2.79,
-    timeII: 6.8, timeSO: 4.6, timeEI: 5.1,
-    tokII: 43.1, tokSO: 30.2, tokEI: 32.7,
-    mult: { api: 1, "20": 22.00, "100": 20.00, "200": 22.00 },
-    color: "#9a3412", darkColor: "#fb923c"
-  },
-  {
-    vendor: "Claude", model: "Fable 5.2", level: "high", shape: "triangle",
-    ii: 61.8, so: 63.8, ei: 69.6,
-    costII: 9.078, costSO: 5.326, costEI: 6.671,
-    timeII: 14.6, timeSO: 9.1, timeEI: 11.0,
-    tokII: 97.8, tokSO: 58.7, tokEI: 73.7,
-    mult: { api: 1, "20": 22.00, "100": 20.00, "200": 22.00 },
-    color: "#9a3412", darkColor: "#fb923c"
-  },
-  {
-    vendor: "Claude", model: "Fable 5.2", level: "xhigh", shape: "diamond",
-    ii: 62.2, so: 65.4, ei: 70.2,
-    costII: 14.829, costSO: 9.467, costEI: 10.996,
-    timeII: 25.5, timeSO: 14.9, timeEI: 19.3,
-    tokII: 161.9, tokSO: 97.9, tokEI: 122.2,
-    mult: { api: 1, "20": 22.00, "100": 21.00, "200": 23.00 },
-    color: "#9a3412", darkColor: "#fb923c"
-  },
-  {
-    vendor: "Claude", model: "Fable 5.2", level: "max", shape: "star",
-    ii: 64.6, so: 67.4, ei: 72.6,
-    costII: 26.539, costSO: 19.554, costEI: 20.078,
-    timeII: 40.8, timeSO: 29.7, timeEI: 31.3,
-    tokII: 273.8, tokSO: 192.3, tokEI: 210.4,
-    mult: { api: 1, "20": 22.00, "100": 21.00, "200": 23.00 },
-    color: "#9a3412", darkColor: "#fb923c"
-  },
-
-  // ================= OPEN AI =================
-  {
-    vendor: "Open AI", model: "Astra 6.2", level: "low", shape: "circle",
-    ii: 45.7, so: 48.6, ei: 50.5,
-    costII: 0.662, costSO: 0.35, costEI: 0.396,
-    timeII: 1.5, timeSO: 1.1, timeEI: 1.0,
-    tokII: 5.2, tokSO: 2.7, tokEI: 3.5,
-    mult: { api: 1, "20": 11.50, "100": 13.00, "200": 14.50 },
-    color: "#1e3a5f", darkColor: "#e0f2fe"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6.2", level: "medium", shape: "square",
-    ii: 57.0, so: 57.3, ei: 59.9,
-    costII: 1.618, costSO: 0.647, costEI: 1.059,
-    timeII: 3.8, timeSO: 2, timeEI: 2.7,
-    tokII: 13.2, tokSO: 5.3, tokEI: 9.2,
-    mult: { api: 1, "20": 12.50, "100": 14.00, "200": 15.00 },
-    color: "#1e3a5f", darkColor: "#e0f2fe"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6.2", level: "high", shape: "triangle",
-    ii: 60.1, so: 61.6, ei: 63.6,
-    costII: 2.074, costSO: 1.15, costEI: 1.438,
-    timeII: 5.1, timeSO: 3.4, timeEI: 3.8,
-    tokII: 17.8, tokSO: 9.6, tokEI: 13.3,
-    mult: { api: 1, "20": 12.50, "100": 14.00, "200": 15.00 },
-    color: "#1e3a5f", darkColor: "#e0f2fe"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6.2", level: "xhigh", shape: "diamond",
-    ii: 61.6, so: 62, ei: 65.1,
-    costII: 2.521, costSO: 1.413, costEI: 1.777,
-    timeII: 6.5, timeSO: 4.3, timeEI: 5.0,
-    tokII: 22.2, tokSO: 12.2, tokEI: 16.9,
-    mult: { api: 1, "20": 1.00, "100": 12.50, "200": 14.00 },
-    color: "#1e3a5f", darkColor: "#e0f2fe"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6.2", level: "max", shape: "star",
-    ii: 62.1, so: 63.3, ei: 66.6,
-    costII: 3.998, costSO: 2.139, costEI: 2.926,
-    timeII: 11.5, timeSO: 7.4, timeEI: 9.2,
-    tokII: 41.0, tokSO: 21.3, tokEI: 32.8,
-    mult: { api: 1, "20": 1.00, "100": 12.50, "200": 14.00 },
-    color: "#1e3a5f", darkColor: "#e0f2fe"
-  },
-
-  {
-    vendor: "Open AI", model: "Sol 6.2", level: "low", shape: "circle",
-    ii: 40.6, so: 48.4, ei: 44.4,
-    costII: 0.184, costSO: 0.117, costEI: 0.115,
-    timeII: 1.4, timeSO: 1.1, timeEI: 1.0,
-    tokII: 6.0, tokSO: 3.8, tokEI: 4.2,
-    mult: { api: 1, "20": 14.50, "100": 15.50, "200": 17.50 },
-    color: "#3730a3", darkColor: "#a5b4fc"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.2", level: "medium", shape: "square",
-    ii: 52.7, so: 56.3, ei: 56.2,
-    costII: 0.406, costSO: 0.238, costEI: 0.28,
-    timeII: 3.1, timeSO: 2.1, timeEI: 2.3,
-    tokII: 13.7, tokSO: 8, tokEI: 10.1,
-    mult: { api: 1, "20": 15.50, "100": 16.50, "200": 18.00 },
-    color: "#3730a3", darkColor: "#a5b4fc"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.2", level: "high", shape: "triangle",
-    ii: 54.9, so: 58, ei: 58.7,
-    costII: 0.564, costSO: 0.33, costEI: 0.399,
-    timeII: 4.2, timeSO: 2.9, timeEI: 3.2,
-    tokII: 20.2, tokSO: 11.4, tokEI: 15.3,
-    mult: { api: 1, "20": 15.50, "100": 16.50, "200": 18.00 },
-    color: "#3730a3", darkColor: "#a5b4fc"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.2", level: "xhigh", shape: "diamond",
-    ii: 55.7, so: 57.9, ei: 59.9,
-    costII: 0.648, costSO: 0.409, costEI: 0.471,
-    timeII: 4.9, timeSO: 3.7, timeEI: 3.9,
-    tokII: 24.3, tokSO: 14.7, tokEI: 19.1,
-    mult: { api: 1, "20": 1.00, "100": 14.50, "200": 16.50 },
-    color: "#3730a3", darkColor: "#a5b4fc"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.2", level: "max", shape: "star",
-    ii: 57.3, so: 59.4, ei: 61.2,
-    costII: 1.014, costSO: 0.6, costEI: 0.752,
-    timeII: 7.9, timeSO: 5.8, timeEI: 6.4,
-    tokII: 40.4, tokSO: 23.6, tokEI: 32.5,
-    mult: { api: 1, "20": 1.00, "100": 14.50, "200": 16.50 },
-    color: "#3730a3", darkColor: "#a5b4fc"
-  },
-
-  {
-    vendor: "Open AI", model: "Astra 6", level: "low", shape: "circle",
-    ii: 43.3, so: 49.9, ei: 49.8,
-    costII: 1.424, costSO: 0.869, costEI: 0.933,
-    timeII: 3.4, timeSO: 1.9, timeEI: 2.4,
-    tokII: 9.1, tokSO: 5.2, tokEI: 6.5,
-    mult: { api: 1, "20": 11.50, "100": 13.00, "200": 14.50 },
-    color: "#0f172a", darkColor: "#f8fafc"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6", level: "medium", shape: "square",
-    ii: 51.6, so: 55.7, ei: 56.8,
-    costII: 2.732, costSO: 1.683, costEI: 1.921,
-    timeII: 6.6, timeSO: 3.9, timeEI: 4.9,
-    tokII: 18.1, tokSO: 10.8, tokEI: 13.5,
-    mult: { api: 1, "20": 12.50, "100": 14.00, "200": 15.00 },
-    color: "#0f172a", darkColor: "#f8fafc"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6", level: "high", shape: "triangle",
-    ii: 54.8, so: 57.2, ei: 60.0,
-    costII: 3.239, costSO: 1.981, costEI: 2.298,
-    timeII: 9.0, timeSO: 4.6, timeEI: 6.8,
-    tokII: 23.1, tokSO: 13.2, tokEI: 17.5,
-    mult: { api: 1, "20": 12.50, "100": 14.00, "200": 15.00 },
-    color: "#0f172a", darkColor: "#f8fafc"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6", level: "xhigh", shape: "diamond",
-    ii: 55.3, so: 57.9, ei: 60.4,
-    costII: 3.659, costSO: 2.572, costEI: 2.693,
-    timeII: 10.8, timeSO: 6.6, timeEI: 8.5,
-    tokII: 26.7, tokSO: 17.6, tokEI: 21.0,
-    mult: { api: 1, "20": 1.00, "100": 12.50, "200": 14.00 },
-    color: "#0f172a", darkColor: "#f8fafc"
-  },
-  {
-    vendor: "Open AI", model: "Astra 6", level: "max", shape: "star",
-    ii: 56.9, so: 58, ei: 61.8,
-    costII: 6.245, costSO: 3.543, costEI: 4.554,
-    timeII: 20.4, timeSO: 10.8, timeEI: 15.5,
-    tokII: 52.0, tokSO: 26.2, tokEI: 39.5,
-    mult: { api: 1, "20": 1.00, "100": 12.50, "200": 14.00 },
-    color: "#0f172a", darkColor: "#f8fafc"
-  },
-
-  {
-    vendor: "Open AI", model: "Sol 6.1", level: "low", shape: "circle",
-    ii: 34.8, so: 45.6, ei: 42.6,
-    costII: 0.161, costSO: 0.126, costEI: 0.101,
-    timeII: 1.9, timeSO: 1.3, timeEI: 1.4,
-    tokII: 5.8, tokSO: 4, tokEI: 4.2,
-    mult: { api: 1, "20": 14.50, "100": 15.50, "200": 17.50 },
-    color: "#334155", darkColor: "#cbd5e1"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.1", level: "medium", shape: "square",
-    ii: 46.3, so: 53.3, ei: 52.1,
-    costII: 0.359, costSO: 0.226, costEI: 0.245,
-    timeII: 4.3, timeSO: 2.7, timeEI: 3.2,
-    tokII: 13.5, tokSO: 8.4, tokEI: 10.1,
-    mult: { api: 1, "20": 15.50, "100": 16.50, "200": 18.00 },
-    color: "#334155", darkColor: "#cbd5e1"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.1", level: "high", shape: "triangle",
-    ii: 50.3, so: 55.4, ei: 55.4,
-    costII: 0.591, costSO: 0.349, costEI: 0.419,
-    timeII: 7.4, timeSO: 4.5, timeEI: 5.7,
-    tokII: 22.6, tokSO: 13.7, tokEI: 17.3,
-    mult: { api: 1, "20": 15.50, "100": 16.50, "200": 18.00 },
-    color: "#334155", darkColor: "#cbd5e1"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.1", level: "xhigh", shape: "diamond",
-    ii: 52.5, so: 57.2, ei: 57.5,
-    costII: 0.764, costSO: 0.42, costEI: 0.548,
-    timeII: 9.7, timeSO: 6, timeEI: 7.4,
-    tokII: 30.2, tokSO: 17.3, tokEI: 23.3,
-    mult: { api: 1, "20": 1.00, "100": 14.50, "200": 16.50 },
-    color: "#334155", darkColor: "#cbd5e1"
-  },
-  {
-    vendor: "Open AI", model: "Sol 6.1", level: "max", shape: "star",
-    ii: 54.6, so: 57.6, ei: 59.4,
-    costII: 1.272, costSO: 0.824, costEI: 0.953,
-    timeII: 23.1, timeSO: 15.3, timeEI: 17.9,
-    tokII: 67.8, tokSO: 40.4, tokEI: 52.5,
-    mult: { api: 1, "20": 1.00, "100": 14.50, "200": 16.50 },
-    color: "#334155", darkColor: "#cbd5e1"
-  },
-
-  {
-    vendor: "Open AI", model: "Terra 6.1", level: "nr", shape: "circle",
-    ii: 30.5, so: 40, ei: 32.8,
-    costII: 0.226, costSO: 0.105, costEI: 0.146,
-    timeII: 2.5, timeSO: 1.7, timeEI: 1.7,
-    tokII: 9.5, tokSO: 6, tokEI: 6.6,
-    mult: { api: 1, "20": 19.00, "100": 21.00, "200": 23.00 },
-    color: "#64748b", darkColor: "#94a3b8"
-  },
-  {
-    vendor: "Open AI", model: "Terra 6.1", level: "low", shape: "circle",
-    ii: 29.4, so: 42.2, ei: 35.2,
-    costII: 0.071, costSO: 0.061, costEI: 0.043,
-    timeII: 1.2, timeSO: 1.2, timeEI: 0.8,
-    tokII: 4.4, tokSO: 3.9, tokEI: 3.1,
-    mult: { api: 1, "20": 19.00, "100": 21.00, "200": 23.00 },
-    color: "#475569", darkColor: "#94a3b8"
-  },
-  {
-    vendor: "Open AI", model: "Terra 6.1", level: "medium", shape: "square",
-    ii: 38.2, so: 45.4, ei: 42.6,
-    costII: 0.169, costSO: 0.097, costEI: 0.112,
-    timeII: 2.8, timeSO: 1.9, timeEI: 2.0,
-    tokII: 10.9, tokSO: 6.6, tokEI: 7.9,
-    mult: { api: 1, "20": 20.00, "100": 22.00, "200": 24.00 },
-    color: "#475569", darkColor: "#94a3b8"
-  },
-  {
-    vendor: "Open AI", model: "Terra 6.1", level: "high", shape: "triangle",
-    ii: 42.4, so: 47.4, ei: 46.4,
-    costII: 0.259, costSO: 0.13, costEI: 0.176,
-    timeII: 4.2, timeSO: 2.5, timeEI: 3.1,
-    tokII: 16.7, tokSO: 9.1, tokEI: 12.5,
-    mult: { api: 1, "20": 20.00, "100": 22.00, "200": 24.00 },
-    color: "#475569", darkColor: "#94a3b8"
-  },
-  {
-    vendor: "Open AI", model: "Terra 6.1", level: "xhigh", shape: "diamond",
-    ii: 45.3, so: 48.7, ei: 49.4,
-    costII: 0.401, costSO: 0.178, costEI: 0.279,
-    timeII: 6.5, timeSO: 3.7, timeEI: 5.0,
-    tokII: 26.2, tokSO: 13, tokEI: 20.1,
-    mult: { api: 1, "20": 1.00, "100": 19.00, "200": 21.00 },
-    color: "#475569", darkColor: "#94a3b8"
-  },
-  {
-    vendor: "Open AI", model: "Terra 6.1", level: "max", shape: "star",
-    ii: 51.3, so: 50, ei: 54.7,
-    costII: 0.961, costSO: 0.332, costEI: 0.684,
-    timeII: 14.3, timeSO: 7.5, timeEI: 11.4,
-    tokII: 59.9, tokSO: 27.5, tokEI: 48.0,
-    mult: { api: 1, "20": 1.00, "100": 19.00, "200": 21.00 },
-    color: "#475569", darkColor: "#94a3b8"
-  },
-
-  {
-    vendor: "Open AI", model: "Luna 6", level: "nr", shape: "circle",
-    ii: 9.4, so: 17, ei: 16.6,
-    costII: 0.071, costSO: 0.012, costEI: 0.045,
-    timeII: 1.8, timeSO: 0.9, timeEI: 1.2,
-    tokII: 10.1, tokSO: 4.4, tokEI: 6.8,
-    mult: { api: 1, "20": 23.00, "100": 26.00, "200": 29.00 },
-    color: "#64748b", darkColor: "#94a3b8"
-  },
-  {
-    vendor: "Open AI", model: "Luna 6", level: "low", shape: "circle",
-    ii: 9.7, so: 16.8, ei: 18.7,
-    costII: 0.005, costSO: 0.005, costEI: 0.003,
-    timeII: 0.6, timeSO: 0.5, timeEI: 0.5,
-    tokII: 3.3, tokSO: 2.6, tokEI: 2.5,
-    mult: { api: 1, "20": 23.00, "100": 26.00, "200": 29.00 },
-    color: "#64748b", darkColor: "#64748b"
-  },
-  {
-    vendor: "Open AI", model: "Luna 6", level: "medium", shape: "square",
-    ii: 18.5, so: 33.8, ei: 24.9,
-    costII: 0.042, costSO: 0.017, costEI: 0.028,
-    timeII: 3.5, timeSO: 2.1, timeEI: 2.6,
-    tokII: 19.8, tokSO: 11.6, tokEI: 14.7,
-    mult: { api: 1, "20": 24.00, "100": 27.00, "200": 30.00 },
-    color: "#64748b", darkColor: "#64748b"
-  },
-  {
-    vendor: "Open AI", model: "Luna 6", level: "high", shape: "triangle",
-    ii: 21.4, so: 37.8, ei: 27.3,
-    costII: 0.073, costSO: 0.027, costEI: 0.05,
-    timeII: 5.9, timeSO: 3.4, timeEI: 4.4,
-    tokII: 32.8, tokSO: 19.2, tokEI: 24.8,
-    mult: { api: 1, "20": 24.00, "100": 27.00, "200": 30.00 },
-    color: "#64748b", darkColor: "#64748b"
-  },
-  {
-    vendor: "Open AI", model: "Luna 6", level: "xhigh", shape: "diamond",
-    ii: 23.5, so: 39.4, ei: 29.0,
-    costII: 0.104, costSO: 0.034, costEI: 0.072,
-    timeII: 7.3, timeSO: 4.2, timeEI: 5.6,
-    tokII: 43.9, tokSO: 25.2, tokEI: 33.7,
-    mult: { api: 1, "20": 1.00, "100": 23.00, "200": 26.00 },
-    color: "#64748b", darkColor: "#64748b"
-  },
-  {
-    vendor: "Open AI", model: "Luna 6", level: "max", shape: "star",
-    ii: 27.9, so: 43.2, ei: 33.3,
-    costII: 0.152, costSO: 0.066, costEI: 0.109,
-    timeII: 12.3, timeSO: 7.6, timeEI: 9.7,
-    tokII: 75.3, tokSO: 47.6, tokEI: 59.7,
-    mult: { api: 1, "20": 1.00, "100": 23.00, "200": 26.00 },
-    color: "#64748b", darkColor: "#64748b"
-  },
-
-  // ================= GOOGLE =================
-  {
-    vendor: "Google", model: "Neon 4", level: "low", shape: "circle",
-    ii: 44.0, so: 55, ei: 48.4,
-    costII: 0.75, costSO: 0.411, costEI: 0.533,
-    timeII: 3.7, timeSO: 2.4, timeEI: 2.9,
-    tokII: 24.5, tokSO: 13.9, tokEI: 19.1,
-    mult: { api: 1, "20": 4.40, "100": 5.60, "200": 7.00 },
-    color: "#65a30d", darkColor: "#a3e635"
-  },
-  {
-    vendor: "Google", model: "Neon 4", level: "medium", shape: "square",
-    ii: 55.0, so: 59.5, ei: 60.5,
-    costII: 1.90, costSO: 0.885, costEI: 1.349,
-    timeII: 8.3, timeSO: 4.6, timeEI: 6.5,
-    tokII: 57.7, tokSO: 27.5, tokEI: 45.0,
-    mult: { api: 1, "20": 4.40, "100": 5.60, "200": 7.00 },
-    color: "#65a30d", darkColor: "#a3e635"
-  },
-  {
-    vendor: "Google", model: "Neon 4", level: "high", shape: "triangle",
-    ii: 60.0, so: 62.2, ei: 65.4,
-    costII: 3.74, costSO: 1.633, costEI: 2.655,
-    timeII: 14.8, timeSO: 7.8, timeEI: 11.5,
-    tokII: 107.6, tokSO: 47.8, tokEI: 83.9,
-    mult: { api: 1, "20": 4.20, "100": 5.40, "200": 6.80 },
-    color: "#65a30d", darkColor: "#a3e635"
-  },
-  {
-    vendor: "Google", model: "Neon 4", level: "xhigh", shape: "diamond",
-    ii: 61.0, so: 63.8, ei: 66.5,
-    costII: 6.44, costSO: 2.677, costEI: 4.572,
-    timeII: 21.5, timeSO: 11.7, timeEI: 16.8,
-    tokII: 169.5, tokSO: 77.1, tokEI: 132.2,
-    mult: { api: 1, "20": 4.20, "100": 5.40, "200": 6.80 },
-    color: "#65a30d", darkColor: "#a3e635"
-  },
-
-  {
-    vendor: "Google", model: "Carbon 4", level: "low", shape: "circle",
-    ii: 54.2, so: 53, ei: 60.2,
-    costII: 5.221, costSO: 2.494, costEI: 3.626,
-    timeII: 28.9, timeSO: 9.6, timeEI: 22.9,
-    tokII: 86.2, tokSO: 31, tokEI: 68.3,
-    mult: { api: 1, "20": 4.40, "100": 5.60, "200": 7.00 },
-    color: "#15803d", darkColor: "#22c55e"
-  },
-  {
-    vendor: "Google", model: "Carbon 4", level: "medium", shape: "square",
-    ii: 58.3, so: 57.8, ei: 63.9,
-    costII: 4.678, costSO: 2.728, costEI: 3.311,
-    timeII: 29.6, timeSO: 13.3, timeEI: 22.9,
-    tokII: 103.0, tokSO: 52.8, tokEI: 79.7,
-    mult: { api: 1, "20": 4.40, "100": 5.60, "200": 7.00 },
-    color: "#15803d", darkColor: "#22c55e"
-  },
-  {
-    vendor: "Google", model: "Carbon 4", level: "high", shape: "triangle",
-    ii: 60.0, so: 60.9, ei: 65.3,
-    costII: 5.485, costSO: 3.226, costEI: 3.944,
-    timeII: 33.4, timeSO: 19.4, timeEI: 27.3,
-    tokII: 122.8, tokSO: 64.3, tokEI: 100.2,
-    mult: { api: 1, "20": 4.20, "100": 5.40, "200": 6.80 },
-    color: "#15803d", darkColor: "#22c55e"
-  },
-
-  {
-    vendor: "Google", model: "Argon 4", level: "medium", shape: "square",
-    ii: 47.6, so: 55.8, ei: 52.7,
-    costII: 4.315, costSO: 3.264, costEI: 2.979,
-    timeII: 28.0, timeSO: 12.9, timeEI: 20.0,
-    tokII: 100.4, tokSO: 47.4, tokEI: 71.7,
-    mult: { api: 1, "20": 4.00, "100": 5.00, "200": 6.50 },
-    color: "#16a34a", darkColor: "#4ade80"
-  },
-  {
-    vendor: "Google", model: "Argon 4", level: "high", shape: "triangle",
-    ii: 50.4, so: 57.2, ei: 57.3,
-    costII: 4.973, costSO: 3.954, costEI: 3.473,
-    timeII: 29.2, timeSO: 12.7, timeEI: 21.6,
-    tokII: 116.4, tokSO: 54.8, tokEI: 86.1,
-    mult: { api: 1, "20": 3.80, "100": 4.80, "200": 6.20 },
-    color: "#16a34a", darkColor: "#4ade80"
-  },
-
-  {
-    vendor: "Google", model: "Flash 3.8", level: "low", shape: "circle",
-    ii: 22.5, so: 34.8, ei: 31.3,
-    costII: 1.95, costSO: 0.23, costEI: 4.656,
-    timeII: 8.5, timeSO: 0.9, timeEI: 3.7,
-    tokII: 57.0, tokSO: 5.4, tokEI: 23.3,
-    mult: { api: 1, "20": 20.00, "100": 28.00, "200": 36.00 },
-    color: "#10b981", darkColor: "#34d399"
-  },
-  {
-    vendor: "Google", model: "Flash 3.8", level: "medium", shape: "square",
-    ii: 30.1, so: 47.2, ei: 37.5,
-    costII: 6.259, costSO: 1.876, costEI: 4.271,
-    timeII: 11.3, timeSO: 7.9, timeEI: 8.5,
-    tokII: 82.1, tokSO: 52.4, tokEI: 61.3,
-    mult: { api: 1, "20": 22.00, "100": 30.00, "200": 38.00 },
-    color: "#10b981", darkColor: "#34d399"
-  },
-  {
-    vendor: "Google", model: "Flash 3.8", level: "high", shape: "triangle",
-    ii: 30.8, so: 46.5, ei: 38.8,
-    costII: 7.766, costSO: 2.582, costEI: 5.353,
-    timeII: 14.1, timeSO: 9.9, timeEI: 10.9,
-    tokII: 98.9, tokSO: 64.2, tokEI: 76.7,
-    mult: { api: 1, "20": 22.00, "100": 30.00, "200": 38.00 },
-    color: "#10b981", darkColor: "#34d399"
-  },
-
-  {
-    vendor: "Google", model: "Hydrogen 4", level: "low", shape: "circle",
-    ii: 26.9, so: 41.7, ei: 36.3,
-    costII: 0.292, costSO: 0.13, costEI: 0.196,
-    timeII: 1.5, timeSO: 0.9, timeEI: 1.1,
-    tokII: 14.1, tokSO: 8.7, tokEI: 10.4,
-    mult: { api: 1, "20": 10.00, "100": 14.00, "200": 18.00 },
-    color: "#059669", darkColor: "#6ee7b7"
-  },
-  {
-    vendor: "Google", model: "Hydrogen 4", level: "medium", shape: "square",
-    ii: 41.2, so: 51.8, ei: 49.1,
-    costII: 0.798, costSO: 0.292, costEI: 0.573,
-    timeII: 4.0, timeSO: 1.9, timeEI: 3.1,
-    tokII: 39.4, tokSO: 18.4, tokEI: 30.8,
-    mult: { api: 1, "20": 10.00, "100": 14.00, "200": 18.00 },
-    color: "#059669", darkColor: "#6ee7b7"
-  },
-  {
-    vendor: "Google", model: "Hydrogen 4", level: "high", shape: "triangle",
-    ii: 50.8, so: 55.4, ei: 57.0,
-    costII: 1.873, costSO: 0.666, costEI: 1.357,
-    timeII: 7.9, timeSO: 3.9, timeEI: 6.3,
-    tokII: 85.0, tokSO: 36.4, tokEI: 67.2,
-    mult: { api: 1, "20": 9.50, "100": 13.50, "200": 17.50 },
-    color: "#059669", darkColor: "#6ee7b7"
-  },
-  {
-    vendor: "Google", model: "Hydrogen 4", level: "xhigh", shape: "diamond",
-    ii: 53.9, so: 57.7, ei: 60.1,
-    costII: 3.16, costSO: 1.279, costEI: 2.416,
-    timeII: 14.9, timeSO: 7.4, timeEI: 12.8,
-    tokII: 154.4, tokSO: 73.2, tokEI: 132.1,
-    mult: { api: 1, "20": 9.50, "100": 13.50, "200": 17.50 },
-    color: "#059669", darkColor: "#6ee7b7"
-  },
-
-  // ================= DEEPSEEK =================
-  {
-    vendor: "DeepSeek", model: "Flash v4.1", level: "low", shape: "circle",
-    ii: 18.5, so: 39.7, ei: 25.0,
-    costII: 0.425, costSO: 0.261, costEI: 0.306,
-    timeII: 7.0, timeSO: 4.3, timeEI: 5.2,
-    tokII: 65.4, tokSO: 41.4, tokEI: 48.4,
-    mult: { api: 1, "20": 10.00, "100": 10.00, "200": 10.00 },
-    color: "#1d4ed8", darkColor: "#60a5fa"
-  },
-  {
-    vendor: "DeepSeek", model: "Flash v4.1", level: "high", shape: "triangle",
-    ii: 28.6, so: 48.4, ei: 34.4,
-    costII: 0.456, costSO: 0.161, costEI: 0.326,
-    timeII: 10.3, timeSO: 6, timeEI: 7.9,
-    tokII: 110.4, tokSO: 60.1, tokEI: 84.7,
-    mult: { api: 1, "20": 10.00, "100": 10.00, "200": 10.00 },
-    color: "#1d4ed8", darkColor: "#60a5fa"
-  },
-  {
-    vendor: "DeepSeek", model: "Flash v4.1", level: "max", shape: "star",
-    ii: 32.6, so: 49.2, ei: 37.6,
-    costII: 0.602, costSO: 0.267, costEI: 0.438,
-    timeII: 13.1, timeSO: 8.6, timeEI: 10.3,
-    tokII: 139.0, tokSO: 83.9, tokEI: 110.1,
-    mult: { api: 1, "20": 10.00, "100": 10.00, "200": 10.00 },
-    color: "#1d4ed8", darkColor: "#60a5fa"
-  },
-
-  // ================= GLM (Z.ai) =================
-  {
-    vendor: "GLM", model: "GLM-5.3-Flash", level: "low", shape: "circle",
-    ii: 27.8, so: 44.5, ei: 34.5,
-    costII: 0.583, costSO: 0.309, costEI: 0.446,
-    timeII: 39.5, timeSO: 14.5, timeEI: 33.0,
-    tokII: 134.2, tokSO: 48.4, tokEI: 112.1,
-    mult: { api: 1, "20": 10.00, "100": 11.00, "200": 12.50 },
-    color: "#0284c7", darkColor: "#38bdf8"
-  },
-  {
-    vendor: "GLM", model: "GLM-5.3", level: "low", shape: "circle",
-    ii: 23.1, so: 38, ei: 28.3,
-    costII: 1.575, costSO: 0.293, costEI: 1.135,
-    timeII: 12.2, timeSO: 4, timeEI: 9.9,
-    tokII: 52.0, tokSO: 14, tokEI: 42.5,
-    mult: { api: 1, "20": 6.50, "100": 8.00, "200": 9.50 },
-    color: "#0369a1", darkColor: "#7dd3fc"
-  },
-  {
-    vendor: "GLM", model: "GLM-5.3", level: "max", shape: "star",
-    ii: 31.7, so: 47.4, ei: 37.6,
-    costII: 5.009, costSO: 1.871, costEI: 3.592,
-    timeII: 22.2, timeSO: 12.1, timeEI: 17.6,
-    tokII: 119.0, tokSO: 53.4, tokEI: 94.3,
-    mult: { api: 1, "20": 6.50, "100": 8.00, "200": 9.50 },
-    color: "#0369a1", darkColor: "#7dd3fc"
-  },
-
-  // ================= KIMI (Moonshot) =================
-  {
-    vendor: "Kimi", model: "Kimi K3.1 Pro", level: "max", shape: "star",
-    ii: 46.5, so: 57.6, ei: 50.9,
-    costII: 3.681, costSO: 2.495, costEI: 2.835,
-    timeII: 38.7, timeSO: 31.7, timeEI: 32.5,
-    tokII: 72.2, tokSO: 58.4, tokEI: 60.7,
-    mult: { api: 1, "20": 8.50, "100": 10.00, "200": 11.50 },
-    color: "#7c3aed", darkColor: "#a78bfa"
-  },
-
-  // ================= QWEN (Alibaba) =================
-  {
-    vendor: "Qwen", model: "Qwen4 Max", level: "max", shape: "star",
-    ii: 42.9, so: 56.9, ei: 50.1,
-    costII: 3.268, costSO: 1.969, costEI: 2.48,
-    timeII: 31.9, timeSO: 20.5, timeEI: 24.9,
-    tokII: 104.9, tokSO: 73.6, tokEI: 82.0,
-    mult: { api: 1, "20": 8.00, "100": 10.00, "200": 12.00 },
-    color: "#f59e0b", darkColor: "#fde047"
-  },
-  {
-    vendor: "Qwen", model: "Qwen3.8 Max", level: "max", shape: "star",
-    ii: 33.7, so: 47.3, ei: 39.3,
-    costII: 10.024, costSO: 6.032, costEI: 7.713,
-    timeII: 46.8, timeSO: 30.6, timeEI: 37.8,
-    tokII: 170.8, tokSO: 108.9, tokEI: 138.0,
-    mult: { api: 1, "20": 8.00, "100": 10.00, "200": 12.00 },
-    color: "#d97706", darkColor: "#fbbf24"
-  },
-  {
-    vendor: "Qwen", model: "Qwen3.8-Flash-Next", level: "high", shape: "triangle",
-    ii: 28.6, so: 44.5, ei: 33.0,
-    costII: 0.569, costSO: 0.492, costEI: 0.459,
-    timeII: 29.6, timeSO: 23.8, timeEI: 24.4,
-    tokII: 147.7, tokSO: 102.8, tokEI: 121.6,
-    mult: { api: 1, "20": 12.00, "100": 14.00, "200": 16.00 },
-    color: "#b45309", darkColor: "#fcd34d"
-  },
-
-  // ================= MINIMAX =================
-  {
-    vendor: "MiniMax", model: "MiniMax-M3.1-Flash", level: "high", shape: "triangle",
-    ii: 29.1, so: 50.8, ei: 34.3,
-    costII: 0.491, costSO: 0.185, costEI: 0.355,
-    timeII: 16.6, timeSO: 9.6, timeEI: 12.8,
-    tokII: 138.2, tokSO: 68.6, tokEI: 106.9,
-    mult: { api: 1, "20": 11.00, "100": 13.00, "200": 15.00 },
-    color: "#db2777", darkColor: "#f472b6"
-  },
-
-  // ================= MIMO (Xiaomi) =================
-  {
-    vendor: "MiMo", model: "MiMo-V2.6-Pro", level: "high", shape: "triangle",
-    ii: 29.9, so: 46.9, ei: 34.3,
-    costII: 0.257, costSO: 0.132, costEI: 0.196,
-    timeII: 35.8, timeSO: 18.1, timeEI: 28.2,
-    tokII: 121.1, tokSO: 58.9, tokEI: 95.6,
-    mult: { api: 1, "20": 10.00, "100": 10.00, "200": 10.00 },
-    color: "#ea580c", darkColor: "#fb923c"
-  },
-  {
-    vendor: "MiMo", model: "MiMo-V2.6-Flash", level: "high", shape: "triangle",
-    ii: 26.7, so: 45.7, ei: 31.0,
-    costII: 0.129, costSO: 0.053, costEI: 0.095,
-    timeII: 52.5, timeSO: 21.3, timeEI: 42.1,
-    tokII: 131.8, tokSO: 60.5, tokEI: 105.8,
-    mult: { api: 1, "20": 10.00, "100": 10.00, "200": 10.00 },
-    color: "#c2410c", darkColor: "#fdba74"
-  },
-
-  // ================= MUSE (Meta) =================
-  {
-    vendor: "Muse", model: "Muse Wonder Full", level: "max", shape: "star",
-    ii: 50.1, so: 57.9, ei: 55.3,
-    costII: 7.80, costSO: null, costEI: 6.90,
-    timeII: 16.0, timeSO: null, timeEI: 17.0,
-    tokII: 95.0, tokSO: 40.5, tokEI: 70.9,
-    mult: { api: 1, "20": 12.00, "100": 15.00, "200": 18.00 },
-    color: "#0d9488", darkColor: "#2dd4bf"
-  },
-  {
-    vendor: "Muse", model: "Muse Wonder", level: "high", shape: "triangle",
-    ii: 40.5, so: 54.1, ei: 46.5,
-    costII: 4.561, costSO: 1.96, costEI: 3.376,
-    timeII: 9.2, timeSO: 4.4, timeEI: 7.2,
-    tokII: 67.9, tokSO: 30.6, tokEI: 53.1,
-    mult: { api: 1, "20": 10.00, "100": 13.00, "200": 16.00 },
-    color: "#0f766e", darkColor: "#5eead4"
-  },
-  {
-    vendor: "Muse", model: "Muse Wonder", level: "max", shape: "star",
-    ii: 43.6, so: 54.5, ei: 49.6,
-    costII: 6.952, costSO: 2.906, costEI: 5.179,
-    timeII: 13.0, timeSO: 6.1, timeEI: 10.4,
-    tokII: 96.1, tokSO: 41.2, tokEI: 76.7,
-    mult: { api: 1, "20": 10.00, "100": 13.00, "200": 16.00 },
-    color: "#0f766e", darkColor: "#5eead4"
-  },
-  {
-    vendor: "Muse", model: "Muse Spark 1.3", level: "xhigh", shape: "diamond",
-    ii: 34.0, so: 47.9, ei: 39.0,
-    costII: 1.95, costSO: 0.95, costEI: 1.75,
-    timeII: 7.5, timeSO: 2.4, timeEI: 8.2,
-    tokII: 98.0, tokSO: 34.6, tokEI: 106.0,
-    mult: { api: 1, "20": 12.00, "100": 15.00, "200": 18.00 },
-    color: "#115e59", darkColor: "#99f6e4"
-  },
-  {
-    vendor: "Muse", model: "Muse Spark 1.3", level: "max", shape: "star",
-    ii: 36.6, so: 50.3, ei: 44.1,
-    costII: 2.386, costSO: 1.114, costEI: 1.758,
-    timeII: 13.9, timeSO: 7.5, timeEI: 11.2,
-    tokII: 91.1, tokSO: 43.7, tokEI: 73.5,
-    mult: { api: 1, "20": 12.00, "100": 15.00, "200": 18.00 },
-    color: "#115e59", darkColor: "#99f6e4"
-  },
-  {
-    vendor: "Muse", model: "Muse Ember", level: "xhigh", shape: "diamond",
-    ii: 34.1, so: 48.5, ei: 40.9,
-    costII: 0.116, costSO: 0.037, costEI: 0.085,
-    timeII: 2.9, timeSO: 1.1, timeEI: 2.3,
-    tokII: 72.4, tokSO: 29.1, tokEI: 58.1,
-    mult: { api: 1, "20": 12.00, "100": 15.00, "200": 18.00 },
-    color: "#14b8a6", darkColor: "#5eead4"
-  },
-  {
-    vendor: "Muse", model: "Muse Ember", level: "max", shape: "star",
-    ii: 36.0, so: 48.7, ei: 41.8,
-    costII: 0.136, costSO: 0.048, costEI: 0.101,
-    timeII: 3.1, timeSO: 1.3, timeEI: 2.6,
-    tokII: 84.5, tokSO: 35.3, tokEI: 69.5,
-    mult: { api: 1, "20": 12.00, "100": 15.00, "200": 18.00 },
-    color: "#14b8a6", darkColor: "#5eead4"
-  },
-
-  // ================= TENCENT =================
-  {
-    vendor: "Tencent", model: "Tencent Hy4", level: "max", shape: "star",
-    ii: 34.6, so: 48.7, ei: 41.1,
-    costII: 1.031, costSO: 0.503, costEI: 0.751,
-    timeII: 13.6, timeSO: 8.3, timeEI: 11.4,
-    tokII: 78.1, tokSO: 45.7, tokEI: 65.2,
-    mult: { api: 1, "20": 10.00, "100": 10.00, "200": 10.00 },
-    color: "#0891b2", darkColor: "#22d3ee"
+  {
+    "vendor": "Claude",
+    "model": "Opus 5.5",
+    "level": "low",
+    "shape": "circle",
+    "ii": 34.8,
+    "so": 47.5,
+    "ei": 43.2,
+    "ui": 45.4,
+    "costII": 0.976,
+    "costSO": 0.558,
+    "costEI": 0.678,
+    "costUI": 0.618,
+    "timeII": 3.0,
+    "timeSO": 2.0,
+    "timeEI": 2.2,
+    "timeUI": 2.1,
+    "tokII": 19.1,
+    "tokSO": 12.4,
+    "tokEI": 13.9,
+    "tokUI": 13.2,
+    "mult": {
+      "api": 1,
+      "20": 42.0,
+      "100": 41.0,
+      "200": 44.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Opus 5.5",
+    "level": "medium",
+    "shape": "square",
+    "ii": 48.2,
+    "so": 56.0,
+    "ei": 53.7,
+    "ui": 54.9,
+    "costII": 2.451,
+    "costSO": 1.585,
+    "costEI": 1.824,
+    "costUI": 1.705,
+    "timeII": 6.8,
+    "timeSO": 4.7,
+    "timeEI": 5.2,
+    "timeUI": 5.0,
+    "tokII": 43.8,
+    "tokSO": 30.6,
+    "tokEI": 33.8,
+    "tokUI": 32.2,
+    "mult": {
+      "api": 1,
+      "20": 44.0,
+      "100": 42.0,
+      "200": 45.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Opus 5.5",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 51.8,
+    "so": 57.6,
+    "ei": 57.8,
+    "ui": 57.7,
+    "costII": 3.465,
+    "costSO": 2.17,
+    "costEI": 2.593,
+    "costUI": 2.382,
+    "timeII": 9.3,
+    "timeSO": 6.2,
+    "timeEI": 7.2,
+    "timeUI": 6.7,
+    "tokII": 60.1,
+    "tokSO": 40.2,
+    "tokEI": 46.6,
+    "tokUI": 43.4,
+    "mult": {
+      "api": 1,
+      "20": 45.0,
+      "100": 42.0,
+      "200": 45.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Opus 5.5",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 57.4,
+    "so": 59.0,
+    "ei": 62.9,
+    "ui": 61.0,
+    "costII": 6.047,
+    "costSO": 4.04,
+    "costEI": 4.592,
+    "costUI": 4.316,
+    "timeII": 15.8,
+    "timeSO": 10.4,
+    "timeEI": 12.3,
+    "timeUI": 11.4,
+    "tokII": 103.4,
+    "tokSO": 67.9,
+    "tokEI": 81.0,
+    "tokUI": 74.5,
+    "mult": {
+      "api": 1,
+      "20": 45.0,
+      "100": 43.0,
+      "200": 46.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Opus 5.5",
+    "level": "max",
+    "shape": "star",
+    "ii": 59.1,
+    "so": 61.4,
+    "ei": 65.3,
+    "ui": 63.3,
+    "costII": 10.036,
+    "costSO": 6.948,
+    "costEI": 7.699,
+    "costUI": 7.324,
+    "timeII": 24.6,
+    "timeSO": 17.9,
+    "timeEI": 19.8,
+    "timeUI": 18.9,
+    "tokII": 173.3,
+    "tokSO": 120.7,
+    "tokEI": 139.8,
+    "tokUI": 130.3,
+    "mult": {
+      "api": 1,
+      "20": 45.0,
+      "100": 43.0,
+      "200": 46.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Sonnet 5.5",
+    "level": "low",
+    "shape": "circle",
+    "ii": 25.6,
+    "so": 41.7,
+    "ei": 33.4,
+    "ui": 37.6,
+    "costII": 0.511,
+    "costSO": 0.345,
+    "costEI": 0.37,
+    "costUI": 0.358,
+    "timeII": 2.6,
+    "timeSO": 2.2,
+    "timeEI": 2.0,
+    "timeUI": 2.1,
+    "tokII": 20.9,
+    "tokSO": 17.8,
+    "tokEI": 16.2,
+    "tokUI": 17.0,
+    "mult": {
+      "api": 1,
+      "20": 48.0,
+      "100": 46.0,
+      "200": 49.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Sonnet 5.5",
+    "level": "medium",
+    "shape": "square",
+    "ii": 30.8,
+    "so": 46.7,
+    "ei": 37.3,
+    "ui": 42.0,
+    "costII": 0.781,
+    "costSO": 0.529,
+    "costEI": 0.582,
+    "costUI": 0.556,
+    "timeII": 3.9,
+    "timeSO": 3.1,
+    "timeEI": 3.1,
+    "timeUI": 3.1,
+    "tokII": 30.7,
+    "tokSO": 26.0,
+    "tokEI": 24.4,
+    "tokUI": 25.2,
+    "mult": {
+      "api": 1,
+      "20": 50.0,
+      "100": 48.0,
+      "200": 50.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Sonnet 5.5",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 41.5,
+    "so": 51.2,
+    "ei": 46.2,
+    "ui": 48.7,
+    "costII": 1.636,
+    "costSO": 1.113,
+    "costEI": 1.251,
+    "costUI": 1.182,
+    "timeII": 6.8,
+    "timeSO": 5.9,
+    "timeEI": 5.5,
+    "timeUI": 5.7,
+    "tokII": 58.4,
+    "tokSO": 47.6,
+    "tokEI": 47.2,
+    "tokUI": 47.4,
+    "mult": {
+      "api": 1,
+      "20": 50.0,
+      "100": 48.0,
+      "200": 50.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Sonnet 5.5",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 49.9,
+    "so": 54.1,
+    "ei": 53.8,
+    "ui": 54.0,
+    "costII": 4.092,
+    "costSO": 2.266,
+    "costEI": 3.08,
+    "costUI": 2.673,
+    "timeII": 14.2,
+    "timeSO": 9.6,
+    "timeEI": 11.2,
+    "timeUI": 10.4,
+    "tokII": 122.2,
+    "tokSO": 80.6,
+    "tokEI": 96.6,
+    "tokUI": 88.6,
+    "mult": {
+      "api": 1,
+      "20": 52.0,
+      "100": 50.0,
+      "200": 52.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Sonnet 5.5",
+    "level": "max",
+    "shape": "star",
+    "ii": 54.5,
+    "so": 58.1,
+    "ei": 58.5,
+    "ui": 58.3,
+    "costII": 10.021,
+    "costSO": 6.589,
+    "costEI": 7.661,
+    "costUI": 7.125,
+    "timeII": 32.3,
+    "timeSO": 25.1,
+    "timeEI": 26.2,
+    "timeUI": 25.7,
+    "tokII": 285.4,
+    "tokSO": 215.6,
+    "tokEI": 231.7,
+    "tokUI": 223.6,
+    "mult": {
+      "api": 1,
+      "20": 52.0,
+      "100": 50.0,
+      "200": 52.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Haiku 5.5",
+    "level": "low",
+    "shape": "circle",
+    "ii": 18.6,
+    "so": 27.3,
+    "ei": 26.8,
+    "ui": 27.1,
+    "costII": 0.044,
+    "costSO": 0.021,
+    "costEI": 0.031,
+    "costUI": 0.026,
+    "timeII": 2.2,
+    "timeSO": 1.3,
+    "timeEI": 1.7,
+    "timeUI": 1.5,
+    "tokII": 28.2,
+    "tokSO": 16.9,
+    "tokEI": 21.1,
+    "tokUI": 19.0,
+    "mult": {
+      "api": 1,
+      "20": 58.0,
+      "100": 56.0,
+      "200": 59.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Haiku 5.5",
+    "level": "medium",
+    "shape": "square",
+    "ii": 24.6,
+    "so": 33.0,
+    "ei": 31.8,
+    "ui": 32.4,
+    "costII": 0.092,
+    "costSO": 0.048,
+    "costEI": 0.067,
+    "costUI": 0.058,
+    "timeII": 4.0,
+    "timeSO": 2.7,
+    "timeEI": 3.1,
+    "timeUI": 2.9,
+    "tokII": 53.3,
+    "tokSO": 36.0,
+    "tokEI": 41.5,
+    "tokUI": 38.8,
+    "mult": {
+      "api": 1,
+      "20": 60.0,
+      "100": 58.0,
+      "200": 60.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Haiku 5.5",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 29.9,
+    "so": 37.1,
+    "ei": 36.5,
+    "ui": 36.8,
+    "costII": 0.159,
+    "costSO": 0.076,
+    "costEI": 0.117,
+    "costUI": 0.097,
+    "timeII": 6.5,
+    "timeSO": 4.0,
+    "timeEI": 5.1,
+    "timeUI": 4.6,
+    "tokII": 88.1,
+    "tokSO": 55.1,
+    "tokEI": 69.5,
+    "tokUI": 62.3,
+    "mult": {
+      "api": 1,
+      "20": 62.0,
+      "100": 60.0,
+      "200": 62.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Haiku 5.5",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 34.6,
+    "so": 39.1,
+    "ei": 40.6,
+    "ui": 39.9,
+    "costII": 0.248,
+    "costSO": 0.121,
+    "costEI": 0.185,
+    "costUI": 0.153,
+    "timeII": 9.8,
+    "timeSO": 5.8,
+    "timeEI": 7.8,
+    "timeUI": 6.8,
+    "tokII": 136.2,
+    "tokSO": 83.3,
+    "tokEI": 109.0,
+    "tokUI": 96.2,
+    "mult": {
+      "api": 1,
+      "20": 62.0,
+      "100": 60.0,
+      "200": 62.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Haiku 5.5",
+    "level": "max",
+    "shape": "star",
+    "ii": 36.5,
+    "so": 39.1,
+    "ei": 42.5,
+    "ui": 40.8,
+    "costII": 0.411,
+    "costSO": 0.222,
+    "costEI": 0.309,
+    "costUI": 0.266,
+    "timeII": 14.7,
+    "timeSO": 10.0,
+    "timeEI": 11.9,
+    "timeUI": 11.0,
+    "tokII": 226.0,
+    "tokSO": 152.6,
+    "tokEI": 184.2,
+    "tokUI": 168.4,
+    "mult": {
+      "api": 1,
+      "20": 62.0,
+      "100": 60.0,
+      "200": 62.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Fable 5.2",
+    "level": "low",
+    "shape": "circle",
+    "ii": 53.9,
+    "so": 61.3,
+    "ei": 61.6,
+    "ui": 61.5,
+    "costII": 3.097,
+    "costSO": 2.214,
+    "costEI": 2.263,
+    "costUI": 2.239,
+    "timeII": 5.4,
+    "timeSO": 4.0,
+    "timeEI": 4.1,
+    "timeUI": 4.1,
+    "tokII": 35.9,
+    "tokSO": 25.8,
+    "tokEI": 27.1,
+    "tokUI": 26.5,
+    "mult": {
+      "api": 1,
+      "20": 20.0,
+      "100": 19.0,
+      "200": 21.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Fable 5.2",
+    "level": "medium",
+    "shape": "square",
+    "ii": 56.4,
+    "so": 62.0,
+    "ei": 64.7,
+    "ui": 63.4,
+    "costII": 3.803,
+    "costSO": 2.599,
+    "costEI": 2.79,
+    "costUI": 2.695,
+    "timeII": 6.8,
+    "timeSO": 4.6,
+    "timeEI": 5.1,
+    "timeUI": 4.9,
+    "tokII": 43.1,
+    "tokSO": 30.2,
+    "tokEI": 32.7,
+    "tokUI": 31.5,
+    "mult": {
+      "api": 1,
+      "20": 22.0,
+      "100": 20.0,
+      "200": 22.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Fable 5.2",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 61.8,
+    "so": 63.8,
+    "ei": 69.6,
+    "ui": 66.7,
+    "costII": 9.078,
+    "costSO": 5.326,
+    "costEI": 6.671,
+    "costUI": 5.999,
+    "timeII": 14.6,
+    "timeSO": 9.1,
+    "timeEI": 11.0,
+    "timeUI": 10.1,
+    "tokII": 97.8,
+    "tokSO": 58.7,
+    "tokEI": 73.7,
+    "tokUI": 66.2,
+    "mult": {
+      "api": 1,
+      "20": 22.0,
+      "100": 20.0,
+      "200": 22.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Fable 5.2",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 62.2,
+    "so": 65.4,
+    "ei": 70.2,
+    "ui": 67.8,
+    "costII": 14.829,
+    "costSO": 9.467,
+    "costEI": 10.996,
+    "costUI": 10.232,
+    "timeII": 25.5,
+    "timeSO": 14.9,
+    "timeEI": 19.3,
+    "timeUI": 17.1,
+    "tokII": 161.9,
+    "tokSO": 97.9,
+    "tokEI": 122.2,
+    "tokUI": 110.1,
+    "mult": {
+      "api": 1,
+      "20": 22.0,
+      "100": 21.0,
+      "200": 23.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Claude",
+    "model": "Fable 5.2",
+    "level": "max",
+    "shape": "star",
+    "ii": 64.6,
+    "so": 67.4,
+    "ei": 72.6,
+    "ui": 70.0,
+    "costII": 26.539,
+    "costSO": 19.554,
+    "costEI": 20.078,
+    "costUI": 19.816,
+    "timeII": 40.8,
+    "timeSO": 29.7,
+    "timeEI": 31.3,
+    "timeUI": 30.5,
+    "tokII": 273.8,
+    "tokSO": 192.3,
+    "tokEI": 210.4,
+    "tokUI": 201.4,
+    "mult": {
+      "api": 1,
+      "20": 22.0,
+      "100": 21.0,
+      "200": 23.0
+    },
+    "color": "#c2593f",
+    "darkColor": "#f87171"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6.2",
+    "level": "low",
+    "shape": "circle",
+    "ii": 45.7,
+    "so": 48.6,
+    "ei": 50.5,
+    "ui": 49.6,
+    "costII": 0.662,
+    "costSO": 0.35,
+    "costEI": 0.396,
+    "costUI": 0.373,
+    "timeII": 1.5,
+    "timeSO": 1.1,
+    "timeEI": 1.0,
+    "timeUI": 1.1,
+    "tokII": 5.2,
+    "tokSO": 2.7,
+    "tokEI": 3.5,
+    "tokUI": 3.1,
+    "mult": {
+      "api": 1,
+      "20": 11.5,
+      "100": 13.0,
+      "200": 14.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6.2",
+    "level": "medium",
+    "shape": "square",
+    "ii": 57.0,
+    "so": 57.3,
+    "ei": 59.9,
+    "ui": 58.6,
+    "costII": 1.618,
+    "costSO": 0.647,
+    "costEI": 1.059,
+    "costUI": 0.853,
+    "timeII": 3.8,
+    "timeSO": 2.0,
+    "timeEI": 2.7,
+    "timeUI": 2.4,
+    "tokII": 13.2,
+    "tokSO": 5.3,
+    "tokEI": 9.2,
+    "tokUI": 7.3,
+    "mult": {
+      "api": 1,
+      "20": 12.5,
+      "100": 14.0,
+      "200": 15.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6.2",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 60.1,
+    "so": 61.6,
+    "ei": 63.6,
+    "ui": 62.6,
+    "costII": 2.074,
+    "costSO": 1.15,
+    "costEI": 1.438,
+    "costUI": 1.294,
+    "timeII": 5.1,
+    "timeSO": 3.4,
+    "timeEI": 3.8,
+    "timeUI": 3.6,
+    "tokII": 17.8,
+    "tokSO": 9.6,
+    "tokEI": 13.3,
+    "tokUI": 11.5,
+    "mult": {
+      "api": 1,
+      "20": 12.5,
+      "100": 14.0,
+      "200": 15.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6.2",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 61.6,
+    "so": 62.0,
+    "ei": 65.1,
+    "ui": 63.6,
+    "costII": 2.521,
+    "costSO": 1.413,
+    "costEI": 1.777,
+    "costUI": 1.595,
+    "timeII": 6.5,
+    "timeSO": 4.3,
+    "timeEI": 5.0,
+    "timeUI": 4.7,
+    "tokII": 22.2,
+    "tokSO": 12.2,
+    "tokEI": 16.9,
+    "tokUI": 14.5,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 12.5,
+      "200": 14.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6.2",
+    "level": "max",
+    "shape": "star",
+    "ii": 62.1,
+    "so": 63.3,
+    "ei": 66.6,
+    "ui": 64.9,
+    "costII": 3.998,
+    "costSO": 2.139,
+    "costEI": 2.926,
+    "costUI": 2.532,
+    "timeII": 11.5,
+    "timeSO": 7.4,
+    "timeEI": 9.2,
+    "timeUI": 8.3,
+    "tokII": 41.0,
+    "tokSO": 21.3,
+    "tokEI": 32.8,
+    "tokUI": 27.0,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 12.5,
+      "200": 14.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.2",
+    "level": "low",
+    "shape": "circle",
+    "ii": 40.6,
+    "so": 48.4,
+    "ei": 44.4,
+    "ui": 46.4,
+    "costII": 0.184,
+    "costSO": 0.117,
+    "costEI": 0.115,
+    "costUI": 0.116,
+    "timeII": 1.4,
+    "timeSO": 1.1,
+    "timeEI": 1.0,
+    "timeUI": 1.1,
+    "tokII": 6.0,
+    "tokSO": 3.8,
+    "tokEI": 4.2,
+    "tokUI": 4.0,
+    "mult": {
+      "api": 1,
+      "20": 14.5,
+      "100": 15.5,
+      "200": 17.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.2",
+    "level": "medium",
+    "shape": "square",
+    "ii": 52.7,
+    "so": 56.3,
+    "ei": 56.2,
+    "ui": 56.3,
+    "costII": 0.406,
+    "costSO": 0.238,
+    "costEI": 0.28,
+    "costUI": 0.259,
+    "timeII": 3.1,
+    "timeSO": 2.1,
+    "timeEI": 2.3,
+    "timeUI": 2.2,
+    "tokII": 13.7,
+    "tokSO": 8.0,
+    "tokEI": 10.1,
+    "tokUI": 9.1,
+    "mult": {
+      "api": 1,
+      "20": 15.5,
+      "100": 16.5,
+      "200": 18.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.2",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 54.9,
+    "so": 58.0,
+    "ei": 58.7,
+    "ui": 58.4,
+    "costII": 0.564,
+    "costSO": 0.33,
+    "costEI": 0.399,
+    "costUI": 0.365,
+    "timeII": 4.2,
+    "timeSO": 2.9,
+    "timeEI": 3.2,
+    "timeUI": 3.1,
+    "tokII": 20.2,
+    "tokSO": 11.4,
+    "tokEI": 15.3,
+    "tokUI": 13.4,
+    "mult": {
+      "api": 1,
+      "20": 15.5,
+      "100": 16.5,
+      "200": 18.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.2",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 55.7,
+    "so": 57.9,
+    "ei": 59.9,
+    "ui": 58.9,
+    "costII": 0.648,
+    "costSO": 0.409,
+    "costEI": 0.471,
+    "costUI": 0.44,
+    "timeII": 4.9,
+    "timeSO": 3.7,
+    "timeEI": 3.9,
+    "timeUI": 3.8,
+    "tokII": 24.3,
+    "tokSO": 14.7,
+    "tokEI": 19.1,
+    "tokUI": 16.9,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 14.5,
+      "200": 16.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.2",
+    "level": "max",
+    "shape": "star",
+    "ii": 57.3,
+    "so": 59.4,
+    "ei": 61.2,
+    "ui": 60.3,
+    "costII": 1.014,
+    "costSO": 0.6,
+    "costEI": 0.752,
+    "costUI": 0.676,
+    "timeII": 7.9,
+    "timeSO": 5.8,
+    "timeEI": 6.4,
+    "timeUI": 6.1,
+    "tokII": 40.4,
+    "tokSO": 23.6,
+    "tokEI": 32.5,
+    "tokUI": 28.1,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 14.5,
+      "200": 16.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6",
+    "level": "low",
+    "shape": "circle",
+    "ii": 43.3,
+    "so": 49.9,
+    "ei": 49.8,
+    "ui": 49.8,
+    "costII": 1.424,
+    "costSO": 0.869,
+    "costEI": 0.933,
+    "costUI": 0.901,
+    "timeII": 3.4,
+    "timeSO": 1.9,
+    "timeEI": 2.4,
+    "timeUI": 2.2,
+    "tokII": 9.1,
+    "tokSO": 5.2,
+    "tokEI": 6.5,
+    "tokUI": 5.9,
+    "mult": {
+      "api": 1,
+      "20": 11.5,
+      "100": 13.0,
+      "200": 14.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6",
+    "level": "medium",
+    "shape": "square",
+    "ii": 51.6,
+    "so": 55.7,
+    "ei": 56.8,
+    "ui": 56.3,
+    "costII": 2.732,
+    "costSO": 1.683,
+    "costEI": 1.921,
+    "costUI": 1.802,
+    "timeII": 6.6,
+    "timeSO": 3.9,
+    "timeEI": 4.9,
+    "timeUI": 4.4,
+    "tokII": 18.1,
+    "tokSO": 10.8,
+    "tokEI": 13.5,
+    "tokUI": 12.2,
+    "mult": {
+      "api": 1,
+      "20": 12.5,
+      "100": 14.0,
+      "200": 15.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 54.8,
+    "so": 57.2,
+    "ei": 60.0,
+    "ui": 58.6,
+    "costII": 3.239,
+    "costSO": 1.981,
+    "costEI": 2.298,
+    "costUI": 2.14,
+    "timeII": 9.0,
+    "timeSO": 4.6,
+    "timeEI": 6.8,
+    "timeUI": 5.7,
+    "tokII": 23.1,
+    "tokSO": 13.2,
+    "tokEI": 17.5,
+    "tokUI": 15.4,
+    "mult": {
+      "api": 1,
+      "20": 12.5,
+      "100": 14.0,
+      "200": 15.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 55.3,
+    "so": 57.9,
+    "ei": 60.4,
+    "ui": 59.2,
+    "costII": 3.659,
+    "costSO": 2.572,
+    "costEI": 2.693,
+    "costUI": 2.633,
+    "timeII": 10.8,
+    "timeSO": 6.6,
+    "timeEI": 8.5,
+    "timeUI": 7.6,
+    "tokII": 26.7,
+    "tokSO": 17.6,
+    "tokEI": 21.0,
+    "tokUI": 19.3,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 12.5,
+      "200": 14.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Astra 6",
+    "level": "max",
+    "shape": "star",
+    "ii": 56.9,
+    "so": 58.0,
+    "ei": 61.8,
+    "ui": 59.9,
+    "costII": 6.245,
+    "costSO": 3.543,
+    "costEI": 4.554,
+    "costUI": 4.049,
+    "timeII": 20.4,
+    "timeSO": 10.8,
+    "timeEI": 15.5,
+    "timeUI": 13.2,
+    "tokII": 52.0,
+    "tokSO": 26.2,
+    "tokEI": 39.5,
+    "tokUI": 32.9,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 12.5,
+      "200": 14.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.1",
+    "level": "low",
+    "shape": "circle",
+    "ii": 34.8,
+    "so": 45.6,
+    "ei": 42.6,
+    "ui": 44.1,
+    "costII": 0.161,
+    "costSO": 0.126,
+    "costEI": 0.101,
+    "costUI": 0.114,
+    "timeII": 1.9,
+    "timeSO": 1.3,
+    "timeEI": 1.4,
+    "timeUI": 1.4,
+    "tokII": 5.8,
+    "tokSO": 4.0,
+    "tokEI": 4.2,
+    "tokUI": 4.1,
+    "mult": {
+      "api": 1,
+      "20": 14.5,
+      "100": 15.5,
+      "200": 17.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.1",
+    "level": "medium",
+    "shape": "square",
+    "ii": 46.3,
+    "so": 53.3,
+    "ei": 52.1,
+    "ui": 52.7,
+    "costII": 0.359,
+    "costSO": 0.226,
+    "costEI": 0.245,
+    "costUI": 0.236,
+    "timeII": 4.3,
+    "timeSO": 2.7,
+    "timeEI": 3.2,
+    "timeUI": 3.0,
+    "tokII": 13.5,
+    "tokSO": 8.4,
+    "tokEI": 10.1,
+    "tokUI": 9.3,
+    "mult": {
+      "api": 1,
+      "20": 15.5,
+      "100": 16.5,
+      "200": 18.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.1",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 50.3,
+    "so": 55.4,
+    "ei": 55.4,
+    "ui": 55.4,
+    "costII": 0.591,
+    "costSO": 0.349,
+    "costEI": 0.419,
+    "costUI": 0.384,
+    "timeII": 7.4,
+    "timeSO": 4.5,
+    "timeEI": 5.7,
+    "timeUI": 5.1,
+    "tokII": 22.6,
+    "tokSO": 13.7,
+    "tokEI": 17.3,
+    "tokUI": 15.5,
+    "mult": {
+      "api": 1,
+      "20": 15.5,
+      "100": 16.5,
+      "200": 18.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.1",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 52.5,
+    "so": 57.2,
+    "ei": 57.5,
+    "ui": 57.4,
+    "costII": 0.764,
+    "costSO": 0.42,
+    "costEI": 0.548,
+    "costUI": 0.484,
+    "timeII": 9.7,
+    "timeSO": 6.0,
+    "timeEI": 7.4,
+    "timeUI": 6.7,
+    "tokII": 30.2,
+    "tokSO": 17.3,
+    "tokEI": 23.3,
+    "tokUI": 20.3,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 14.5,
+      "200": 16.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Sol 6.1",
+    "level": "max",
+    "shape": "star",
+    "ii": 54.6,
+    "so": 57.6,
+    "ei": 59.4,
+    "ui": 58.5,
+    "costII": 1.272,
+    "costSO": 0.824,
+    "costEI": 0.953,
+    "costUI": 0.889,
+    "timeII": 23.1,
+    "timeSO": 15.3,
+    "timeEI": 17.9,
+    "timeUI": 16.6,
+    "tokII": 67.8,
+    "tokSO": 40.4,
+    "tokEI": 52.5,
+    "tokUI": 46.5,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 14.5,
+      "200": 16.5
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Terra 6.1",
+    "level": "nr",
+    "shape": "circle",
+    "ii": 30.5,
+    "so": 40.0,
+    "ei": 32.8,
+    "ui": 36.4,
+    "costII": 0.226,
+    "costSO": 0.105,
+    "costEI": 0.146,
+    "costUI": 0.126,
+    "timeII": 2.5,
+    "timeSO": 1.7,
+    "timeEI": 1.7,
+    "timeUI": 1.7,
+    "tokII": 9.5,
+    "tokSO": 6.0,
+    "tokEI": 6.6,
+    "tokUI": 6.3,
+    "mult": {
+      "api": 1,
+      "20": 19.0,
+      "100": 21.0,
+      "200": 23.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Terra 6.1",
+    "level": "low",
+    "shape": "circle",
+    "ii": 29.4,
+    "so": 42.2,
+    "ei": 35.2,
+    "ui": 38.7,
+    "costII": 0.071,
+    "costSO": 0.061,
+    "costEI": 0.043,
+    "costUI": 0.052,
+    "timeII": 1.2,
+    "timeSO": 1.2,
+    "timeEI": 0.8,
+    "timeUI": 1.0,
+    "tokII": 4.4,
+    "tokSO": 3.9,
+    "tokEI": 3.1,
+    "tokUI": 3.5,
+    "mult": {
+      "api": 1,
+      "20": 19.0,
+      "100": 21.0,
+      "200": 23.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Terra 6.1",
+    "level": "medium",
+    "shape": "square",
+    "ii": 38.2,
+    "so": 45.4,
+    "ei": 42.6,
+    "ui": 44.0,
+    "costII": 0.169,
+    "costSO": 0.097,
+    "costEI": 0.112,
+    "costUI": 0.105,
+    "timeII": 2.8,
+    "timeSO": 1.9,
+    "timeEI": 2.0,
+    "timeUI": 2.0,
+    "tokII": 10.9,
+    "tokSO": 6.6,
+    "tokEI": 7.9,
+    "tokUI": 7.3,
+    "mult": {
+      "api": 1,
+      "20": 20.0,
+      "100": 22.0,
+      "200": 24.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Terra 6.1",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 42.4,
+    "so": 47.4,
+    "ei": 46.4,
+    "ui": 46.9,
+    "costII": 0.259,
+    "costSO": 0.13,
+    "costEI": 0.176,
+    "costUI": 0.153,
+    "timeII": 4.2,
+    "timeSO": 2.5,
+    "timeEI": 3.1,
+    "timeUI": 2.8,
+    "tokII": 16.7,
+    "tokSO": 9.1,
+    "tokEI": 12.5,
+    "tokUI": 10.8,
+    "mult": {
+      "api": 1,
+      "20": 20.0,
+      "100": 22.0,
+      "200": 24.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Terra 6.1",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 45.3,
+    "so": 48.7,
+    "ei": 49.4,
+    "ui": 49.1,
+    "costII": 0.401,
+    "costSO": 0.178,
+    "costEI": 0.279,
+    "costUI": 0.229,
+    "timeII": 6.5,
+    "timeSO": 3.7,
+    "timeEI": 5.0,
+    "timeUI": 4.4,
+    "tokII": 26.2,
+    "tokSO": 13.0,
+    "tokEI": 20.1,
+    "tokUI": 16.6,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 19.0,
+      "200": 21.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Terra 6.1",
+    "level": "max",
+    "shape": "star",
+    "ii": 51.3,
+    "so": 50.0,
+    "ei": 54.7,
+    "ui": 52.4,
+    "costII": 0.961,
+    "costSO": 0.332,
+    "costEI": 0.684,
+    "costUI": 0.508,
+    "timeII": 14.3,
+    "timeSO": 7.5,
+    "timeEI": 11.4,
+    "timeUI": 9.5,
+    "tokII": 59.9,
+    "tokSO": 27.5,
+    "tokEI": 48.0,
+    "tokUI": 37.8,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 19.0,
+      "200": 21.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Luna 6",
+    "level": "medium",
+    "shape": "square",
+    "ii": 18.5,
+    "so": 33.8,
+    "ei": 24.9,
+    "ui": 29.3,
+    "costII": 0.042,
+    "costSO": 0.017,
+    "costEI": 0.028,
+    "costUI": 0.023,
+    "timeII": 3.5,
+    "timeSO": 2.1,
+    "timeEI": 2.6,
+    "timeUI": 2.4,
+    "tokII": 19.8,
+    "tokSO": 11.6,
+    "tokEI": 14.7,
+    "tokUI": 13.1,
+    "mult": {
+      "api": 1,
+      "20": 24.0,
+      "100": 27.0,
+      "200": 30.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Luna 6",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 21.4,
+    "so": 37.8,
+    "ei": 27.3,
+    "ui": 32.6,
+    "costII": 0.073,
+    "costSO": 0.027,
+    "costEI": 0.05,
+    "costUI": 0.039,
+    "timeII": 5.9,
+    "timeSO": 3.4,
+    "timeEI": 4.4,
+    "timeUI": 3.9,
+    "tokII": 32.8,
+    "tokSO": 19.2,
+    "tokEI": 24.8,
+    "tokUI": 22.0,
+    "mult": {
+      "api": 1,
+      "20": 24.0,
+      "100": 27.0,
+      "200": 30.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Luna 6",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 23.5,
+    "so": 39.4,
+    "ei": 29.0,
+    "ui": 34.2,
+    "costII": 0.104,
+    "costSO": 0.034,
+    "costEI": 0.072,
+    "costUI": 0.053,
+    "timeII": 7.3,
+    "timeSO": 4.2,
+    "timeEI": 5.6,
+    "timeUI": 4.9,
+    "tokII": 43.9,
+    "tokSO": 25.2,
+    "tokEI": 33.7,
+    "tokUI": 29.5,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 23.0,
+      "200": 26.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Open AI",
+    "model": "Luna 6",
+    "level": "max",
+    "shape": "star",
+    "ii": 27.9,
+    "so": 43.2,
+    "ei": 33.3,
+    "ui": 38.3,
+    "costII": 0.152,
+    "costSO": 0.066,
+    "costEI": 0.109,
+    "costUI": 0.088,
+    "timeII": 12.3,
+    "timeSO": 7.6,
+    "timeEI": 9.7,
+    "timeUI": 8.6,
+    "tokII": 75.3,
+    "tokSO": 47.6,
+    "tokEI": 59.7,
+    "tokUI": 53.7,
+    "mult": {
+      "api": 1,
+      "20": 1.0,
+      "100": 23.0,
+      "200": 26.0
+    },
+    "color": "#0f172a",
+    "darkColor": "#f8fafc"
+  },
+  {
+    "vendor": "Google",
+    "model": "Neon 4",
+    "level": "low",
+    "shape": "circle",
+    "ii": 44.0,
+    "so": 55.0,
+    "ei": 48.4,
+    "ui": 51.7,
+    "costII": 0.75,
+    "costSO": 0.411,
+    "costEI": 0.533,
+    "costUI": 0.472,
+    "timeII": 3.7,
+    "timeSO": 2.4,
+    "timeEI": 2.9,
+    "timeUI": 2.7,
+    "tokII": 24.5,
+    "tokSO": 13.9,
+    "tokEI": 19.1,
+    "tokUI": 16.5,
+    "mult": {
+      "api": 1,
+      "20": 4.4,
+      "100": 5.6,
+      "200": 7.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Neon 4",
+    "level": "medium",
+    "shape": "square",
+    "ii": 55.0,
+    "so": 59.5,
+    "ei": 60.5,
+    "ui": 60.0,
+    "costII": 1.9,
+    "costSO": 0.885,
+    "costEI": 1.349,
+    "costUI": 1.117,
+    "timeII": 8.3,
+    "timeSO": 4.6,
+    "timeEI": 6.5,
+    "timeUI": 5.6,
+    "tokII": 57.7,
+    "tokSO": 27.5,
+    "tokEI": 45.0,
+    "tokUI": 36.3,
+    "mult": {
+      "api": 1,
+      "20": 4.4,
+      "100": 5.6,
+      "200": 7.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Neon 4",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 60.0,
+    "so": 62.2,
+    "ei": 65.4,
+    "ui": 63.8,
+    "costII": 3.74,
+    "costSO": 1.633,
+    "costEI": 2.655,
+    "costUI": 2.144,
+    "timeII": 14.8,
+    "timeSO": 7.8,
+    "timeEI": 11.5,
+    "timeUI": 9.7,
+    "tokII": 107.6,
+    "tokSO": 47.8,
+    "tokEI": 83.9,
+    "tokUI": 65.9,
+    "mult": {
+      "api": 1,
+      "20": 4.2,
+      "100": 5.4,
+      "200": 6.8
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Neon 4",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 61.0,
+    "so": 63.8,
+    "ei": 66.5,
+    "ui": 65.2,
+    "costII": 6.44,
+    "costSO": 2.677,
+    "costEI": 4.572,
+    "costUI": 3.625,
+    "timeII": 21.5,
+    "timeSO": 11.7,
+    "timeEI": 16.8,
+    "timeUI": 14.3,
+    "tokII": 169.5,
+    "tokSO": 77.1,
+    "tokEI": 132.2,
+    "tokUI": 104.6,
+    "mult": {
+      "api": 1,
+      "20": 4.2,
+      "100": 5.4,
+      "200": 6.8
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Carbon 4",
+    "level": "low",
+    "shape": "circle",
+    "ii": 54.2,
+    "so": 53.0,
+    "ei": 60.2,
+    "ui": 56.6,
+    "costII": 5.221,
+    "costSO": 2.494,
+    "costEI": 3.626,
+    "costUI": 3.06,
+    "timeII": 28.9,
+    "timeSO": 9.6,
+    "timeEI": 22.9,
+    "timeUI": 16.3,
+    "tokII": 86.2,
+    "tokSO": 31.0,
+    "tokEI": 68.3,
+    "tokUI": 49.7,
+    "mult": {
+      "api": 1,
+      "20": 4.4,
+      "100": 5.6,
+      "200": 7.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Carbon 4",
+    "level": "medium",
+    "shape": "square",
+    "ii": 58.3,
+    "so": 57.8,
+    "ei": 63.9,
+    "ui": 60.8,
+    "costII": 4.678,
+    "costSO": 2.728,
+    "costEI": 3.311,
+    "costUI": 3.02,
+    "timeII": 29.6,
+    "timeSO": 13.3,
+    "timeEI": 22.9,
+    "timeUI": 18.1,
+    "tokII": 103.0,
+    "tokSO": 52.8,
+    "tokEI": 79.7,
+    "tokUI": 66.3,
+    "mult": {
+      "api": 1,
+      "20": 4.4,
+      "100": 5.6,
+      "200": 7.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Carbon 4",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 60.0,
+    "so": 60.9,
+    "ei": 65.3,
+    "ui": 63.1,
+    "costII": 5.485,
+    "costSO": 3.226,
+    "costEI": 3.944,
+    "costUI": 3.585,
+    "timeII": 33.4,
+    "timeSO": 19.4,
+    "timeEI": 27.3,
+    "timeUI": 23.4,
+    "tokII": 122.8,
+    "tokSO": 64.3,
+    "tokEI": 100.2,
+    "tokUI": 82.3,
+    "mult": {
+      "api": 1,
+      "20": 4.2,
+      "100": 5.4,
+      "200": 6.8
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Argon 4",
+    "level": "medium",
+    "shape": "square",
+    "ii": 47.6,
+    "so": 55.8,
+    "ei": 52.7,
+    "ui": 54.3,
+    "costII": 4.315,
+    "costSO": 3.264,
+    "costEI": 2.979,
+    "costUI": 3.122,
+    "timeII": 28.0,
+    "timeSO": 12.9,
+    "timeEI": 20.0,
+    "timeUI": 16.5,
+    "tokII": 100.4,
+    "tokSO": 47.4,
+    "tokEI": 71.7,
+    "tokUI": 59.6,
+    "mult": {
+      "api": 1,
+      "20": 4.0,
+      "100": 5.0,
+      "200": 6.5
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Argon 4",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 50.4,
+    "so": 57.2,
+    "ei": 57.3,
+    "ui": 57.3,
+    "costII": 4.973,
+    "costSO": 3.954,
+    "costEI": 3.473,
+    "costUI": 3.714,
+    "timeII": 29.2,
+    "timeSO": 12.7,
+    "timeEI": 21.6,
+    "timeUI": 17.2,
+    "tokII": 116.4,
+    "tokSO": 54.8,
+    "tokEI": 86.1,
+    "tokUI": 70.4,
+    "mult": {
+      "api": 1,
+      "20": 3.8,
+      "100": 4.8,
+      "200": 6.2
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Flash 3.8",
+    "level": "low",
+    "shape": "circle",
+    "ii": 22.5,
+    "so": 34.8,
+    "ei": 31.3,
+    "ui": 33.1,
+    "costII": 1.95,
+    "costSO": 0.23,
+    "costEI": 4.656,
+    "costUI": 2.443,
+    "timeII": 8.5,
+    "timeSO": 0.9,
+    "timeEI": 3.7,
+    "timeUI": 2.3,
+    "tokII": 57.0,
+    "tokSO": 5.4,
+    "tokEI": 23.3,
+    "tokUI": 14.4,
+    "mult": {
+      "api": 1,
+      "20": 20.0,
+      "100": 28.0,
+      "200": 36.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Flash 3.8",
+    "level": "medium",
+    "shape": "square",
+    "ii": 30.1,
+    "so": 47.2,
+    "ei": 37.5,
+    "ui": 42.4,
+    "costII": 6.259,
+    "costSO": 1.876,
+    "costEI": 4.271,
+    "costUI": 3.074,
+    "timeII": 11.3,
+    "timeSO": 7.9,
+    "timeEI": 8.5,
+    "timeUI": 8.2,
+    "tokII": 82.1,
+    "tokSO": 52.4,
+    "tokEI": 61.3,
+    "tokUI": 56.8,
+    "mult": {
+      "api": 1,
+      "20": 22.0,
+      "100": 30.0,
+      "200": 38.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Flash 3.8",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 30.8,
+    "so": 46.5,
+    "ei": 38.8,
+    "ui": 42.7,
+    "costII": 7.766,
+    "costSO": 2.582,
+    "costEI": 5.353,
+    "costUI": 3.968,
+    "timeII": 14.1,
+    "timeSO": 9.9,
+    "timeEI": 10.9,
+    "timeUI": 10.4,
+    "tokII": 98.9,
+    "tokSO": 64.2,
+    "tokEI": 76.7,
+    "tokUI": 70.5,
+    "mult": {
+      "api": 1,
+      "20": 22.0,
+      "100": 30.0,
+      "200": 38.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Hydrogen 4",
+    "level": "low",
+    "shape": "circle",
+    "ii": 26.9,
+    "so": 41.7,
+    "ei": 36.3,
+    "ui": 39.0,
+    "costII": 0.292,
+    "costSO": 0.13,
+    "costEI": 0.196,
+    "costUI": 0.163,
+    "timeII": 1.5,
+    "timeSO": 0.9,
+    "timeEI": 1.1,
+    "timeUI": 1.0,
+    "tokII": 14.1,
+    "tokSO": 8.7,
+    "tokEI": 10.4,
+    "tokUI": 9.6,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 14.0,
+      "200": 18.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Hydrogen 4",
+    "level": "medium",
+    "shape": "square",
+    "ii": 41.2,
+    "so": 51.8,
+    "ei": 49.1,
+    "ui": 50.5,
+    "costII": 0.798,
+    "costSO": 0.292,
+    "costEI": 0.573,
+    "costUI": 0.433,
+    "timeII": 4.0,
+    "timeSO": 1.9,
+    "timeEI": 3.1,
+    "timeUI": 2.5,
+    "tokII": 39.4,
+    "tokSO": 18.4,
+    "tokEI": 30.8,
+    "tokUI": 24.6,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 14.0,
+      "200": 18.0
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Hydrogen 4",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 50.8,
+    "so": 55.4,
+    "ei": 57.0,
+    "ui": 56.2,
+    "costII": 1.873,
+    "costSO": 0.666,
+    "costEI": 1.357,
+    "costUI": 1.012,
+    "timeII": 7.9,
+    "timeSO": 3.9,
+    "timeEI": 6.3,
+    "timeUI": 5.1,
+    "tokII": 85.0,
+    "tokSO": 36.4,
+    "tokEI": 67.2,
+    "tokUI": 51.8,
+    "mult": {
+      "api": 1,
+      "20": 9.5,
+      "100": 13.5,
+      "200": 17.5
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "Google",
+    "model": "Hydrogen 4",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 53.9,
+    "so": 57.7,
+    "ei": 60.1,
+    "ui": 58.9,
+    "costII": 3.16,
+    "costSO": 1.279,
+    "costEI": 2.416,
+    "costUI": 1.848,
+    "timeII": 14.9,
+    "timeSO": 7.4,
+    "timeEI": 12.8,
+    "timeUI": 10.1,
+    "tokII": 154.4,
+    "tokSO": 73.2,
+    "tokEI": 132.1,
+    "tokUI": 102.7,
+    "mult": {
+      "api": 1,
+      "20": 9.5,
+      "100": 13.5,
+      "200": 17.5
+    },
+    "color": "#15803d",
+    "darkColor": "#34d399"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "Flash v4.1",
+    "level": "low",
+    "shape": "circle",
+    "ii": 18.5,
+    "so": 39.7,
+    "ei": 25.0,
+    "ui": 32.4,
+    "costII": 0.425,
+    "costSO": 0.261,
+    "costEI": 0.306,
+    "costUI": 0.284,
+    "timeII": 7.0,
+    "timeSO": 4.3,
+    "timeEI": 5.2,
+    "timeUI": 4.8,
+    "tokII": 65.4,
+    "tokSO": 41.4,
+    "tokEI": 48.4,
+    "tokUI": 44.9,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 10.0,
+      "200": 10.0
+    },
+    "color": "#1d4ed8",
+    "darkColor": "#60a5fa"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "Flash v4.1",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 28.6,
+    "so": 48.4,
+    "ei": 34.4,
+    "ui": 41.4,
+    "costII": 0.456,
+    "costSO": 0.161,
+    "costEI": 0.326,
+    "costUI": 0.244,
+    "timeII": 10.3,
+    "timeSO": 6.0,
+    "timeEI": 7.9,
+    "timeUI": 7.0,
+    "tokII": 110.4,
+    "tokSO": 60.1,
+    "tokEI": 84.7,
+    "tokUI": 72.4,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 10.0,
+      "200": 10.0
+    },
+    "color": "#1d4ed8",
+    "darkColor": "#60a5fa"
+  },
+  {
+    "vendor": "DeepSeek",
+    "model": "Flash v4.1",
+    "level": "max",
+    "shape": "star",
+    "ii": 32.6,
+    "so": 49.2,
+    "ei": 37.6,
+    "ui": 43.4,
+    "costII": 0.602,
+    "costSO": 0.267,
+    "costEI": 0.438,
+    "costUI": 0.353,
+    "timeII": 13.1,
+    "timeSO": 8.6,
+    "timeEI": 10.3,
+    "timeUI": 9.5,
+    "tokII": 139.0,
+    "tokSO": 83.9,
+    "tokEI": 110.1,
+    "tokUI": 97.0,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 10.0,
+      "200": 10.0
+    },
+    "color": "#1d4ed8",
+    "darkColor": "#60a5fa"
+  },
+  {
+    "vendor": "GLM",
+    "model": "GLM-5.3-Flash",
+    "level": "low",
+    "shape": "circle",
+    "ii": 27.8,
+    "so": 44.5,
+    "ei": 34.5,
+    "ui": 39.5,
+    "costII": 0.583,
+    "costSO": 0.309,
+    "costEI": 0.446,
+    "costUI": 0.378,
+    "timeII": 39.5,
+    "timeSO": 14.5,
+    "timeEI": 33.0,
+    "timeUI": 23.8,
+    "tokII": 134.2,
+    "tokSO": 48.4,
+    "tokEI": 112.1,
+    "tokUI": 80.3,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 11.0,
+      "200": 12.5
+    },
+    "color": "#0284c7",
+    "darkColor": "#38bdf8"
+  },
+  {
+    "vendor": "GLM",
+    "model": "GLM-5.3",
+    "level": "low",
+    "shape": "circle",
+    "ii": 23.1,
+    "so": 38.0,
+    "ei": 28.3,
+    "ui": 33.2,
+    "costII": 1.575,
+    "costSO": 0.293,
+    "costEI": 1.135,
+    "costUI": 0.714,
+    "timeII": 12.2,
+    "timeSO": 4.0,
+    "timeEI": 9.9,
+    "timeUI": 7.0,
+    "tokII": 52.0,
+    "tokSO": 14.0,
+    "tokEI": 42.5,
+    "tokUI": 28.3,
+    "mult": {
+      "api": 1,
+      "20": 6.5,
+      "100": 8.0,
+      "200": 9.5
+    },
+    "color": "#0284c7",
+    "darkColor": "#38bdf8"
+  },
+  {
+    "vendor": "GLM",
+    "model": "GLM-5.3",
+    "level": "max",
+    "shape": "star",
+    "ii": 31.7,
+    "so": 47.4,
+    "ei": 37.6,
+    "ui": 42.5,
+    "costII": 5.009,
+    "costSO": 1.871,
+    "costEI": 3.592,
+    "costUI": 2.732,
+    "timeII": 22.2,
+    "timeSO": 12.1,
+    "timeEI": 17.6,
+    "timeUI": 14.9,
+    "tokII": 119.0,
+    "tokSO": 53.4,
+    "tokEI": 94.3,
+    "tokUI": 73.9,
+    "mult": {
+      "api": 1,
+      "20": 6.5,
+      "100": 8.0,
+      "200": 9.5
+    },
+    "color": "#0284c7",
+    "darkColor": "#38bdf8"
+  },
+  {
+    "vendor": "Kimi",
+    "model": "Kimi K3.1 Pro",
+    "level": "max",
+    "shape": "star",
+    "ii": 46.5,
+    "so": 57.6,
+    "ei": 50.9,
+    "ui": 54.3,
+    "costII": 3.681,
+    "costSO": 2.495,
+    "costEI": 2.835,
+    "costUI": 2.665,
+    "timeII": 38.7,
+    "timeSO": 31.7,
+    "timeEI": 32.5,
+    "timeUI": 32.1,
+    "tokII": 72.2,
+    "tokSO": 58.4,
+    "tokEI": 60.7,
+    "tokUI": 59.6,
+    "mult": {
+      "api": 1,
+      "20": 8.5,
+      "100": 10.0,
+      "200": 11.5
+    },
+    "color": "#7c3aed",
+    "darkColor": "#a78bfa"
+  },
+  {
+    "vendor": "Qwen",
+    "model": "Qwen4 Max",
+    "level": "max",
+    "shape": "star",
+    "ii": 42.9,
+    "so": 56.9,
+    "ei": 50.1,
+    "ui": 53.5,
+    "costII": 3.268,
+    "costSO": 1.969,
+    "costEI": 2.48,
+    "costUI": 2.225,
+    "timeII": 31.9,
+    "timeSO": 20.5,
+    "timeEI": 24.9,
+    "timeUI": 22.7,
+    "tokII": 104.9,
+    "tokSO": 73.6,
+    "tokEI": 82.0,
+    "tokUI": 77.8,
+    "mult": {
+      "api": 1,
+      "20": 8.0,
+      "100": 10.0,
+      "200": 12.0
+    },
+    "color": "#d97706",
+    "darkColor": "#fbbf24"
+  },
+  {
+    "vendor": "Qwen",
+    "model": "Qwen3.8 Max",
+    "level": "max",
+    "shape": "star",
+    "ii": 33.7,
+    "so": 47.3,
+    "ei": 39.3,
+    "ui": 43.3,
+    "costII": 10.024,
+    "costSO": 6.032,
+    "costEI": 7.713,
+    "costUI": 6.873,
+    "timeII": 46.8,
+    "timeSO": 30.6,
+    "timeEI": 37.8,
+    "timeUI": 34.2,
+    "tokII": 170.8,
+    "tokSO": 108.9,
+    "tokEI": 138.0,
+    "tokUI": 123.5,
+    "mult": {
+      "api": 1,
+      "20": 8.0,
+      "100": 10.0,
+      "200": 12.0
+    },
+    "color": "#d97706",
+    "darkColor": "#fbbf24"
+  },
+  {
+    "vendor": "Qwen",
+    "model": "Qwen3.8-Flash-Next",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 28.6,
+    "so": 44.5,
+    "ei": 33.0,
+    "ui": 38.8,
+    "costII": 0.569,
+    "costSO": 0.492,
+    "costEI": 0.459,
+    "costUI": 0.476,
+    "timeII": 29.6,
+    "timeSO": 23.8,
+    "timeEI": 24.4,
+    "timeUI": 24.1,
+    "tokII": 147.7,
+    "tokSO": 102.8,
+    "tokEI": 121.6,
+    "tokUI": 112.2,
+    "mult": {
+      "api": 1,
+      "20": 12.0,
+      "100": 14.0,
+      "200": 16.0
+    },
+    "color": "#d97706",
+    "darkColor": "#fbbf24"
+  },
+  {
+    "vendor": "MiniMax",
+    "model": "MiniMax-M3.1-Flash",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 29.1,
+    "so": 50.8,
+    "ei": 34.3,
+    "ui": 42.6,
+    "costII": 0.491,
+    "costSO": 0.185,
+    "costEI": 0.355,
+    "costUI": 0.27,
+    "timeII": 16.6,
+    "timeSO": 9.6,
+    "timeEI": 12.8,
+    "timeUI": 11.2,
+    "tokII": 138.2,
+    "tokSO": 68.6,
+    "tokEI": 106.9,
+    "tokUI": 87.8,
+    "mult": {
+      "api": 1,
+      "20": 11.0,
+      "100": 13.0,
+      "200": 15.0
+    },
+    "color": "#db2777",
+    "darkColor": "#f472b6"
+  },
+  {
+    "vendor": "MiMo",
+    "model": "MiMo-V2.6-Pro",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 29.9,
+    "so": 46.9,
+    "ei": 34.3,
+    "ui": 40.6,
+    "costII": 0.257,
+    "costSO": 0.132,
+    "costEI": 0.196,
+    "costUI": 0.164,
+    "timeII": 35.8,
+    "timeSO": 18.1,
+    "timeEI": 28.2,
+    "timeUI": 23.2,
+    "tokII": 121.1,
+    "tokSO": 58.9,
+    "tokEI": 95.6,
+    "tokUI": 77.3,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 10.0,
+      "200": 10.0
+    },
+    "color": "#ea580c",
+    "darkColor": "#fb923c"
+  },
+  {
+    "vendor": "MiMo",
+    "model": "MiMo-V2.6-Flash",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 26.7,
+    "so": 45.7,
+    "ei": 31.0,
+    "ui": 38.4,
+    "costII": 0.129,
+    "costSO": 0.053,
+    "costEI": 0.095,
+    "costUI": 0.074,
+    "timeII": 52.5,
+    "timeSO": 21.3,
+    "timeEI": 42.1,
+    "timeUI": 31.7,
+    "tokII": 131.8,
+    "tokSO": 60.5,
+    "tokEI": 105.8,
+    "tokUI": 83.2,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 10.0,
+      "200": 10.0
+    },
+    "color": "#ea580c",
+    "darkColor": "#fb923c"
+  },
+  {
+    "vendor": "Muse",
+    "model": "Muse Wonder Full",
+    "level": "max",
+    "shape": "star",
+    "ii": 50.1,
+    "so": 57.9,
+    "ei": 55.3,
+    "ui": 56.6,
+    "costII": 7.8,
+    "costSO": null,
+    "costEI": 6.9,
+    "costUI": null,
+    "timeII": 16.0,
+    "timeSO": null,
+    "timeEI": 17.0,
+    "timeUI": null,
+    "tokII": 95.0,
+    "tokSO": 40.5,
+    "tokEI": 70.9,
+    "tokUI": 55.7,
+    "mult": {
+      "api": 1,
+      "20": 12.0,
+      "100": 15.0,
+      "200": 18.0
+    },
+    "color": "#0d9488",
+    "darkColor": "#2dd4bf"
+  },
+  {
+    "vendor": "Muse",
+    "model": "Muse Wonder",
+    "level": "high",
+    "shape": "triangle",
+    "ii": 40.5,
+    "so": 54.1,
+    "ei": 46.5,
+    "ui": 50.3,
+    "costII": 4.561,
+    "costSO": 1.96,
+    "costEI": 3.376,
+    "costUI": 2.668,
+    "timeII": 9.2,
+    "timeSO": 4.4,
+    "timeEI": 7.2,
+    "timeUI": 5.8,
+    "tokII": 67.9,
+    "tokSO": 30.6,
+    "tokEI": 53.1,
+    "tokUI": 41.9,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 13.0,
+      "200": 16.0
+    },
+    "color": "#0d9488",
+    "darkColor": "#2dd4bf"
+  },
+  {
+    "vendor": "Muse",
+    "model": "Muse Wonder",
+    "level": "max",
+    "shape": "star",
+    "ii": 43.6,
+    "so": 54.5,
+    "ei": 49.6,
+    "ui": 52.1,
+    "costII": 6.952,
+    "costSO": 2.906,
+    "costEI": 5.179,
+    "costUI": 4.043,
+    "timeII": 13.0,
+    "timeSO": 6.1,
+    "timeEI": 10.4,
+    "timeUI": 8.3,
+    "tokII": 96.1,
+    "tokSO": 41.2,
+    "tokEI": 76.7,
+    "tokUI": 59.0,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 13.0,
+      "200": 16.0
+    },
+    "color": "#0d9488",
+    "darkColor": "#2dd4bf"
+  },
+  {
+    "vendor": "Muse",
+    "model": "Muse Spark 1.3",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 34.0,
+    "so": 47.9,
+    "ei": 39.0,
+    "ui": 43.5,
+    "costII": 1.95,
+    "costSO": 0.95,
+    "costEI": 1.75,
+    "costUI": 1.35,
+    "timeII": 7.5,
+    "timeSO": 2.4,
+    "timeEI": 8.2,
+    "timeUI": 5.3,
+    "tokII": 98.0,
+    "tokSO": 34.6,
+    "tokEI": 106.0,
+    "tokUI": 70.3,
+    "mult": {
+      "api": 1,
+      "20": 12.0,
+      "100": 15.0,
+      "200": 18.0
+    },
+    "color": "#0d9488",
+    "darkColor": "#2dd4bf"
+  },
+  {
+    "vendor": "Muse",
+    "model": "Muse Spark 1.3",
+    "level": "max",
+    "shape": "star",
+    "ii": 36.6,
+    "so": 50.3,
+    "ei": 44.1,
+    "ui": 47.2,
+    "costII": 2.386,
+    "costSO": 1.114,
+    "costEI": 1.758,
+    "costUI": 1.436,
+    "timeII": 13.9,
+    "timeSO": 7.5,
+    "timeEI": 11.2,
+    "timeUI": 9.4,
+    "tokII": 91.1,
+    "tokSO": 43.7,
+    "tokEI": 73.5,
+    "tokUI": 58.6,
+    "mult": {
+      "api": 1,
+      "20": 12.0,
+      "100": 15.0,
+      "200": 18.0
+    },
+    "color": "#0d9488",
+    "darkColor": "#2dd4bf"
+  },
+  {
+    "vendor": "Muse",
+    "model": "Muse Ember",
+    "level": "xhigh",
+    "shape": "diamond",
+    "ii": 34.1,
+    "so": 48.5,
+    "ei": 40.9,
+    "ui": 44.7,
+    "costII": 0.116,
+    "costSO": 0.037,
+    "costEI": 0.085,
+    "costUI": 0.061,
+    "timeII": 2.9,
+    "timeSO": 1.1,
+    "timeEI": 2.3,
+    "timeUI": 1.7,
+    "tokII": 72.4,
+    "tokSO": 29.1,
+    "tokEI": 58.1,
+    "tokUI": 43.6,
+    "mult": {
+      "api": 1,
+      "20": 12.0,
+      "100": 15.0,
+      "200": 18.0
+    },
+    "color": "#0d9488",
+    "darkColor": "#2dd4bf"
+  },
+  {
+    "vendor": "Muse",
+    "model": "Muse Ember",
+    "level": "max",
+    "shape": "star",
+    "ii": 36.0,
+    "so": 48.7,
+    "ei": 41.8,
+    "ui": 45.3,
+    "costII": 0.136,
+    "costSO": 0.048,
+    "costEI": 0.101,
+    "costUI": 0.075,
+    "timeII": 3.1,
+    "timeSO": 1.3,
+    "timeEI": 2.6,
+    "timeUI": 2.0,
+    "tokII": 84.5,
+    "tokSO": 35.3,
+    "tokEI": 69.5,
+    "tokUI": 52.4,
+    "mult": {
+      "api": 1,
+      "20": 12.0,
+      "100": 15.0,
+      "200": 18.0
+    },
+    "color": "#0d9488",
+    "darkColor": "#2dd4bf"
+  },
+  {
+    "vendor": "Tencent",
+    "model": "Tencent Hy4",
+    "level": "max",
+    "shape": "star",
+    "ii": 34.6,
+    "so": 48.7,
+    "ei": 41.1,
+    "ui": 44.9,
+    "costII": 1.031,
+    "costSO": 0.503,
+    "costEI": 0.751,
+    "costUI": 0.627,
+    "timeII": 13.6,
+    "timeSO": 8.3,
+    "timeEI": 11.4,
+    "timeUI": 9.9,
+    "tokII": 78.1,
+    "tokSO": 45.7,
+    "tokEI": 65.2,
+    "tokUI": 55.5,
+    "mult": {
+      "api": 1,
+      "20": 10.0,
+      "100": 10.0,
+      "200": 10.0
+    },
+    "color": "#0891b2",
+    "darkColor": "#22d3ee"
   }
 ];
 
 // Compute balanced Universal Index (UI): 50% Engineering Index + 50% Strategy & Ops Index (both on 0-100 scale)
 // Handle missing cost/time nulls cleanly without treating null as 0
-// Drop models with UI < 20 as unusable for practical work (removes Luna 6 NR and Luna 6 low)
 for (let i = DATA.length - 1; i >= 0; i--) {
   const d = DATA[i];
   d.ui = (d.ei != null && d.so != null) ? Number((0.5 * d.ei + 0.5 * d.so).toFixed(1)) : null;
   d.costUI = (d.costEI != null && d.costSO != null) ? Number((0.5 * d.costEI + 0.5 * d.costSO).toFixed(3)) : null;
   d.timeUI = (d.timeEI != null && d.timeSO != null) ? Number((0.5 * d.timeEI + 0.5 * d.timeSO).toFixed(1)) : null;
   d.tokUI = (d.tokEI != null && d.tokSO != null) ? Number((0.5 * d.tokEI + 0.5 * d.tokSO).toFixed(1)) : null;
-  if (d.ui == null || d.ui < 20) DATA.splice(i, 1);
 }
 
 // Older superseded versions hidden when "Latest" toggle is ON
-const LEGACY_MODELS = new Set(["Astra 6", "Sol 6.1", "Flash 3.8", "Qwen3.8 Max"]);
+const LEGACY_MODELS = new Set(["Astra 6", "Sol 6.1", "Flash 3.8", "Qwen3.8 Max", "Argon 4"]);
 
 // Translations
 const I18N = {
@@ -1796,6 +3570,9 @@ const state = {
   index: "ui",        // default: Universal Index (UI)
   plan: "100",        // default: 100$
   latestOnly: true,   // default: hide superseded older versions
+  above20: true,      // default: only models with active index >= 20; hides vendors with 0 visible models
+  paretoFrontier: true, // default: show dashed Pareto frontier + 0.8x Pareto zone
+  paretoExcludeThreshold: 0.40, // normalized [0,1]^2 distance threshold X from Pareto frontier
   urgency: 0.5,       // default: Interactive (0.5)
   session: 0.5,       // default: Long sessions (0.5)
   logX: { cost: true, volume: true, speed: true, tokens: true, tokSec: true, costHour: true, hoursDay: true, composite: true },
@@ -2009,11 +3786,25 @@ function updateContextualUI() {
   document.getElementById("subControls").classList.toggle("hidden", !isComp);
 }
 
+function isBaseVisible(d) {
+  return (
+    state.levels.has(d.level) &&
+    (!state.latestOnly || !LEGACY_MODELS.has(d.model)) &&
+    (!state.above20 || (d[state.index] != null && d[state.index] >= 20))
+  );
+}
+
+function isModelVisible(d) {
+  return state.vendors.has(d.vendor) && isBaseVisible(d);
+}
+
 function renderVendors() {
   const bar = document.getElementById("vendorBar");
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   bar.innerHTML = "";
   VENDOR_META.forEach(v => {
+    const hasVisible = DATA.some(d => d.vendor === v.name && isBaseVisible(d) && !state.disabledModels.has(d.model));
+    if (state.above20 && !hasVisible) return;
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = state.vendors.has(v.name) ? "" : "off";
@@ -2040,9 +3831,37 @@ function renderVendors() {
   latestBtn.addEventListener("click", () => {
     state.latestOnly = !state.latestOnly;
     latestBtn.classList.toggle("on", state.latestOnly);
+    renderVendors();
     renderAll();
   });
   bar.appendChild(latestBtn);
+
+  const above20Btn = document.createElement("button");
+  above20Btn.type = "button";
+  above20Btn.id = "above20Toggle";
+  above20Btn.className = "pill-toggle" + (state.above20 ? " on" : "");
+  above20Btn.title = state.lang === "ru" ? "Только модели с индексом >= 20" : "Only models with index >= 20";
+  above20Btn.textContent = ">20";
+  above20Btn.addEventListener("click", () => {
+    state.above20 = !state.above20;
+    above20Btn.classList.toggle("on", state.above20);
+    renderVendors();
+    renderAll();
+  });
+  bar.appendChild(above20Btn);
+
+  const paretoBtn = document.createElement("button");
+  paretoBtn.type = "button";
+  paretoBtn.id = "paretoToggle";
+  paretoBtn.className = "pill-toggle" + (state.paretoFrontier ? " on" : "");
+  paretoBtn.title = state.lang === "ru" ? "Граница Парето и зона 0.8x" : "Pareto frontier and 0.8x zone";
+  paretoBtn.textContent = "Pareto frontier";
+  paretoBtn.addEventListener("click", () => {
+    state.paretoFrontier = !state.paretoFrontier;
+    paretoBtn.classList.toggle("on", state.paretoFrontier);
+    renderAll();
+  });
+  bar.appendChild(paretoBtn);
 }
 
 function renderLevels() {
@@ -2205,6 +4024,44 @@ function addSvgLogPill(svg, ns, x, y, isOn, onClick, isDark) {
   svg.appendChild(g);
 }
 
+function computeParetoFrontier(items, getX, getY, invertX) {
+  const pts = items.map(d => ({ d, x: getX(d), y: getY(d) }));
+  const frontier = pts.filter((a, i) => !pts.some((b, j) => {
+    if (i === j) return false;
+    const betterOrEqX = invertX ? (b.x <= a.x) : (b.x >= a.x);
+    const betterX = invertX ? (b.x < a.x) : (b.x > a.x);
+    return b.y >= a.y && betterOrEqX && (b.y > a.y || betterX);
+  }));
+  frontier.sort((a, b) => invertX ? (b.x - a.x) : (a.x - b.x));
+  return frontier;
+}
+
+function pointToSegmentDistSq(px, py, ax, ay, bx, by) {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const lenSq = dx * dx + dy * dy;
+  if (lenSq <= 1e-12) return (px - ax) * (px - ax) + (py - ay) * (py - ay);
+  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+  const cx = ax + t * dx;
+  const cy = ay + t * dy;
+  return (px - cx) * (px - cx) + (py - cy) * (py - cy);
+}
+
+function distToParetoNormalized(px, py, polyNorm) {
+  if (!polyNorm.length) return 0;
+  if (polyNorm.length === 1) {
+    const dx = px - polyNorm[0][0];
+    const dy = py - polyNorm[0][1];
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+  let minSq = Infinity;
+  for (let i = 0; i < polyNorm.length - 1; i++) {
+    const dSq = pointToSegmentDistSq(px, py, polyNorm[i][0], polyNorm[i][1], polyNorm[i + 1][0], polyNorm[i + 1][1]);
+    if (dSq < minSq) minSq = dSq;
+  }
+  return Math.sqrt(minSq);
+}
+
 function drawScatter(cfg) {
   const svg = document.getElementById(cfg.svgId);
   const ns = "http://www.w3.org/2000/svg";
@@ -2224,12 +4081,43 @@ function drawScatter(cfg) {
   const isLogX = cfg.isLogX;
   const isLogY = cfg.isLogY;
 
-  const validItems = cfg.items.filter(d => {
+  let validItems = cfg.items.filter(d => {
     const xv = cfg.getX(d);
     const yv = cfg.getY(d);
-    return xv != null && yv != null && Number.isFinite(xv) && Number.isFinite(yv);
+    return xv != null && yv != null && Number.isFinite(xv) && Number.isFinite(yv) && (!isLogX || xv > 0);
   });
   if (validItems.length === 0) return;
+
+  const paretoPts = cfg.showPareto ? computeParetoFrontier(validItems, cfg.getX, cfg.getY, cfg.invertX) : [];
+
+  // Auto-exclude models whose every visible point is farther than threshold X from the Pareto frontier
+  if (cfg.showPareto && cfg.paretoExcludeThreshold != null && Number.isFinite(cfg.paretoExcludeThreshold) && paretoPts.length >= 2) {
+    const preX = cfg.customX || computeTightTicks(validItems.map(cfg.getX), isLogX, cfg.invertX);
+    const preY = cfg.customY || computeTightTicks(validItems.map(cfg.getY), isLogY, false);
+    const pLogMinX = isLogX ? Math.log10(preX.min) : 0;
+    const pLogMaxX = isLogX ? Math.log10(preX.max) : 1;
+    const pLogMinY = isLogY ? Math.log10(preY.min) : 0;
+    const pLogMaxY = isLogY ? Math.log10(preY.max) : 1;
+    const normX = v => {
+      let n = isLogX
+        ? (Math.log10(Math.max(preX.min, v)) - pLogMinX) / Math.max(1e-6, pLogMaxX - pLogMinX)
+        : (v - preX.min) / Math.max(1e-6, preX.max - preX.min);
+      return preX.invert ? 1 - n : n;
+    };
+    const normY = v => isLogY
+      ? (Math.log10(Math.max(preY.min, v)) - pLogMinY) / Math.max(1e-6, pLogMaxY - pLogMinY)
+      : (v - preY.min) / Math.max(1e-6, preY.max - preY.min);
+    const paretoNorm = paretoPts.map(p => [normX(p.x), normY(p.y)]);
+
+    const modelMinDist = {};
+    validItems.forEach(d => {
+      const key = d.vendor + "::" + d.model;
+      const dist = distToParetoNormalized(normX(cfg.getX(d)), normY(cfg.getY(d)), paretoNorm);
+      if (modelMinDist[key] === undefined || dist < modelMinDist[key]) modelMinDist[key] = dist;
+    });
+    const kept = validItems.filter(d => modelMinDist[d.vendor + "::" + d.model] <= cfg.paretoExcludeThreshold);
+    if (kept.length > 0) validItems = kept;
+  }
 
   const xStats = cfg.customX || computeTightTicks(validItems.map(cfg.getX), isLogX, cfg.invertX);
   const yStats = cfg.customY || computeTightTicks(validItems.map(cfg.getY), isLogY, false);
@@ -2267,6 +4155,56 @@ function drawScatter(cfg) {
 
   if (cfg.useGradient !== false) {
     drawGradient(svg, ns, cfg.svgId, pad, plotW, plotH, isDark);
+  }
+
+  // Pareto frontier dashed line + 0.8x Pareto zone (Pareto * 0.8 on X and Y)
+  if (cfg.showPareto && state.paretoFrontier && paretoPts.length >= 2) {
+    const clipId = cfg.svgId + "-plot-clip";
+    const defs = svg.querySelector("defs") || svg.insertBefore(document.createElementNS(ns, "defs"), svg.firstChild);
+    const clip = document.createElementNS(ns, "clipPath");
+    clip.setAttribute("id", clipId);
+    const clipRect = document.createElementNS(ns, "rect");
+    clipRect.setAttribute("x", pad.left);
+    clipRect.setAttribute("y", pad.top);
+    clipRect.setAttribute("width", plotW);
+    clipRect.setAttribute("height", plotH);
+    clip.appendChild(clipRect);
+    defs.appendChild(clip);
+
+    const paretoColor = isDark ? "#4ade80" : "#15803d";
+    const frontierScreen = paretoPts.map(p => [xScale(p.x), yScale(p.y)]);
+    const zoneScreen = paretoPts.map(p => {
+      const zx = cfg.invertX ? (p.x / 0.8) : (p.x * 0.8);
+      const zy = p.y * 0.8;
+      return [xScale(zx), yScale(zy)];
+    });
+
+    const zonePoly = document.createElementNS(ns, "polygon");
+    const polyPts = [...frontierScreen, ...zoneScreen.slice().reverse()].map(pt => `${pt[0]},${pt[1]}`).join(" ");
+    zonePoly.setAttribute("points", polyPts);
+    zonePoly.setAttribute("fill", isDark ? "rgba(74, 222, 128, 0.12)" : "rgba(21, 128, 61, 0.10)");
+    zonePoly.setAttribute("clip-path", `url(#${clipId})`);
+    svg.appendChild(zonePoly);
+
+    const zoneLine = document.createElementNS(ns, "polyline");
+    zoneLine.setAttribute("points", zoneScreen.map(pt => `${pt[0]},${pt[1]}`).join(" "));
+    zoneLine.setAttribute("fill", "none");
+    zoneLine.setAttribute("stroke", paretoColor);
+    zoneLine.setAttribute("stroke-width", "1.1");
+    zoneLine.setAttribute("stroke-opacity", "0.45");
+    zoneLine.setAttribute("stroke-dasharray", "3,4");
+    zoneLine.setAttribute("clip-path", `url(#${clipId})`);
+    svg.appendChild(zoneLine);
+
+    const frontierLine = document.createElementNS(ns, "polyline");
+    frontierLine.setAttribute("points", frontierScreen.map(pt => `${pt[0]},${pt[1]}`).join(" "));
+    frontierLine.setAttribute("fill", "none");
+    frontierLine.setAttribute("stroke", paretoColor);
+    frontierLine.setAttribute("stroke-width", "2");
+    frontierLine.setAttribute("stroke-opacity", "0.85");
+    frontierLine.setAttribute("stroke-dasharray", "6,4");
+    frontierLine.setAttribute("clip-path", `url(#${clipId})`);
+    svg.appendChild(frontierLine);
   }
 
   // Mathematical equilibrium dashed line (Y = X by default, or custom linear map y = a + b*x clipped to plot bounds)
@@ -2611,8 +4549,7 @@ function drawScatter(cfg) {
 }
 
 function renderCharts() {
-  const isVisible = d => state.vendors.has(d.vendor) && state.levels.has(d.level) && (!state.latestOnly || !LEGACY_MODELS.has(d.model));
-  const items = DATA.filter(d => isVisible(d) && !state.disabledModels.has(d.model) && d[state.index] != null);
+  const items = DATA.filter(d => isModelVisible(d) && !state.disabledModels.has(d.model) && d[state.index] != null);
   const yTitleTxt = getYAxisTitle();
   const m = state.xMode;
   const tr = I18N[state.lang];
@@ -2627,131 +4564,95 @@ function renderCharts() {
     { pos: "br", text: tr.wmMoreErr, opacity: 0.12 }
   ];
 
+  const mainCommon = {
+    svgId: "mainChart",
+    items,
+    watermarks: mainWatermarks,
+    isLogY: false,
+    getY: d => getYMetric(d),
+    yLabel: yTitleTxt,
+    customY,
+    showPareto: true,
+    paretoExcludeThreshold: state.paretoExcludeThreshold
+  };
+
   if (m === "cost") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.cost,
-      isLogY: false,
       invertX: true,
       getX: d => getCostPerTask(d),
-      getY: d => getYMetric(d),
       xFmt: v => "$" + formatNum(v),
       xLabel: tr.xCost,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.cost = !state.logX.cost; renderAll(); }
     });
   } else if (m === "volume") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.volume,
-      isLogY: false,
       invertX: false,
       getX: d => getTasksPerMonth(d),
-      getY: d => getYMetric(d),
       xLabel: tr.xVolume,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.volume = !state.logX.volume; renderAll(); }
     });
   } else if (m === "speed") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.speed,
-      isLogY: false,
       invertX: false,
       getX: d => getTasksPerHour(d),
-      getY: d => getYMetric(d),
       xLabel: tr.xSpeed,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.speed = !state.logX.speed; renderAll(); }
     });
   } else if (m === "tokens") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.tokens,
-      isLogY: false,
       invertX: true,
       getX: d => getTokensPerTask(d),
-      getY: d => getYMetric(d),
       xFmt: v => formatNum(v) + "k",
       xLabel: tr.xTokens,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.tokens = !state.logX.tokens; renderAll(); }
     });
   } else if (m === "tokSec") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.tokSec,
-      isLogY: false,
       invertX: false,
       getX: d => getTokensPerSec(d),
-      getY: d => getYMetric(d),
       xLabel: tr.xTokSec,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.tokSec = !state.logX.tokSec; renderAll(); }
     });
   } else if (m === "costHour") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.costHour,
-      isLogY: false,
       invertX: true,
       getX: d => getCostPerHour(d),
-      getY: d => getYMetric(d),
       xFmt: v => "$" + formatNum(v),
       xLabel: tr.xCostHour,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.costHour = !state.logX.costHour; renderAll(); }
     });
   } else if (m === "hoursDay") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.hoursDay,
-      isLogY: false,
       invertX: false,
       getX: d => getHoursPerDay(d),
-      getY: d => getYMetric(d),
       xLabel: tr.xHoursDay,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.hoursDay = !state.logX.hoursDay; renderAll(); }
     });
   } else if (m === "composite") {
     drawScatter({
-      svgId: "mainChart",
-      items,
-      watermarks: mainWatermarks,
+      ...mainCommon,
       isLogX: state.logX.composite,
-      isLogY: false,
       invertX: false,
       getX: d => getCompositeX(d),
-      getY: d => getYMetric(d),
       xLabel: tr.xComposite,
       xSup: String(state.urgency),
       xMid: tr.xCompositeMid,
       xSup2: String(state.session),
       xAfterSup: tr.xCompositeDenom,
-      yLabel: yTitleTxt,
-      customY,
       onToggleLogX: () => { state.logX.composite = !state.logX.composite; renderAll(); }
     });
   }
@@ -2786,7 +4687,7 @@ function renderCharts() {
     if (matMode === "conciseness") return `${tr.matAxisConciseness} — ${fullName}`;
     return `${tr.xTasksPerDollar} — ${fullName}`;
   };
-  const matItems = DATA.filter(d => isVisible(d) && !state.disabledModels.has(d.model) && d[matX] != null && d[matY] != null);
+  const matItems = DATA.filter(d => isModelVisible(d) && !state.disabledModels.has(d.model) && d[matX] != null && d[matY] != null);
   const matrixWatermarks = [
     {
       pos: "tl",
@@ -2814,8 +4715,9 @@ function renderCharts() {
 }
 
 function renderAll() {
+  renderVendors();
   renderCharts();
-  renderTable(DATA.filter(d => state.vendors.has(d.vendor) && state.levels.has(d.level) && (!state.latestOnly || !LEGACY_MODELS.has(d.model))));
+  renderTable(DATA.filter(d => isModelVisible(d)));
 }
 
 function escAttr(s) {
@@ -2924,6 +4826,3669 @@ window.addEventListener("resize", () => {
     }
   }, 150);
 });
+</script>
+<script type="application/json" id="aa-models-data">
+{
+  "schema_version": "2.0",
+  "updated_at": "2026-11-29T22:10:00Z",
+  "source": "artificialanalysis.ai",
+  "models": [
+    {
+      "id": "claude-opus-5-5-low",
+      "name": "Claude Opus 5.5 (low)",
+      "creator": "Claude",
+      "model": "Opus 5.5",
+      "level": "low",
+      "intelligence": {
+        "index": 34.8,
+        "price": 0.976,
+        "time": 3.0,
+        "tokens": 19.1
+      },
+      "engineering": {
+        "index": 43.2,
+        "price": 0.678,
+        "time": 2.2,
+        "tokens": 13.9
+      },
+      "strategy_ops": {
+        "index": 47.5,
+        "price": 0.558,
+        "time": 2.0,
+        "tokens": 12.4
+      },
+      "universal_50_50": {
+        "index": 45.4,
+        "price": 0.618,
+        "time": 2.1,
+        "tokens": 13.2
+      },
+      "intelligence_index": 34.8,
+      "engineering_index": 43.2,
+      "strategy_ops_index": 47.5,
+      "universal_index": 45.4,
+      "mult": {
+        "api": 1,
+        "20": 42.0,
+        "100": 41.0,
+        "200": 44.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-opus-5-5-medium",
+      "name": "Claude Opus 5.5 (medium)",
+      "creator": "Claude",
+      "model": "Opus 5.5",
+      "level": "medium",
+      "intelligence": {
+        "index": 48.2,
+        "price": 2.451,
+        "time": 6.8,
+        "tokens": 43.8
+      },
+      "engineering": {
+        "index": 53.7,
+        "price": 1.824,
+        "time": 5.2,
+        "tokens": 33.8
+      },
+      "strategy_ops": {
+        "index": 56.0,
+        "price": 1.585,
+        "time": 4.7,
+        "tokens": 30.6
+      },
+      "universal_50_50": {
+        "index": 54.9,
+        "price": 1.705,
+        "time": 5.0,
+        "tokens": 32.2
+      },
+      "intelligence_index": 48.2,
+      "engineering_index": 53.7,
+      "strategy_ops_index": 56.0,
+      "universal_index": 54.9,
+      "mult": {
+        "api": 1,
+        "20": 44.0,
+        "100": 42.0,
+        "200": 45.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-opus-5-5-high",
+      "name": "Claude Opus 5.5 (high)",
+      "creator": "Claude",
+      "model": "Opus 5.5",
+      "level": "high",
+      "intelligence": {
+        "index": 51.8,
+        "price": 3.465,
+        "time": 9.3,
+        "tokens": 60.1
+      },
+      "engineering": {
+        "index": 57.8,
+        "price": 2.593,
+        "time": 7.2,
+        "tokens": 46.6
+      },
+      "strategy_ops": {
+        "index": 57.6,
+        "price": 2.17,
+        "time": 6.2,
+        "tokens": 40.2
+      },
+      "universal_50_50": {
+        "index": 57.7,
+        "price": 2.382,
+        "time": 6.7,
+        "tokens": 43.4
+      },
+      "intelligence_index": 51.8,
+      "engineering_index": 57.8,
+      "strategy_ops_index": 57.6,
+      "universal_index": 57.7,
+      "mult": {
+        "api": 1,
+        "20": 45.0,
+        "100": 42.0,
+        "200": 45.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-opus-5-5-xhigh",
+      "name": "Claude Opus 5.5 (xhigh)",
+      "creator": "Claude",
+      "model": "Opus 5.5",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 57.4,
+        "price": 6.047,
+        "time": 15.8,
+        "tokens": 103.4
+      },
+      "engineering": {
+        "index": 62.9,
+        "price": 4.592,
+        "time": 12.3,
+        "tokens": 81.0
+      },
+      "strategy_ops": {
+        "index": 59.0,
+        "price": 4.04,
+        "time": 10.4,
+        "tokens": 67.9
+      },
+      "universal_50_50": {
+        "index": 61.0,
+        "price": 4.316,
+        "time": 11.4,
+        "tokens": 74.5
+      },
+      "intelligence_index": 57.4,
+      "engineering_index": 62.9,
+      "strategy_ops_index": 59.0,
+      "universal_index": 61.0,
+      "mult": {
+        "api": 1,
+        "20": 45.0,
+        "100": 43.0,
+        "200": 46.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-opus-5-5-max",
+      "name": "Claude Opus 5.5 (max)",
+      "creator": "Claude",
+      "model": "Opus 5.5",
+      "level": "max",
+      "intelligence": {
+        "index": 59.1,
+        "price": 10.036,
+        "time": 24.6,
+        "tokens": 173.3
+      },
+      "engineering": {
+        "index": 65.3,
+        "price": 7.699,
+        "time": 19.8,
+        "tokens": 139.8
+      },
+      "strategy_ops": {
+        "index": 61.4,
+        "price": 6.948,
+        "time": 17.9,
+        "tokens": 120.7
+      },
+      "universal_50_50": {
+        "index": 63.3,
+        "price": 7.324,
+        "time": 18.9,
+        "tokens": 130.3
+      },
+      "intelligence_index": 59.1,
+      "engineering_index": 65.3,
+      "strategy_ops_index": 61.4,
+      "universal_index": 63.3,
+      "mult": {
+        "api": 1,
+        "20": 45.0,
+        "100": 43.0,
+        "200": 46.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-sonnet-5-5-low",
+      "name": "Claude Sonnet 5.5 (low)",
+      "creator": "Claude",
+      "model": "Sonnet 5.5",
+      "level": "low",
+      "intelligence": {
+        "index": 25.6,
+        "price": 0.511,
+        "time": 2.6,
+        "tokens": 20.9
+      },
+      "engineering": {
+        "index": 33.4,
+        "price": 0.37,
+        "time": 2.0,
+        "tokens": 16.2
+      },
+      "strategy_ops": {
+        "index": 41.7,
+        "price": 0.345,
+        "time": 2.2,
+        "tokens": 17.8
+      },
+      "universal_50_50": {
+        "index": 37.6,
+        "price": 0.358,
+        "time": 2.1,
+        "tokens": 17.0
+      },
+      "intelligence_index": 25.6,
+      "engineering_index": 33.4,
+      "strategy_ops_index": 41.7,
+      "universal_index": 37.6,
+      "mult": {
+        "api": 1,
+        "20": 48.0,
+        "100": 46.0,
+        "200": 49.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-sonnet-5-5-medium",
+      "name": "Claude Sonnet 5.5 (medium)",
+      "creator": "Claude",
+      "model": "Sonnet 5.5",
+      "level": "medium",
+      "intelligence": {
+        "index": 30.8,
+        "price": 0.781,
+        "time": 3.9,
+        "tokens": 30.7
+      },
+      "engineering": {
+        "index": 37.3,
+        "price": 0.582,
+        "time": 3.1,
+        "tokens": 24.4
+      },
+      "strategy_ops": {
+        "index": 46.7,
+        "price": 0.529,
+        "time": 3.1,
+        "tokens": 26.0
+      },
+      "universal_50_50": {
+        "index": 42.0,
+        "price": 0.556,
+        "time": 3.1,
+        "tokens": 25.2
+      },
+      "intelligence_index": 30.8,
+      "engineering_index": 37.3,
+      "strategy_ops_index": 46.7,
+      "universal_index": 42.0,
+      "mult": {
+        "api": 1,
+        "20": 50.0,
+        "100": 48.0,
+        "200": 50.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-sonnet-5-5-high",
+      "name": "Claude Sonnet 5.5 (high)",
+      "creator": "Claude",
+      "model": "Sonnet 5.5",
+      "level": "high",
+      "intelligence": {
+        "index": 41.5,
+        "price": 1.636,
+        "time": 6.8,
+        "tokens": 58.4
+      },
+      "engineering": {
+        "index": 46.2,
+        "price": 1.251,
+        "time": 5.5,
+        "tokens": 47.2
+      },
+      "strategy_ops": {
+        "index": 51.2,
+        "price": 1.113,
+        "time": 5.9,
+        "tokens": 47.6
+      },
+      "universal_50_50": {
+        "index": 48.7,
+        "price": 1.182,
+        "time": 5.7,
+        "tokens": 47.4
+      },
+      "intelligence_index": 41.5,
+      "engineering_index": 46.2,
+      "strategy_ops_index": 51.2,
+      "universal_index": 48.7,
+      "mult": {
+        "api": 1,
+        "20": 50.0,
+        "100": 48.0,
+        "200": 50.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-sonnet-5-5-xhigh",
+      "name": "Claude Sonnet 5.5 (xhigh)",
+      "creator": "Claude",
+      "model": "Sonnet 5.5",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 49.9,
+        "price": 4.092,
+        "time": 14.2,
+        "tokens": 122.2
+      },
+      "engineering": {
+        "index": 53.8,
+        "price": 3.08,
+        "time": 11.2,
+        "tokens": 96.6
+      },
+      "strategy_ops": {
+        "index": 54.1,
+        "price": 2.266,
+        "time": 9.6,
+        "tokens": 80.6
+      },
+      "universal_50_50": {
+        "index": 54.0,
+        "price": 2.673,
+        "time": 10.4,
+        "tokens": 88.6
+      },
+      "intelligence_index": 49.9,
+      "engineering_index": 53.8,
+      "strategy_ops_index": 54.1,
+      "universal_index": 54.0,
+      "mult": {
+        "api": 1,
+        "20": 52.0,
+        "100": 50.0,
+        "200": 52.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-sonnet-5-5-max",
+      "name": "Claude Sonnet 5.5 (max)",
+      "creator": "Claude",
+      "model": "Sonnet 5.5",
+      "level": "max",
+      "intelligence": {
+        "index": 54.5,
+        "price": 10.021,
+        "time": 32.3,
+        "tokens": 285.4
+      },
+      "engineering": {
+        "index": 58.5,
+        "price": 7.661,
+        "time": 26.2,
+        "tokens": 231.7
+      },
+      "strategy_ops": {
+        "index": 58.1,
+        "price": 6.589,
+        "time": 25.1,
+        "tokens": 215.6
+      },
+      "universal_50_50": {
+        "index": 58.3,
+        "price": 7.125,
+        "time": 25.7,
+        "tokens": 223.6
+      },
+      "intelligence_index": 54.5,
+      "engineering_index": 58.5,
+      "strategy_ops_index": 58.1,
+      "universal_index": 58.3,
+      "mult": {
+        "api": 1,
+        "20": 52.0,
+        "100": 50.0,
+        "200": 52.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-haiku-5-5-low",
+      "name": "Claude Haiku 5.5 (low)",
+      "creator": "Claude",
+      "model": "Haiku 5.5",
+      "level": "low",
+      "intelligence": {
+        "index": 18.6,
+        "price": 0.044,
+        "time": 2.2,
+        "tokens": 28.2
+      },
+      "engineering": {
+        "index": 26.8,
+        "price": 0.031,
+        "time": 1.7,
+        "tokens": 21.1
+      },
+      "strategy_ops": {
+        "index": 27.3,
+        "price": 0.021,
+        "time": 1.3,
+        "tokens": 16.9
+      },
+      "universal_50_50": {
+        "index": 27.1,
+        "price": 0.026,
+        "time": 1.5,
+        "tokens": 19.0
+      },
+      "intelligence_index": 18.6,
+      "engineering_index": 26.8,
+      "strategy_ops_index": 27.3,
+      "universal_index": 27.1,
+      "mult": {
+        "api": 1,
+        "20": 58.0,
+        "100": 56.0,
+        "200": 59.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-haiku-5-5-medium",
+      "name": "Claude Haiku 5.5 (medium)",
+      "creator": "Claude",
+      "model": "Haiku 5.5",
+      "level": "medium",
+      "intelligence": {
+        "index": 24.6,
+        "price": 0.092,
+        "time": 4.0,
+        "tokens": 53.3
+      },
+      "engineering": {
+        "index": 31.8,
+        "price": 0.067,
+        "time": 3.1,
+        "tokens": 41.5
+      },
+      "strategy_ops": {
+        "index": 33.0,
+        "price": 0.048,
+        "time": 2.7,
+        "tokens": 36.0
+      },
+      "universal_50_50": {
+        "index": 32.4,
+        "price": 0.058,
+        "time": 2.9,
+        "tokens": 38.8
+      },
+      "intelligence_index": 24.6,
+      "engineering_index": 31.8,
+      "strategy_ops_index": 33.0,
+      "universal_index": 32.4,
+      "mult": {
+        "api": 1,
+        "20": 60.0,
+        "100": 58.0,
+        "200": 60.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-haiku-5-5-high",
+      "name": "Claude Haiku 5.5 (high)",
+      "creator": "Claude",
+      "model": "Haiku 5.5",
+      "level": "high",
+      "intelligence": {
+        "index": 29.9,
+        "price": 0.159,
+        "time": 6.5,
+        "tokens": 88.1
+      },
+      "engineering": {
+        "index": 36.5,
+        "price": 0.117,
+        "time": 5.1,
+        "tokens": 69.5
+      },
+      "strategy_ops": {
+        "index": 37.1,
+        "price": 0.076,
+        "time": 4.0,
+        "tokens": 55.1
+      },
+      "universal_50_50": {
+        "index": 36.8,
+        "price": 0.097,
+        "time": 4.6,
+        "tokens": 62.3
+      },
+      "intelligence_index": 29.9,
+      "engineering_index": 36.5,
+      "strategy_ops_index": 37.1,
+      "universal_index": 36.8,
+      "mult": {
+        "api": 1,
+        "20": 62.0,
+        "100": 60.0,
+        "200": 62.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-haiku-5-5-xhigh",
+      "name": "Claude Haiku 5.5 (xhigh)",
+      "creator": "Claude",
+      "model": "Haiku 5.5",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 34.6,
+        "price": 0.248,
+        "time": 9.8,
+        "tokens": 136.2
+      },
+      "engineering": {
+        "index": 40.6,
+        "price": 0.185,
+        "time": 7.8,
+        "tokens": 109.0
+      },
+      "strategy_ops": {
+        "index": 39.1,
+        "price": 0.121,
+        "time": 5.8,
+        "tokens": 83.3
+      },
+      "universal_50_50": {
+        "index": 39.9,
+        "price": 0.153,
+        "time": 6.8,
+        "tokens": 96.2
+      },
+      "intelligence_index": 34.6,
+      "engineering_index": 40.6,
+      "strategy_ops_index": 39.1,
+      "universal_index": 39.9,
+      "mult": {
+        "api": 1,
+        "20": 62.0,
+        "100": 60.0,
+        "200": 62.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-haiku-5-5-max",
+      "name": "Claude Haiku 5.5 (max)",
+      "creator": "Claude",
+      "model": "Haiku 5.5",
+      "level": "max",
+      "intelligence": {
+        "index": 36.5,
+        "price": 0.411,
+        "time": 14.7,
+        "tokens": 226.0
+      },
+      "engineering": {
+        "index": 42.5,
+        "price": 0.309,
+        "time": 11.9,
+        "tokens": 184.2
+      },
+      "strategy_ops": {
+        "index": 39.1,
+        "price": 0.222,
+        "time": 10.0,
+        "tokens": 152.6
+      },
+      "universal_50_50": {
+        "index": 40.8,
+        "price": 0.266,
+        "time": 11.0,
+        "tokens": 168.4
+      },
+      "intelligence_index": 36.5,
+      "engineering_index": 42.5,
+      "strategy_ops_index": 39.1,
+      "universal_index": 40.8,
+      "mult": {
+        "api": 1,
+        "20": 62.0,
+        "100": 60.0,
+        "200": 62.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-fable-5-2-low",
+      "name": "Claude Fable 5.2 (low)",
+      "creator": "Claude",
+      "model": "Fable 5.2",
+      "level": "low",
+      "intelligence": {
+        "index": 53.9,
+        "price": 3.097,
+        "time": 5.4,
+        "tokens": 35.9
+      },
+      "engineering": {
+        "index": 61.6,
+        "price": 2.263,
+        "time": 4.1,
+        "tokens": 27.1
+      },
+      "strategy_ops": {
+        "index": 61.3,
+        "price": 2.214,
+        "time": 4.0,
+        "tokens": 25.8
+      },
+      "universal_50_50": {
+        "index": 61.5,
+        "price": 2.239,
+        "time": 4.1,
+        "tokens": 26.5
+      },
+      "intelligence_index": 53.9,
+      "engineering_index": 61.6,
+      "strategy_ops_index": 61.3,
+      "universal_index": 61.5,
+      "mult": {
+        "api": 1,
+        "20": 20.0,
+        "100": 19.0,
+        "200": 21.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-fable-5-2-medium",
+      "name": "Claude Fable 5.2 (medium)",
+      "creator": "Claude",
+      "model": "Fable 5.2",
+      "level": "medium",
+      "intelligence": {
+        "index": 56.4,
+        "price": 3.803,
+        "time": 6.8,
+        "tokens": 43.1
+      },
+      "engineering": {
+        "index": 64.7,
+        "price": 2.79,
+        "time": 5.1,
+        "tokens": 32.7
+      },
+      "strategy_ops": {
+        "index": 62.0,
+        "price": 2.599,
+        "time": 4.6,
+        "tokens": 30.2
+      },
+      "universal_50_50": {
+        "index": 63.4,
+        "price": 2.695,
+        "time": 4.9,
+        "tokens": 31.5
+      },
+      "intelligence_index": 56.4,
+      "engineering_index": 64.7,
+      "strategy_ops_index": 62.0,
+      "universal_index": 63.4,
+      "mult": {
+        "api": 1,
+        "20": 22.0,
+        "100": 20.0,
+        "200": 22.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-fable-5-2-high",
+      "name": "Claude Fable 5.2 (high)",
+      "creator": "Claude",
+      "model": "Fable 5.2",
+      "level": "high",
+      "intelligence": {
+        "index": 61.8,
+        "price": 9.078,
+        "time": 14.6,
+        "tokens": 97.8
+      },
+      "engineering": {
+        "index": 69.6,
+        "price": 6.671,
+        "time": 11.0,
+        "tokens": 73.7
+      },
+      "strategy_ops": {
+        "index": 63.8,
+        "price": 5.326,
+        "time": 9.1,
+        "tokens": 58.7
+      },
+      "universal_50_50": {
+        "index": 66.7,
+        "price": 5.999,
+        "time": 10.1,
+        "tokens": 66.2
+      },
+      "intelligence_index": 61.8,
+      "engineering_index": 69.6,
+      "strategy_ops_index": 63.8,
+      "universal_index": 66.7,
+      "mult": {
+        "api": 1,
+        "20": 22.0,
+        "100": 20.0,
+        "200": 22.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-fable-5-2-xhigh",
+      "name": "Claude Fable 5.2 (xhigh)",
+      "creator": "Claude",
+      "model": "Fable 5.2",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 62.2,
+        "price": 14.829,
+        "time": 25.5,
+        "tokens": 161.9
+      },
+      "engineering": {
+        "index": 70.2,
+        "price": 10.996,
+        "time": 19.3,
+        "tokens": 122.2
+      },
+      "strategy_ops": {
+        "index": 65.4,
+        "price": 9.467,
+        "time": 14.9,
+        "tokens": 97.9
+      },
+      "universal_50_50": {
+        "index": 67.8,
+        "price": 10.232,
+        "time": 17.1,
+        "tokens": 110.1
+      },
+      "intelligence_index": 62.2,
+      "engineering_index": 70.2,
+      "strategy_ops_index": 65.4,
+      "universal_index": 67.8,
+      "mult": {
+        "api": 1,
+        "20": 22.0,
+        "100": 21.0,
+        "200": 23.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "claude-fable-5-2-max",
+      "name": "Claude Fable 5.2 (max)",
+      "creator": "Claude",
+      "model": "Fable 5.2",
+      "level": "max",
+      "intelligence": {
+        "index": 64.6,
+        "price": 26.539,
+        "time": 40.8,
+        "tokens": 273.8
+      },
+      "engineering": {
+        "index": 72.6,
+        "price": 20.078,
+        "time": 31.3,
+        "tokens": 210.4
+      },
+      "strategy_ops": {
+        "index": 67.4,
+        "price": 19.554,
+        "time": 29.7,
+        "tokens": 192.3
+      },
+      "universal_50_50": {
+        "index": 70.0,
+        "price": 19.816,
+        "time": 30.5,
+        "tokens": 201.4
+      },
+      "intelligence_index": 64.6,
+      "engineering_index": 72.6,
+      "strategy_ops_index": 67.4,
+      "universal_index": 70.0,
+      "mult": {
+        "api": 1,
+        "20": 22.0,
+        "100": 21.0,
+        "200": 23.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-2-low",
+      "name": "Open AI Astra 6.2 (low)",
+      "creator": "Open AI",
+      "model": "Astra 6.2",
+      "level": "low",
+      "intelligence": {
+        "index": 45.7,
+        "price": 0.662,
+        "time": 1.5,
+        "tokens": 5.2
+      },
+      "engineering": {
+        "index": 50.5,
+        "price": 0.396,
+        "time": 1.0,
+        "tokens": 3.5
+      },
+      "strategy_ops": {
+        "index": 48.6,
+        "price": 0.35,
+        "time": 1.1,
+        "tokens": 2.7
+      },
+      "universal_50_50": {
+        "index": 49.6,
+        "price": 0.373,
+        "time": 1.1,
+        "tokens": 3.1
+      },
+      "intelligence_index": 45.7,
+      "engineering_index": 50.5,
+      "strategy_ops_index": 48.6,
+      "universal_index": 49.6,
+      "mult": {
+        "api": 1,
+        "20": 11.5,
+        "100": 13.0,
+        "200": 14.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-2-medium",
+      "name": "Open AI Astra 6.2 (medium)",
+      "creator": "Open AI",
+      "model": "Astra 6.2",
+      "level": "medium",
+      "intelligence": {
+        "index": 57.0,
+        "price": 1.618,
+        "time": 3.8,
+        "tokens": 13.2
+      },
+      "engineering": {
+        "index": 59.9,
+        "price": 1.059,
+        "time": 2.7,
+        "tokens": 9.2
+      },
+      "strategy_ops": {
+        "index": 57.3,
+        "price": 0.647,
+        "time": 2.0,
+        "tokens": 5.3
+      },
+      "universal_50_50": {
+        "index": 58.6,
+        "price": 0.853,
+        "time": 2.4,
+        "tokens": 7.3
+      },
+      "intelligence_index": 57.0,
+      "engineering_index": 59.9,
+      "strategy_ops_index": 57.3,
+      "universal_index": 58.6,
+      "mult": {
+        "api": 1,
+        "20": 12.5,
+        "100": 14.0,
+        "200": 15.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-2-high",
+      "name": "Open AI Astra 6.2 (high)",
+      "creator": "Open AI",
+      "model": "Astra 6.2",
+      "level": "high",
+      "intelligence": {
+        "index": 60.1,
+        "price": 2.074,
+        "time": 5.1,
+        "tokens": 17.8
+      },
+      "engineering": {
+        "index": 63.6,
+        "price": 1.438,
+        "time": 3.8,
+        "tokens": 13.3
+      },
+      "strategy_ops": {
+        "index": 61.6,
+        "price": 1.15,
+        "time": 3.4,
+        "tokens": 9.6
+      },
+      "universal_50_50": {
+        "index": 62.6,
+        "price": 1.294,
+        "time": 3.6,
+        "tokens": 11.5
+      },
+      "intelligence_index": 60.1,
+      "engineering_index": 63.6,
+      "strategy_ops_index": 61.6,
+      "universal_index": 62.6,
+      "mult": {
+        "api": 1,
+        "20": 12.5,
+        "100": 14.0,
+        "200": 15.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-2-xhigh",
+      "name": "Open AI Astra 6.2 (xhigh)",
+      "creator": "Open AI",
+      "model": "Astra 6.2",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 61.6,
+        "price": 2.521,
+        "time": 6.5,
+        "tokens": 22.2
+      },
+      "engineering": {
+        "index": 65.1,
+        "price": 1.777,
+        "time": 5.0,
+        "tokens": 16.9
+      },
+      "strategy_ops": {
+        "index": 62.0,
+        "price": 1.413,
+        "time": 4.3,
+        "tokens": 12.2
+      },
+      "universal_50_50": {
+        "index": 63.6,
+        "price": 1.595,
+        "time": 4.7,
+        "tokens": 14.5
+      },
+      "intelligence_index": 61.6,
+      "engineering_index": 65.1,
+      "strategy_ops_index": 62.0,
+      "universal_index": 63.6,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 12.5,
+        "200": 14.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-2-max",
+      "name": "Open AI Astra 6.2 (max)",
+      "creator": "Open AI",
+      "model": "Astra 6.2",
+      "level": "max",
+      "intelligence": {
+        "index": 62.1,
+        "price": 3.998,
+        "time": 11.5,
+        "tokens": 41.0
+      },
+      "engineering": {
+        "index": 66.6,
+        "price": 2.926,
+        "time": 9.2,
+        "tokens": 32.8
+      },
+      "strategy_ops": {
+        "index": 63.3,
+        "price": 2.139,
+        "time": 7.4,
+        "tokens": 21.3
+      },
+      "universal_50_50": {
+        "index": 64.9,
+        "price": 2.532,
+        "time": 8.3,
+        "tokens": 27.0
+      },
+      "intelligence_index": 62.1,
+      "engineering_index": 66.6,
+      "strategy_ops_index": 63.3,
+      "universal_index": 64.9,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 12.5,
+        "200": 14.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-2-low",
+      "name": "Open AI Sol 6.2 (low)",
+      "creator": "Open AI",
+      "model": "Sol 6.2",
+      "level": "low",
+      "intelligence": {
+        "index": 40.6,
+        "price": 0.184,
+        "time": 1.4,
+        "tokens": 6.0
+      },
+      "engineering": {
+        "index": 44.4,
+        "price": 0.115,
+        "time": 1.0,
+        "tokens": 4.2
+      },
+      "strategy_ops": {
+        "index": 48.4,
+        "price": 0.117,
+        "time": 1.1,
+        "tokens": 3.8
+      },
+      "universal_50_50": {
+        "index": 46.4,
+        "price": 0.116,
+        "time": 1.1,
+        "tokens": 4.0
+      },
+      "intelligence_index": 40.6,
+      "engineering_index": 44.4,
+      "strategy_ops_index": 48.4,
+      "universal_index": 46.4,
+      "mult": {
+        "api": 1,
+        "20": 14.5,
+        "100": 15.5,
+        "200": 17.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-2-medium",
+      "name": "Open AI Sol 6.2 (medium)",
+      "creator": "Open AI",
+      "model": "Sol 6.2",
+      "level": "medium",
+      "intelligence": {
+        "index": 52.7,
+        "price": 0.406,
+        "time": 3.1,
+        "tokens": 13.7
+      },
+      "engineering": {
+        "index": 56.2,
+        "price": 0.28,
+        "time": 2.3,
+        "tokens": 10.1
+      },
+      "strategy_ops": {
+        "index": 56.3,
+        "price": 0.238,
+        "time": 2.1,
+        "tokens": 8.0
+      },
+      "universal_50_50": {
+        "index": 56.3,
+        "price": 0.259,
+        "time": 2.2,
+        "tokens": 9.1
+      },
+      "intelligence_index": 52.7,
+      "engineering_index": 56.2,
+      "strategy_ops_index": 56.3,
+      "universal_index": 56.3,
+      "mult": {
+        "api": 1,
+        "20": 15.5,
+        "100": 16.5,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-2-high",
+      "name": "Open AI Sol 6.2 (high)",
+      "creator": "Open AI",
+      "model": "Sol 6.2",
+      "level": "high",
+      "intelligence": {
+        "index": 54.9,
+        "price": 0.564,
+        "time": 4.2,
+        "tokens": 20.2
+      },
+      "engineering": {
+        "index": 58.7,
+        "price": 0.399,
+        "time": 3.2,
+        "tokens": 15.3
+      },
+      "strategy_ops": {
+        "index": 58.0,
+        "price": 0.33,
+        "time": 2.9,
+        "tokens": 11.4
+      },
+      "universal_50_50": {
+        "index": 58.4,
+        "price": 0.365,
+        "time": 3.1,
+        "tokens": 13.4
+      },
+      "intelligence_index": 54.9,
+      "engineering_index": 58.7,
+      "strategy_ops_index": 58.0,
+      "universal_index": 58.4,
+      "mult": {
+        "api": 1,
+        "20": 15.5,
+        "100": 16.5,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-2-xhigh",
+      "name": "Open AI Sol 6.2 (xhigh)",
+      "creator": "Open AI",
+      "model": "Sol 6.2",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 55.7,
+        "price": 0.648,
+        "time": 4.9,
+        "tokens": 24.3
+      },
+      "engineering": {
+        "index": 59.9,
+        "price": 0.471,
+        "time": 3.9,
+        "tokens": 19.1
+      },
+      "strategy_ops": {
+        "index": 57.9,
+        "price": 0.409,
+        "time": 3.7,
+        "tokens": 14.7
+      },
+      "universal_50_50": {
+        "index": 58.9,
+        "price": 0.44,
+        "time": 3.8,
+        "tokens": 16.9
+      },
+      "intelligence_index": 55.7,
+      "engineering_index": 59.9,
+      "strategy_ops_index": 57.9,
+      "universal_index": 58.9,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 14.5,
+        "200": 16.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-2-max",
+      "name": "Open AI Sol 6.2 (max)",
+      "creator": "Open AI",
+      "model": "Sol 6.2",
+      "level": "max",
+      "intelligence": {
+        "index": 57.3,
+        "price": 1.014,
+        "time": 7.9,
+        "tokens": 40.4
+      },
+      "engineering": {
+        "index": 61.2,
+        "price": 0.752,
+        "time": 6.4,
+        "tokens": 32.5
+      },
+      "strategy_ops": {
+        "index": 59.4,
+        "price": 0.6,
+        "time": 5.8,
+        "tokens": 23.6
+      },
+      "universal_50_50": {
+        "index": 60.3,
+        "price": 0.676,
+        "time": 6.1,
+        "tokens": 28.1
+      },
+      "intelligence_index": 57.3,
+      "engineering_index": 61.2,
+      "strategy_ops_index": 59.4,
+      "universal_index": 60.3,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 14.5,
+        "200": 16.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-low",
+      "name": "Open AI Astra 6 (low)",
+      "creator": "Open AI",
+      "model": "Astra 6",
+      "level": "low",
+      "intelligence": {
+        "index": 43.3,
+        "price": 1.424,
+        "time": 3.4,
+        "tokens": 9.1
+      },
+      "engineering": {
+        "index": 49.8,
+        "price": 0.933,
+        "time": 2.4,
+        "tokens": 6.5
+      },
+      "strategy_ops": {
+        "index": 49.9,
+        "price": 0.869,
+        "time": 1.9,
+        "tokens": 5.2
+      },
+      "universal_50_50": {
+        "index": 49.8,
+        "price": 0.901,
+        "time": 2.2,
+        "tokens": 5.9
+      },
+      "intelligence_index": 43.3,
+      "engineering_index": 49.8,
+      "strategy_ops_index": 49.9,
+      "universal_index": 49.8,
+      "mult": {
+        "api": 1,
+        "20": 11.5,
+        "100": 13.0,
+        "200": 14.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-medium",
+      "name": "Open AI Astra 6 (medium)",
+      "creator": "Open AI",
+      "model": "Astra 6",
+      "level": "medium",
+      "intelligence": {
+        "index": 51.6,
+        "price": 2.732,
+        "time": 6.6,
+        "tokens": 18.1
+      },
+      "engineering": {
+        "index": 56.8,
+        "price": 1.921,
+        "time": 4.9,
+        "tokens": 13.5
+      },
+      "strategy_ops": {
+        "index": 55.7,
+        "price": 1.683,
+        "time": 3.9,
+        "tokens": 10.8
+      },
+      "universal_50_50": {
+        "index": 56.3,
+        "price": 1.802,
+        "time": 4.4,
+        "tokens": 12.2
+      },
+      "intelligence_index": 51.6,
+      "engineering_index": 56.8,
+      "strategy_ops_index": 55.7,
+      "universal_index": 56.3,
+      "mult": {
+        "api": 1,
+        "20": 12.5,
+        "100": 14.0,
+        "200": 15.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-high",
+      "name": "Open AI Astra 6 (high)",
+      "creator": "Open AI",
+      "model": "Astra 6",
+      "level": "high",
+      "intelligence": {
+        "index": 54.8,
+        "price": 3.239,
+        "time": 9.0,
+        "tokens": 23.1
+      },
+      "engineering": {
+        "index": 60.0,
+        "price": 2.298,
+        "time": 6.8,
+        "tokens": 17.5
+      },
+      "strategy_ops": {
+        "index": 57.2,
+        "price": 1.981,
+        "time": 4.6,
+        "tokens": 13.2
+      },
+      "universal_50_50": {
+        "index": 58.6,
+        "price": 2.14,
+        "time": 5.7,
+        "tokens": 15.4
+      },
+      "intelligence_index": 54.8,
+      "engineering_index": 60.0,
+      "strategy_ops_index": 57.2,
+      "universal_index": 58.6,
+      "mult": {
+        "api": 1,
+        "20": 12.5,
+        "100": 14.0,
+        "200": 15.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-xhigh",
+      "name": "Open AI Astra 6 (xhigh)",
+      "creator": "Open AI",
+      "model": "Astra 6",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 55.3,
+        "price": 3.659,
+        "time": 10.8,
+        "tokens": 26.7
+      },
+      "engineering": {
+        "index": 60.4,
+        "price": 2.693,
+        "time": 8.5,
+        "tokens": 21.0
+      },
+      "strategy_ops": {
+        "index": 57.9,
+        "price": 2.572,
+        "time": 6.6,
+        "tokens": 17.6
+      },
+      "universal_50_50": {
+        "index": 59.2,
+        "price": 2.633,
+        "time": 7.6,
+        "tokens": 19.3
+      },
+      "intelligence_index": 55.3,
+      "engineering_index": 60.4,
+      "strategy_ops_index": 57.9,
+      "universal_index": 59.2,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 12.5,
+        "200": 14.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-astra-6-max",
+      "name": "Open AI Astra 6 (max)",
+      "creator": "Open AI",
+      "model": "Astra 6",
+      "level": "max",
+      "intelligence": {
+        "index": 56.9,
+        "price": 6.245,
+        "time": 20.4,
+        "tokens": 52.0
+      },
+      "engineering": {
+        "index": 61.8,
+        "price": 4.554,
+        "time": 15.5,
+        "tokens": 39.5
+      },
+      "strategy_ops": {
+        "index": 58.0,
+        "price": 3.543,
+        "time": 10.8,
+        "tokens": 26.2
+      },
+      "universal_50_50": {
+        "index": 59.9,
+        "price": 4.049,
+        "time": 13.2,
+        "tokens": 32.9
+      },
+      "intelligence_index": 56.9,
+      "engineering_index": 61.8,
+      "strategy_ops_index": 58.0,
+      "universal_index": 59.9,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 12.5,
+        "200": 14.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-1-low",
+      "name": "Open AI Sol 6.1 (low)",
+      "creator": "Open AI",
+      "model": "Sol 6.1",
+      "level": "low",
+      "intelligence": {
+        "index": 34.8,
+        "price": 0.161,
+        "time": 1.9,
+        "tokens": 5.8
+      },
+      "engineering": {
+        "index": 42.6,
+        "price": 0.101,
+        "time": 1.4,
+        "tokens": 4.2
+      },
+      "strategy_ops": {
+        "index": 45.6,
+        "price": 0.126,
+        "time": 1.3,
+        "tokens": 4.0
+      },
+      "universal_50_50": {
+        "index": 44.1,
+        "price": 0.114,
+        "time": 1.4,
+        "tokens": 4.1
+      },
+      "intelligence_index": 34.8,
+      "engineering_index": 42.6,
+      "strategy_ops_index": 45.6,
+      "universal_index": 44.1,
+      "mult": {
+        "api": 1,
+        "20": 14.5,
+        "100": 15.5,
+        "200": 17.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-1-medium",
+      "name": "Open AI Sol 6.1 (medium)",
+      "creator": "Open AI",
+      "model": "Sol 6.1",
+      "level": "medium",
+      "intelligence": {
+        "index": 46.3,
+        "price": 0.359,
+        "time": 4.3,
+        "tokens": 13.5
+      },
+      "engineering": {
+        "index": 52.1,
+        "price": 0.245,
+        "time": 3.2,
+        "tokens": 10.1
+      },
+      "strategy_ops": {
+        "index": 53.3,
+        "price": 0.226,
+        "time": 2.7,
+        "tokens": 8.4
+      },
+      "universal_50_50": {
+        "index": 52.7,
+        "price": 0.236,
+        "time": 3.0,
+        "tokens": 9.3
+      },
+      "intelligence_index": 46.3,
+      "engineering_index": 52.1,
+      "strategy_ops_index": 53.3,
+      "universal_index": 52.7,
+      "mult": {
+        "api": 1,
+        "20": 15.5,
+        "100": 16.5,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-1-high",
+      "name": "Open AI Sol 6.1 (high)",
+      "creator": "Open AI",
+      "model": "Sol 6.1",
+      "level": "high",
+      "intelligence": {
+        "index": 50.3,
+        "price": 0.591,
+        "time": 7.4,
+        "tokens": 22.6
+      },
+      "engineering": {
+        "index": 55.4,
+        "price": 0.419,
+        "time": 5.7,
+        "tokens": 17.3
+      },
+      "strategy_ops": {
+        "index": 55.4,
+        "price": 0.349,
+        "time": 4.5,
+        "tokens": 13.7
+      },
+      "universal_50_50": {
+        "index": 55.4,
+        "price": 0.384,
+        "time": 5.1,
+        "tokens": 15.5
+      },
+      "intelligence_index": 50.3,
+      "engineering_index": 55.4,
+      "strategy_ops_index": 55.4,
+      "universal_index": 55.4,
+      "mult": {
+        "api": 1,
+        "20": 15.5,
+        "100": 16.5,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-1-xhigh",
+      "name": "Open AI Sol 6.1 (xhigh)",
+      "creator": "Open AI",
+      "model": "Sol 6.1",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 52.5,
+        "price": 0.764,
+        "time": 9.7,
+        "tokens": 30.2
+      },
+      "engineering": {
+        "index": 57.5,
+        "price": 0.548,
+        "time": 7.4,
+        "tokens": 23.3
+      },
+      "strategy_ops": {
+        "index": 57.2,
+        "price": 0.42,
+        "time": 6.0,
+        "tokens": 17.3
+      },
+      "universal_50_50": {
+        "index": 57.4,
+        "price": 0.484,
+        "time": 6.7,
+        "tokens": 20.3
+      },
+      "intelligence_index": 52.5,
+      "engineering_index": 57.5,
+      "strategy_ops_index": 57.2,
+      "universal_index": 57.4,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 14.5,
+        "200": 16.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-sol-6-1-max",
+      "name": "Open AI Sol 6.1 (max)",
+      "creator": "Open AI",
+      "model": "Sol 6.1",
+      "level": "max",
+      "intelligence": {
+        "index": 54.6,
+        "price": 1.272,
+        "time": 23.1,
+        "tokens": 67.8
+      },
+      "engineering": {
+        "index": 59.4,
+        "price": 0.953,
+        "time": 17.9,
+        "tokens": 52.5
+      },
+      "strategy_ops": {
+        "index": 57.6,
+        "price": 0.824,
+        "time": 15.3,
+        "tokens": 40.4
+      },
+      "universal_50_50": {
+        "index": 58.5,
+        "price": 0.889,
+        "time": 16.6,
+        "tokens": 46.5
+      },
+      "intelligence_index": 54.6,
+      "engineering_index": 59.4,
+      "strategy_ops_index": 57.6,
+      "universal_index": 58.5,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 14.5,
+        "200": 16.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-terra-6-1-nr",
+      "name": "Open AI Terra 6.1 (nr)",
+      "creator": "Open AI",
+      "model": "Terra 6.1",
+      "level": "nr",
+      "intelligence": {
+        "index": 30.5,
+        "price": 0.226,
+        "time": 2.5,
+        "tokens": 9.5
+      },
+      "engineering": {
+        "index": 32.8,
+        "price": 0.146,
+        "time": 1.7,
+        "tokens": 6.6
+      },
+      "strategy_ops": {
+        "index": 40.0,
+        "price": 0.105,
+        "time": 1.7,
+        "tokens": 6.0
+      },
+      "universal_50_50": {
+        "index": 36.4,
+        "price": 0.126,
+        "time": 1.7,
+        "tokens": 6.3
+      },
+      "intelligence_index": 30.5,
+      "engineering_index": 32.8,
+      "strategy_ops_index": 40.0,
+      "universal_index": 36.4,
+      "mult": {
+        "api": 1,
+        "20": 19.0,
+        "100": 21.0,
+        "200": 23.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-terra-6-1-low",
+      "name": "Open AI Terra 6.1 (low)",
+      "creator": "Open AI",
+      "model": "Terra 6.1",
+      "level": "low",
+      "intelligence": {
+        "index": 29.4,
+        "price": 0.071,
+        "time": 1.2,
+        "tokens": 4.4
+      },
+      "engineering": {
+        "index": 35.2,
+        "price": 0.043,
+        "time": 0.8,
+        "tokens": 3.1
+      },
+      "strategy_ops": {
+        "index": 42.2,
+        "price": 0.061,
+        "time": 1.2,
+        "tokens": 3.9
+      },
+      "universal_50_50": {
+        "index": 38.7,
+        "price": 0.052,
+        "time": 1.0,
+        "tokens": 3.5
+      },
+      "intelligence_index": 29.4,
+      "engineering_index": 35.2,
+      "strategy_ops_index": 42.2,
+      "universal_index": 38.7,
+      "mult": {
+        "api": 1,
+        "20": 19.0,
+        "100": 21.0,
+        "200": 23.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-terra-6-1-medium",
+      "name": "Open AI Terra 6.1 (medium)",
+      "creator": "Open AI",
+      "model": "Terra 6.1",
+      "level": "medium",
+      "intelligence": {
+        "index": 38.2,
+        "price": 0.169,
+        "time": 2.8,
+        "tokens": 10.9
+      },
+      "engineering": {
+        "index": 42.6,
+        "price": 0.112,
+        "time": 2.0,
+        "tokens": 7.9
+      },
+      "strategy_ops": {
+        "index": 45.4,
+        "price": 0.097,
+        "time": 1.9,
+        "tokens": 6.6
+      },
+      "universal_50_50": {
+        "index": 44.0,
+        "price": 0.105,
+        "time": 2.0,
+        "tokens": 7.3
+      },
+      "intelligence_index": 38.2,
+      "engineering_index": 42.6,
+      "strategy_ops_index": 45.4,
+      "universal_index": 44.0,
+      "mult": {
+        "api": 1,
+        "20": 20.0,
+        "100": 22.0,
+        "200": 24.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-terra-6-1-high",
+      "name": "Open AI Terra 6.1 (high)",
+      "creator": "Open AI",
+      "model": "Terra 6.1",
+      "level": "high",
+      "intelligence": {
+        "index": 42.4,
+        "price": 0.259,
+        "time": 4.2,
+        "tokens": 16.7
+      },
+      "engineering": {
+        "index": 46.4,
+        "price": 0.176,
+        "time": 3.1,
+        "tokens": 12.5
+      },
+      "strategy_ops": {
+        "index": 47.4,
+        "price": 0.13,
+        "time": 2.5,
+        "tokens": 9.1
+      },
+      "universal_50_50": {
+        "index": 46.9,
+        "price": 0.153,
+        "time": 2.8,
+        "tokens": 10.8
+      },
+      "intelligence_index": 42.4,
+      "engineering_index": 46.4,
+      "strategy_ops_index": 47.4,
+      "universal_index": 46.9,
+      "mult": {
+        "api": 1,
+        "20": 20.0,
+        "100": 22.0,
+        "200": 24.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-terra-6-1-xhigh",
+      "name": "Open AI Terra 6.1 (xhigh)",
+      "creator": "Open AI",
+      "model": "Terra 6.1",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 45.3,
+        "price": 0.401,
+        "time": 6.5,
+        "tokens": 26.2
+      },
+      "engineering": {
+        "index": 49.4,
+        "price": 0.279,
+        "time": 5.0,
+        "tokens": 20.1
+      },
+      "strategy_ops": {
+        "index": 48.7,
+        "price": 0.178,
+        "time": 3.7,
+        "tokens": 13.0
+      },
+      "universal_50_50": {
+        "index": 49.1,
+        "price": 0.229,
+        "time": 4.4,
+        "tokens": 16.6
+      },
+      "intelligence_index": 45.3,
+      "engineering_index": 49.4,
+      "strategy_ops_index": 48.7,
+      "universal_index": 49.1,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 19.0,
+        "200": 21.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-terra-6-1-max",
+      "name": "Open AI Terra 6.1 (max)",
+      "creator": "Open AI",
+      "model": "Terra 6.1",
+      "level": "max",
+      "intelligence": {
+        "index": 51.3,
+        "price": 0.961,
+        "time": 14.3,
+        "tokens": 59.9
+      },
+      "engineering": {
+        "index": 54.7,
+        "price": 0.684,
+        "time": 11.4,
+        "tokens": 48.0
+      },
+      "strategy_ops": {
+        "index": 50.0,
+        "price": 0.332,
+        "time": 7.5,
+        "tokens": 27.5
+      },
+      "universal_50_50": {
+        "index": 52.4,
+        "price": 0.508,
+        "time": 9.5,
+        "tokens": 37.8
+      },
+      "intelligence_index": 51.3,
+      "engineering_index": 54.7,
+      "strategy_ops_index": 50.0,
+      "universal_index": 52.4,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 19.0,
+        "200": 21.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-luna-6-medium",
+      "name": "Open AI Luna 6 (medium)",
+      "creator": "Open AI",
+      "model": "Luna 6",
+      "level": "medium",
+      "intelligence": {
+        "index": 18.5,
+        "price": 0.042,
+        "time": 3.5,
+        "tokens": 19.8
+      },
+      "engineering": {
+        "index": 24.9,
+        "price": 0.028,
+        "time": 2.6,
+        "tokens": 14.7
+      },
+      "strategy_ops": {
+        "index": 33.8,
+        "price": 0.017,
+        "time": 2.1,
+        "tokens": 11.6
+      },
+      "universal_50_50": {
+        "index": 29.3,
+        "price": 0.023,
+        "time": 2.4,
+        "tokens": 13.1
+      },
+      "intelligence_index": 18.5,
+      "engineering_index": 24.9,
+      "strategy_ops_index": 33.8,
+      "universal_index": 29.3,
+      "mult": {
+        "api": 1,
+        "20": 24.0,
+        "100": 27.0,
+        "200": 30.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-luna-6-high",
+      "name": "Open AI Luna 6 (high)",
+      "creator": "Open AI",
+      "model": "Luna 6",
+      "level": "high",
+      "intelligence": {
+        "index": 21.4,
+        "price": 0.073,
+        "time": 5.9,
+        "tokens": 32.8
+      },
+      "engineering": {
+        "index": 27.3,
+        "price": 0.05,
+        "time": 4.4,
+        "tokens": 24.8
+      },
+      "strategy_ops": {
+        "index": 37.8,
+        "price": 0.027,
+        "time": 3.4,
+        "tokens": 19.2
+      },
+      "universal_50_50": {
+        "index": 32.6,
+        "price": 0.039,
+        "time": 3.9,
+        "tokens": 22.0
+      },
+      "intelligence_index": 21.4,
+      "engineering_index": 27.3,
+      "strategy_ops_index": 37.8,
+      "universal_index": 32.6,
+      "mult": {
+        "api": 1,
+        "20": 24.0,
+        "100": 27.0,
+        "200": 30.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-luna-6-xhigh",
+      "name": "Open AI Luna 6 (xhigh)",
+      "creator": "Open AI",
+      "model": "Luna 6",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 23.5,
+        "price": 0.104,
+        "time": 7.3,
+        "tokens": 43.9
+      },
+      "engineering": {
+        "index": 29.0,
+        "price": 0.072,
+        "time": 5.6,
+        "tokens": 33.7
+      },
+      "strategy_ops": {
+        "index": 39.4,
+        "price": 0.034,
+        "time": 4.2,
+        "tokens": 25.2
+      },
+      "universal_50_50": {
+        "index": 34.2,
+        "price": 0.053,
+        "time": 4.9,
+        "tokens": 29.5
+      },
+      "intelligence_index": 23.5,
+      "engineering_index": 29.0,
+      "strategy_ops_index": 39.4,
+      "universal_index": 34.2,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 23.0,
+        "200": 26.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "open-ai-luna-6-max",
+      "name": "Open AI Luna 6 (max)",
+      "creator": "Open AI",
+      "model": "Luna 6",
+      "level": "max",
+      "intelligence": {
+        "index": 27.9,
+        "price": 0.152,
+        "time": 12.3,
+        "tokens": 75.3
+      },
+      "engineering": {
+        "index": 33.3,
+        "price": 0.109,
+        "time": 9.7,
+        "tokens": 59.7
+      },
+      "strategy_ops": {
+        "index": 43.2,
+        "price": 0.066,
+        "time": 7.6,
+        "tokens": 47.6
+      },
+      "universal_50_50": {
+        "index": 38.3,
+        "price": 0.088,
+        "time": 8.6,
+        "tokens": 53.7
+      },
+      "intelligence_index": 27.9,
+      "engineering_index": 33.3,
+      "strategy_ops_index": 43.2,
+      "universal_index": 38.3,
+      "mult": {
+        "api": 1,
+        "20": 1.0,
+        "100": 23.0,
+        "200": 26.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-neon-4-low",
+      "name": "Google Neon 4 (low)",
+      "creator": "Google",
+      "model": "Neon 4",
+      "level": "low",
+      "intelligence": {
+        "index": 44.0,
+        "price": 0.75,
+        "time": 3.7,
+        "tokens": 24.5
+      },
+      "engineering": {
+        "index": 48.4,
+        "price": 0.533,
+        "time": 2.9,
+        "tokens": 19.1
+      },
+      "strategy_ops": {
+        "index": 55.0,
+        "price": 0.411,
+        "time": 2.4,
+        "tokens": 13.9
+      },
+      "universal_50_50": {
+        "index": 51.7,
+        "price": 0.472,
+        "time": 2.7,
+        "tokens": 16.5
+      },
+      "intelligence_index": 44.0,
+      "engineering_index": 48.4,
+      "strategy_ops_index": 55.0,
+      "universal_index": 51.7,
+      "mult": {
+        "api": 1,
+        "20": 4.4,
+        "100": 5.6,
+        "200": 7.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-neon-4-medium",
+      "name": "Google Neon 4 (medium)",
+      "creator": "Google",
+      "model": "Neon 4",
+      "level": "medium",
+      "intelligence": {
+        "index": 55.0,
+        "price": 1.9,
+        "time": 8.3,
+        "tokens": 57.7
+      },
+      "engineering": {
+        "index": 60.5,
+        "price": 1.349,
+        "time": 6.5,
+        "tokens": 45.0
+      },
+      "strategy_ops": {
+        "index": 59.5,
+        "price": 0.885,
+        "time": 4.6,
+        "tokens": 27.5
+      },
+      "universal_50_50": {
+        "index": 60.0,
+        "price": 1.117,
+        "time": 5.6,
+        "tokens": 36.3
+      },
+      "intelligence_index": 55.0,
+      "engineering_index": 60.5,
+      "strategy_ops_index": 59.5,
+      "universal_index": 60.0,
+      "mult": {
+        "api": 1,
+        "20": 4.4,
+        "100": 5.6,
+        "200": 7.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-neon-4-high",
+      "name": "Google Neon 4 (high)",
+      "creator": "Google",
+      "model": "Neon 4",
+      "level": "high",
+      "intelligence": {
+        "index": 60.0,
+        "price": 3.74,
+        "time": 14.8,
+        "tokens": 107.6
+      },
+      "engineering": {
+        "index": 65.4,
+        "price": 2.655,
+        "time": 11.5,
+        "tokens": 83.9
+      },
+      "strategy_ops": {
+        "index": 62.2,
+        "price": 1.633,
+        "time": 7.8,
+        "tokens": 47.8
+      },
+      "universal_50_50": {
+        "index": 63.8,
+        "price": 2.144,
+        "time": 9.7,
+        "tokens": 65.9
+      },
+      "intelligence_index": 60.0,
+      "engineering_index": 65.4,
+      "strategy_ops_index": 62.2,
+      "universal_index": 63.8,
+      "mult": {
+        "api": 1,
+        "20": 4.2,
+        "100": 5.4,
+        "200": 6.8
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-neon-4-xhigh",
+      "name": "Google Neon 4 (xhigh)",
+      "creator": "Google",
+      "model": "Neon 4",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 61.0,
+        "price": 6.44,
+        "time": 21.5,
+        "tokens": 169.5
+      },
+      "engineering": {
+        "index": 66.5,
+        "price": 4.572,
+        "time": 16.8,
+        "tokens": 132.2
+      },
+      "strategy_ops": {
+        "index": 63.8,
+        "price": 2.677,
+        "time": 11.7,
+        "tokens": 77.1
+      },
+      "universal_50_50": {
+        "index": 65.2,
+        "price": 3.625,
+        "time": 14.3,
+        "tokens": 104.6
+      },
+      "intelligence_index": 61.0,
+      "engineering_index": 66.5,
+      "strategy_ops_index": 63.8,
+      "universal_index": 65.2,
+      "mult": {
+        "api": 1,
+        "20": 4.2,
+        "100": 5.4,
+        "200": 6.8
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-carbon-4-low",
+      "name": "Google Carbon 4 (low)",
+      "creator": "Google",
+      "model": "Carbon 4",
+      "level": "low",
+      "intelligence": {
+        "index": 54.2,
+        "price": 5.221,
+        "time": 28.9,
+        "tokens": 86.2
+      },
+      "engineering": {
+        "index": 60.2,
+        "price": 3.626,
+        "time": 22.9,
+        "tokens": 68.3
+      },
+      "strategy_ops": {
+        "index": 53.0,
+        "price": 2.494,
+        "time": 9.6,
+        "tokens": 31.0
+      },
+      "universal_50_50": {
+        "index": 56.6,
+        "price": 3.06,
+        "time": 16.3,
+        "tokens": 49.7
+      },
+      "intelligence_index": 54.2,
+      "engineering_index": 60.2,
+      "strategy_ops_index": 53.0,
+      "universal_index": 56.6,
+      "mult": {
+        "api": 1,
+        "20": 4.4,
+        "100": 5.6,
+        "200": 7.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-carbon-4-medium",
+      "name": "Google Carbon 4 (medium)",
+      "creator": "Google",
+      "model": "Carbon 4",
+      "level": "medium",
+      "intelligence": {
+        "index": 58.3,
+        "price": 4.678,
+        "time": 29.6,
+        "tokens": 103.0
+      },
+      "engineering": {
+        "index": 63.9,
+        "price": 3.311,
+        "time": 22.9,
+        "tokens": 79.7
+      },
+      "strategy_ops": {
+        "index": 57.8,
+        "price": 2.728,
+        "time": 13.3,
+        "tokens": 52.8
+      },
+      "universal_50_50": {
+        "index": 60.8,
+        "price": 3.02,
+        "time": 18.1,
+        "tokens": 66.3
+      },
+      "intelligence_index": 58.3,
+      "engineering_index": 63.9,
+      "strategy_ops_index": 57.8,
+      "universal_index": 60.8,
+      "mult": {
+        "api": 1,
+        "20": 4.4,
+        "100": 5.6,
+        "200": 7.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-carbon-4-high",
+      "name": "Google Carbon 4 (high)",
+      "creator": "Google",
+      "model": "Carbon 4",
+      "level": "high",
+      "intelligence": {
+        "index": 60.0,
+        "price": 5.485,
+        "time": 33.4,
+        "tokens": 122.8
+      },
+      "engineering": {
+        "index": 65.3,
+        "price": 3.944,
+        "time": 27.3,
+        "tokens": 100.2
+      },
+      "strategy_ops": {
+        "index": 60.9,
+        "price": 3.226,
+        "time": 19.4,
+        "tokens": 64.3
+      },
+      "universal_50_50": {
+        "index": 63.1,
+        "price": 3.585,
+        "time": 23.4,
+        "tokens": 82.3
+      },
+      "intelligence_index": 60.0,
+      "engineering_index": 65.3,
+      "strategy_ops_index": 60.9,
+      "universal_index": 63.1,
+      "mult": {
+        "api": 1,
+        "20": 4.2,
+        "100": 5.4,
+        "200": 6.8
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-argon-4-medium",
+      "name": "Google Argon 4 (medium)",
+      "creator": "Google",
+      "model": "Argon 4",
+      "level": "medium",
+      "intelligence": {
+        "index": 47.6,
+        "price": 4.315,
+        "time": 28.0,
+        "tokens": 100.4
+      },
+      "engineering": {
+        "index": 52.7,
+        "price": 2.979,
+        "time": 20.0,
+        "tokens": 71.7
+      },
+      "strategy_ops": {
+        "index": 55.8,
+        "price": 3.264,
+        "time": 12.9,
+        "tokens": 47.4
+      },
+      "universal_50_50": {
+        "index": 54.3,
+        "price": 3.122,
+        "time": 16.5,
+        "tokens": 59.6
+      },
+      "intelligence_index": 47.6,
+      "engineering_index": 52.7,
+      "strategy_ops_index": 55.8,
+      "universal_index": 54.3,
+      "mult": {
+        "api": 1,
+        "20": 4.0,
+        "100": 5.0,
+        "200": 6.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-argon-4-high",
+      "name": "Google Argon 4 (high)",
+      "creator": "Google",
+      "model": "Argon 4",
+      "level": "high",
+      "intelligence": {
+        "index": 50.4,
+        "price": 4.973,
+        "time": 29.2,
+        "tokens": 116.4
+      },
+      "engineering": {
+        "index": 57.3,
+        "price": 3.473,
+        "time": 21.6,
+        "tokens": 86.1
+      },
+      "strategy_ops": {
+        "index": 57.2,
+        "price": 3.954,
+        "time": 12.7,
+        "tokens": 54.8
+      },
+      "universal_50_50": {
+        "index": 57.3,
+        "price": 3.714,
+        "time": 17.2,
+        "tokens": 70.4
+      },
+      "intelligence_index": 50.4,
+      "engineering_index": 57.3,
+      "strategy_ops_index": 57.2,
+      "universal_index": 57.3,
+      "mult": {
+        "api": 1,
+        "20": 3.8,
+        "100": 4.8,
+        "200": 6.2
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-flash-3-8-low",
+      "name": "Google Flash 3.8 (low)",
+      "creator": "Google",
+      "model": "Flash 3.8",
+      "level": "low",
+      "intelligence": {
+        "index": 22.5,
+        "price": 1.95,
+        "time": 8.5,
+        "tokens": 57.0
+      },
+      "engineering": {
+        "index": 31.3,
+        "price": 4.656,
+        "time": 3.7,
+        "tokens": 23.3
+      },
+      "strategy_ops": {
+        "index": 34.8,
+        "price": 0.23,
+        "time": 0.9,
+        "tokens": 5.4
+      },
+      "universal_50_50": {
+        "index": 33.1,
+        "price": 2.443,
+        "time": 2.3,
+        "tokens": 14.4
+      },
+      "intelligence_index": 22.5,
+      "engineering_index": 31.3,
+      "strategy_ops_index": 34.8,
+      "universal_index": 33.1,
+      "mult": {
+        "api": 1,
+        "20": 20.0,
+        "100": 28.0,
+        "200": 36.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-flash-3-8-medium",
+      "name": "Google Flash 3.8 (medium)",
+      "creator": "Google",
+      "model": "Flash 3.8",
+      "level": "medium",
+      "intelligence": {
+        "index": 30.1,
+        "price": 6.259,
+        "time": 11.3,
+        "tokens": 82.1
+      },
+      "engineering": {
+        "index": 37.5,
+        "price": 4.271,
+        "time": 8.5,
+        "tokens": 61.3
+      },
+      "strategy_ops": {
+        "index": 47.2,
+        "price": 1.876,
+        "time": 7.9,
+        "tokens": 52.4
+      },
+      "universal_50_50": {
+        "index": 42.4,
+        "price": 3.074,
+        "time": 8.2,
+        "tokens": 56.8
+      },
+      "intelligence_index": 30.1,
+      "engineering_index": 37.5,
+      "strategy_ops_index": 47.2,
+      "universal_index": 42.4,
+      "mult": {
+        "api": 1,
+        "20": 22.0,
+        "100": 30.0,
+        "200": 38.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-flash-3-8-high",
+      "name": "Google Flash 3.8 (high)",
+      "creator": "Google",
+      "model": "Flash 3.8",
+      "level": "high",
+      "intelligence": {
+        "index": 30.8,
+        "price": 7.766,
+        "time": 14.1,
+        "tokens": 98.9
+      },
+      "engineering": {
+        "index": 38.8,
+        "price": 5.353,
+        "time": 10.9,
+        "tokens": 76.7
+      },
+      "strategy_ops": {
+        "index": 46.5,
+        "price": 2.582,
+        "time": 9.9,
+        "tokens": 64.2
+      },
+      "universal_50_50": {
+        "index": 42.7,
+        "price": 3.968,
+        "time": 10.4,
+        "tokens": 70.5
+      },
+      "intelligence_index": 30.8,
+      "engineering_index": 38.8,
+      "strategy_ops_index": 46.5,
+      "universal_index": 42.7,
+      "mult": {
+        "api": 1,
+        "20": 22.0,
+        "100": 30.0,
+        "200": 38.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-hydrogen-4-low",
+      "name": "Google Hydrogen 4 (low)",
+      "creator": "Google",
+      "model": "Hydrogen 4",
+      "level": "low",
+      "intelligence": {
+        "index": 26.9,
+        "price": 0.292,
+        "time": 1.5,
+        "tokens": 14.1
+      },
+      "engineering": {
+        "index": 36.3,
+        "price": 0.196,
+        "time": 1.1,
+        "tokens": 10.4
+      },
+      "strategy_ops": {
+        "index": 41.7,
+        "price": 0.13,
+        "time": 0.9,
+        "tokens": 8.7
+      },
+      "universal_50_50": {
+        "index": 39.0,
+        "price": 0.163,
+        "time": 1.0,
+        "tokens": 9.6
+      },
+      "intelligence_index": 26.9,
+      "engineering_index": 36.3,
+      "strategy_ops_index": 41.7,
+      "universal_index": 39.0,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 14.0,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-hydrogen-4-medium",
+      "name": "Google Hydrogen 4 (medium)",
+      "creator": "Google",
+      "model": "Hydrogen 4",
+      "level": "medium",
+      "intelligence": {
+        "index": 41.2,
+        "price": 0.798,
+        "time": 4.0,
+        "tokens": 39.4
+      },
+      "engineering": {
+        "index": 49.1,
+        "price": 0.573,
+        "time": 3.1,
+        "tokens": 30.8
+      },
+      "strategy_ops": {
+        "index": 51.8,
+        "price": 0.292,
+        "time": 1.9,
+        "tokens": 18.4
+      },
+      "universal_50_50": {
+        "index": 50.5,
+        "price": 0.433,
+        "time": 2.5,
+        "tokens": 24.6
+      },
+      "intelligence_index": 41.2,
+      "engineering_index": 49.1,
+      "strategy_ops_index": 51.8,
+      "universal_index": 50.5,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 14.0,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-hydrogen-4-high",
+      "name": "Google Hydrogen 4 (high)",
+      "creator": "Google",
+      "model": "Hydrogen 4",
+      "level": "high",
+      "intelligence": {
+        "index": 50.8,
+        "price": 1.873,
+        "time": 7.9,
+        "tokens": 85.0
+      },
+      "engineering": {
+        "index": 57.0,
+        "price": 1.357,
+        "time": 6.3,
+        "tokens": 67.2
+      },
+      "strategy_ops": {
+        "index": 55.4,
+        "price": 0.666,
+        "time": 3.9,
+        "tokens": 36.4
+      },
+      "universal_50_50": {
+        "index": 56.2,
+        "price": 1.012,
+        "time": 5.1,
+        "tokens": 51.8
+      },
+      "intelligence_index": 50.8,
+      "engineering_index": 57.0,
+      "strategy_ops_index": 55.4,
+      "universal_index": 56.2,
+      "mult": {
+        "api": 1,
+        "20": 9.5,
+        "100": 13.5,
+        "200": 17.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "google-hydrogen-4-xhigh",
+      "name": "Google Hydrogen 4 (xhigh)",
+      "creator": "Google",
+      "model": "Hydrogen 4",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 53.9,
+        "price": 3.16,
+        "time": 14.9,
+        "tokens": 154.4
+      },
+      "engineering": {
+        "index": 60.1,
+        "price": 2.416,
+        "time": 12.8,
+        "tokens": 132.1
+      },
+      "strategy_ops": {
+        "index": 57.7,
+        "price": 1.279,
+        "time": 7.4,
+        "tokens": 73.2
+      },
+      "universal_50_50": {
+        "index": 58.9,
+        "price": 1.848,
+        "time": 10.1,
+        "tokens": 102.7
+      },
+      "intelligence_index": 53.9,
+      "engineering_index": 60.1,
+      "strategy_ops_index": 57.7,
+      "universal_index": 58.9,
+      "mult": {
+        "api": 1,
+        "20": 9.5,
+        "100": 13.5,
+        "200": 17.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "deepseek-flash-v4-1-low",
+      "name": "DeepSeek Flash v4.1 (low)",
+      "creator": "DeepSeek",
+      "model": "Flash v4.1",
+      "level": "low",
+      "intelligence": {
+        "index": 18.5,
+        "price": 0.425,
+        "time": 7.0,
+        "tokens": 65.4
+      },
+      "engineering": {
+        "index": 25.0,
+        "price": 0.306,
+        "time": 5.2,
+        "tokens": 48.4
+      },
+      "strategy_ops": {
+        "index": 39.7,
+        "price": 0.261,
+        "time": 4.3,
+        "tokens": 41.4
+      },
+      "universal_50_50": {
+        "index": 32.4,
+        "price": 0.284,
+        "time": 4.8,
+        "tokens": 44.9
+      },
+      "intelligence_index": 18.5,
+      "engineering_index": 25.0,
+      "strategy_ops_index": 39.7,
+      "universal_index": 32.4,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 10.0,
+        "200": 10.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "deepseek-flash-v4-1-high",
+      "name": "DeepSeek Flash v4.1 (high)",
+      "creator": "DeepSeek",
+      "model": "Flash v4.1",
+      "level": "high",
+      "intelligence": {
+        "index": 28.6,
+        "price": 0.456,
+        "time": 10.3,
+        "tokens": 110.4
+      },
+      "engineering": {
+        "index": 34.4,
+        "price": 0.326,
+        "time": 7.9,
+        "tokens": 84.7
+      },
+      "strategy_ops": {
+        "index": 48.4,
+        "price": 0.161,
+        "time": 6.0,
+        "tokens": 60.1
+      },
+      "universal_50_50": {
+        "index": 41.4,
+        "price": 0.244,
+        "time": 7.0,
+        "tokens": 72.4
+      },
+      "intelligence_index": 28.6,
+      "engineering_index": 34.4,
+      "strategy_ops_index": 48.4,
+      "universal_index": 41.4,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 10.0,
+        "200": 10.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "deepseek-flash-v4-1-max",
+      "name": "DeepSeek Flash v4.1 (max)",
+      "creator": "DeepSeek",
+      "model": "Flash v4.1",
+      "level": "max",
+      "intelligence": {
+        "index": 32.6,
+        "price": 0.602,
+        "time": 13.1,
+        "tokens": 139.0
+      },
+      "engineering": {
+        "index": 37.6,
+        "price": 0.438,
+        "time": 10.3,
+        "tokens": 110.1
+      },
+      "strategy_ops": {
+        "index": 49.2,
+        "price": 0.267,
+        "time": 8.6,
+        "tokens": 83.9
+      },
+      "universal_50_50": {
+        "index": 43.4,
+        "price": 0.353,
+        "time": 9.5,
+        "tokens": 97.0
+      },
+      "intelligence_index": 32.6,
+      "engineering_index": 37.6,
+      "strategy_ops_index": 49.2,
+      "universal_index": 43.4,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 10.0,
+        "200": 10.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "glm-glm-5-3-flash-low",
+      "name": "GLM GLM-5.3-Flash (low)",
+      "creator": "GLM",
+      "model": "GLM-5.3-Flash",
+      "level": "low",
+      "intelligence": {
+        "index": 27.8,
+        "price": 0.583,
+        "time": 39.5,
+        "tokens": 134.2
+      },
+      "engineering": {
+        "index": 34.5,
+        "price": 0.446,
+        "time": 33.0,
+        "tokens": 112.1
+      },
+      "strategy_ops": {
+        "index": 44.5,
+        "price": 0.309,
+        "time": 14.5,
+        "tokens": 48.4
+      },
+      "universal_50_50": {
+        "index": 39.5,
+        "price": 0.378,
+        "time": 23.8,
+        "tokens": 80.3
+      },
+      "intelligence_index": 27.8,
+      "engineering_index": 34.5,
+      "strategy_ops_index": 44.5,
+      "universal_index": 39.5,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 11.0,
+        "200": 12.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "glm-glm-5-3-low",
+      "name": "GLM GLM-5.3 (low)",
+      "creator": "GLM",
+      "model": "GLM-5.3",
+      "level": "low",
+      "intelligence": {
+        "index": 23.1,
+        "price": 1.575,
+        "time": 12.2,
+        "tokens": 52.0
+      },
+      "engineering": {
+        "index": 28.3,
+        "price": 1.135,
+        "time": 9.9,
+        "tokens": 42.5
+      },
+      "strategy_ops": {
+        "index": 38.0,
+        "price": 0.293,
+        "time": 4.0,
+        "tokens": 14.0
+      },
+      "universal_50_50": {
+        "index": 33.2,
+        "price": 0.714,
+        "time": 7.0,
+        "tokens": 28.3
+      },
+      "intelligence_index": 23.1,
+      "engineering_index": 28.3,
+      "strategy_ops_index": 38.0,
+      "universal_index": 33.2,
+      "mult": {
+        "api": 1,
+        "20": 6.5,
+        "100": 8.0,
+        "200": 9.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "glm-glm-5-3-max",
+      "name": "GLM GLM-5.3 (max)",
+      "creator": "GLM",
+      "model": "GLM-5.3",
+      "level": "max",
+      "intelligence": {
+        "index": 31.7,
+        "price": 5.009,
+        "time": 22.2,
+        "tokens": 119.0
+      },
+      "engineering": {
+        "index": 37.6,
+        "price": 3.592,
+        "time": 17.6,
+        "tokens": 94.3
+      },
+      "strategy_ops": {
+        "index": 47.4,
+        "price": 1.871,
+        "time": 12.1,
+        "tokens": 53.4
+      },
+      "universal_50_50": {
+        "index": 42.5,
+        "price": 2.732,
+        "time": 14.9,
+        "tokens": 73.9
+      },
+      "intelligence_index": 31.7,
+      "engineering_index": 37.6,
+      "strategy_ops_index": 47.4,
+      "universal_index": 42.5,
+      "mult": {
+        "api": 1,
+        "20": 6.5,
+        "100": 8.0,
+        "200": 9.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "kimi-kimi-k3-1-pro-max",
+      "name": "Kimi Kimi K3.1 Pro (max)",
+      "creator": "Kimi",
+      "model": "Kimi K3.1 Pro",
+      "level": "max",
+      "intelligence": {
+        "index": 46.5,
+        "price": 3.681,
+        "time": 38.7,
+        "tokens": 72.2
+      },
+      "engineering": {
+        "index": 50.9,
+        "price": 2.835,
+        "time": 32.5,
+        "tokens": 60.7
+      },
+      "strategy_ops": {
+        "index": 57.6,
+        "price": 2.495,
+        "time": 31.7,
+        "tokens": 58.4
+      },
+      "universal_50_50": {
+        "index": 54.3,
+        "price": 2.665,
+        "time": 32.1,
+        "tokens": 59.6
+      },
+      "intelligence_index": 46.5,
+      "engineering_index": 50.9,
+      "strategy_ops_index": 57.6,
+      "universal_index": 54.3,
+      "mult": {
+        "api": 1,
+        "20": 8.5,
+        "100": 10.0,
+        "200": 11.5
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "qwen-qwen4-max-max",
+      "name": "Qwen Qwen4 Max (max)",
+      "creator": "Qwen",
+      "model": "Qwen4 Max",
+      "level": "max",
+      "intelligence": {
+        "index": 42.9,
+        "price": 3.268,
+        "time": 31.9,
+        "tokens": 104.9
+      },
+      "engineering": {
+        "index": 50.1,
+        "price": 2.48,
+        "time": 24.9,
+        "tokens": 82.0
+      },
+      "strategy_ops": {
+        "index": 56.9,
+        "price": 1.969,
+        "time": 20.5,
+        "tokens": 73.6
+      },
+      "universal_50_50": {
+        "index": 53.5,
+        "price": 2.225,
+        "time": 22.7,
+        "tokens": 77.8
+      },
+      "intelligence_index": 42.9,
+      "engineering_index": 50.1,
+      "strategy_ops_index": 56.9,
+      "universal_index": 53.5,
+      "mult": {
+        "api": 1,
+        "20": 8.0,
+        "100": 10.0,
+        "200": 12.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "qwen-qwen3-8-max-max",
+      "name": "Qwen Qwen3.8 Max (max)",
+      "creator": "Qwen",
+      "model": "Qwen3.8 Max",
+      "level": "max",
+      "intelligence": {
+        "index": 33.7,
+        "price": 10.024,
+        "time": 46.8,
+        "tokens": 170.8
+      },
+      "engineering": {
+        "index": 39.3,
+        "price": 7.713,
+        "time": 37.8,
+        "tokens": 138.0
+      },
+      "strategy_ops": {
+        "index": 47.3,
+        "price": 6.032,
+        "time": 30.6,
+        "tokens": 108.9
+      },
+      "universal_50_50": {
+        "index": 43.3,
+        "price": 6.873,
+        "time": 34.2,
+        "tokens": 123.5
+      },
+      "intelligence_index": 33.7,
+      "engineering_index": 39.3,
+      "strategy_ops_index": 47.3,
+      "universal_index": 43.3,
+      "mult": {
+        "api": 1,
+        "20": 8.0,
+        "100": 10.0,
+        "200": 12.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "qwen-qwen3-8-flash-next-high",
+      "name": "Qwen Qwen3.8-Flash-Next (high)",
+      "creator": "Qwen",
+      "model": "Qwen3.8-Flash-Next",
+      "level": "high",
+      "intelligence": {
+        "index": 28.6,
+        "price": 0.569,
+        "time": 29.6,
+        "tokens": 147.7
+      },
+      "engineering": {
+        "index": 33.0,
+        "price": 0.459,
+        "time": 24.4,
+        "tokens": 121.6
+      },
+      "strategy_ops": {
+        "index": 44.5,
+        "price": 0.492,
+        "time": 23.8,
+        "tokens": 102.8
+      },
+      "universal_50_50": {
+        "index": 38.8,
+        "price": 0.476,
+        "time": 24.1,
+        "tokens": 112.2
+      },
+      "intelligence_index": 28.6,
+      "engineering_index": 33.0,
+      "strategy_ops_index": 44.5,
+      "universal_index": 38.8,
+      "mult": {
+        "api": 1,
+        "20": 12.0,
+        "100": 14.0,
+        "200": 16.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "minimax-minimax-m3-1-flash-high",
+      "name": "MiniMax MiniMax-M3.1-Flash (high)",
+      "creator": "MiniMax",
+      "model": "MiniMax-M3.1-Flash",
+      "level": "high",
+      "intelligence": {
+        "index": 29.1,
+        "price": 0.491,
+        "time": 16.6,
+        "tokens": 138.2
+      },
+      "engineering": {
+        "index": 34.3,
+        "price": 0.355,
+        "time": 12.8,
+        "tokens": 106.9
+      },
+      "strategy_ops": {
+        "index": 50.8,
+        "price": 0.185,
+        "time": 9.6,
+        "tokens": 68.6
+      },
+      "universal_50_50": {
+        "index": 42.6,
+        "price": 0.27,
+        "time": 11.2,
+        "tokens": 87.8
+      },
+      "intelligence_index": 29.1,
+      "engineering_index": 34.3,
+      "strategy_ops_index": 50.8,
+      "universal_index": 42.6,
+      "mult": {
+        "api": 1,
+        "20": 11.0,
+        "100": 13.0,
+        "200": 15.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "mimo-mimo-v2-6-pro-high",
+      "name": "MiMo MiMo-V2.6-Pro (high)",
+      "creator": "MiMo",
+      "model": "MiMo-V2.6-Pro",
+      "level": "high",
+      "intelligence": {
+        "index": 29.9,
+        "price": 0.257,
+        "time": 35.8,
+        "tokens": 121.1
+      },
+      "engineering": {
+        "index": 34.3,
+        "price": 0.196,
+        "time": 28.2,
+        "tokens": 95.6
+      },
+      "strategy_ops": {
+        "index": 46.9,
+        "price": 0.132,
+        "time": 18.1,
+        "tokens": 58.9
+      },
+      "universal_50_50": {
+        "index": 40.6,
+        "price": 0.164,
+        "time": 23.2,
+        "tokens": 77.3
+      },
+      "intelligence_index": 29.9,
+      "engineering_index": 34.3,
+      "strategy_ops_index": 46.9,
+      "universal_index": 40.6,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 10.0,
+        "200": 10.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "mimo-mimo-v2-6-flash-high",
+      "name": "MiMo MiMo-V2.6-Flash (high)",
+      "creator": "MiMo",
+      "model": "MiMo-V2.6-Flash",
+      "level": "high",
+      "intelligence": {
+        "index": 26.7,
+        "price": 0.129,
+        "time": 52.5,
+        "tokens": 131.8
+      },
+      "engineering": {
+        "index": 31.0,
+        "price": 0.095,
+        "time": 42.1,
+        "tokens": 105.8
+      },
+      "strategy_ops": {
+        "index": 45.7,
+        "price": 0.053,
+        "time": 21.3,
+        "tokens": 60.5
+      },
+      "universal_50_50": {
+        "index": 38.4,
+        "price": 0.074,
+        "time": 31.7,
+        "tokens": 83.2
+      },
+      "intelligence_index": 26.7,
+      "engineering_index": 31.0,
+      "strategy_ops_index": 45.7,
+      "universal_index": 38.4,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 10.0,
+        "200": 10.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "muse-muse-wonder-full-max",
+      "name": "Muse Muse Wonder Full (max)",
+      "creator": "Muse",
+      "model": "Muse Wonder Full",
+      "level": "max",
+      "intelligence": {
+        "index": 50.1,
+        "price": 7.8,
+        "time": 16.0,
+        "tokens": 95.0
+      },
+      "engineering": {
+        "index": 55.3,
+        "price": 6.9,
+        "time": 17.0,
+        "tokens": 70.9
+      },
+      "strategy_ops": {
+        "index": 57.9,
+        "price": null,
+        "time": null,
+        "tokens": 40.5
+      },
+      "universal_50_50": {
+        "index": 56.6,
+        "price": null,
+        "time": null,
+        "tokens": 55.7
+      },
+      "intelligence_index": 50.1,
+      "engineering_index": 55.3,
+      "strategy_ops_index": 57.9,
+      "universal_index": 56.6,
+      "mult": {
+        "api": 1,
+        "20": 12.0,
+        "100": 15.0,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "muse-muse-wonder-high",
+      "name": "Muse Muse Wonder (high)",
+      "creator": "Muse",
+      "model": "Muse Wonder",
+      "level": "high",
+      "intelligence": {
+        "index": 40.5,
+        "price": 4.561,
+        "time": 9.2,
+        "tokens": 67.9
+      },
+      "engineering": {
+        "index": 46.5,
+        "price": 3.376,
+        "time": 7.2,
+        "tokens": 53.1
+      },
+      "strategy_ops": {
+        "index": 54.1,
+        "price": 1.96,
+        "time": 4.4,
+        "tokens": 30.6
+      },
+      "universal_50_50": {
+        "index": 50.3,
+        "price": 2.668,
+        "time": 5.8,
+        "tokens": 41.9
+      },
+      "intelligence_index": 40.5,
+      "engineering_index": 46.5,
+      "strategy_ops_index": 54.1,
+      "universal_index": 50.3,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 13.0,
+        "200": 16.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "muse-muse-wonder-max",
+      "name": "Muse Muse Wonder (max)",
+      "creator": "Muse",
+      "model": "Muse Wonder",
+      "level": "max",
+      "intelligence": {
+        "index": 43.6,
+        "price": 6.952,
+        "time": 13.0,
+        "tokens": 96.1
+      },
+      "engineering": {
+        "index": 49.6,
+        "price": 5.179,
+        "time": 10.4,
+        "tokens": 76.7
+      },
+      "strategy_ops": {
+        "index": 54.5,
+        "price": 2.906,
+        "time": 6.1,
+        "tokens": 41.2
+      },
+      "universal_50_50": {
+        "index": 52.1,
+        "price": 4.043,
+        "time": 8.3,
+        "tokens": 59.0
+      },
+      "intelligence_index": 43.6,
+      "engineering_index": 49.6,
+      "strategy_ops_index": 54.5,
+      "universal_index": 52.1,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 13.0,
+        "200": 16.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "muse-muse-spark-1-3-xhigh",
+      "name": "Muse Muse Spark 1.3 (xhigh)",
+      "creator": "Muse",
+      "model": "Muse Spark 1.3",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 34.0,
+        "price": 1.95,
+        "time": 7.5,
+        "tokens": 98.0
+      },
+      "engineering": {
+        "index": 39.0,
+        "price": 1.75,
+        "time": 8.2,
+        "tokens": 106.0
+      },
+      "strategy_ops": {
+        "index": 47.9,
+        "price": 0.95,
+        "time": 2.4,
+        "tokens": 34.6
+      },
+      "universal_50_50": {
+        "index": 43.5,
+        "price": 1.35,
+        "time": 5.3,
+        "tokens": 70.3
+      },
+      "intelligence_index": 34.0,
+      "engineering_index": 39.0,
+      "strategy_ops_index": 47.9,
+      "universal_index": 43.5,
+      "mult": {
+        "api": 1,
+        "20": 12.0,
+        "100": 15.0,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "muse-muse-spark-1-3-max",
+      "name": "Muse Muse Spark 1.3 (max)",
+      "creator": "Muse",
+      "model": "Muse Spark 1.3",
+      "level": "max",
+      "intelligence": {
+        "index": 36.6,
+        "price": 2.386,
+        "time": 13.9,
+        "tokens": 91.1
+      },
+      "engineering": {
+        "index": 44.1,
+        "price": 1.758,
+        "time": 11.2,
+        "tokens": 73.5
+      },
+      "strategy_ops": {
+        "index": 50.3,
+        "price": 1.114,
+        "time": 7.5,
+        "tokens": 43.7
+      },
+      "universal_50_50": {
+        "index": 47.2,
+        "price": 1.436,
+        "time": 9.4,
+        "tokens": 58.6
+      },
+      "intelligence_index": 36.6,
+      "engineering_index": 44.1,
+      "strategy_ops_index": 50.3,
+      "universal_index": 47.2,
+      "mult": {
+        "api": 1,
+        "20": 12.0,
+        "100": 15.0,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "muse-muse-ember-xhigh",
+      "name": "Muse Muse Ember (xhigh)",
+      "creator": "Muse",
+      "model": "Muse Ember",
+      "level": "xhigh",
+      "intelligence": {
+        "index": 34.1,
+        "price": 0.116,
+        "time": 2.9,
+        "tokens": 72.4
+      },
+      "engineering": {
+        "index": 40.9,
+        "price": 0.085,
+        "time": 2.3,
+        "tokens": 58.1
+      },
+      "strategy_ops": {
+        "index": 48.5,
+        "price": 0.037,
+        "time": 1.1,
+        "tokens": 29.1
+      },
+      "universal_50_50": {
+        "index": 44.7,
+        "price": 0.061,
+        "time": 1.7,
+        "tokens": 43.6
+      },
+      "intelligence_index": 34.1,
+      "engineering_index": 40.9,
+      "strategy_ops_index": 48.5,
+      "universal_index": 44.7,
+      "mult": {
+        "api": 1,
+        "20": 12.0,
+        "100": 15.0,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "muse-muse-ember-max",
+      "name": "Muse Muse Ember (max)",
+      "creator": "Muse",
+      "model": "Muse Ember",
+      "level": "max",
+      "intelligence": {
+        "index": 36.0,
+        "price": 0.136,
+        "time": 3.1,
+        "tokens": 84.5
+      },
+      "engineering": {
+        "index": 41.8,
+        "price": 0.101,
+        "time": 2.6,
+        "tokens": 69.5
+      },
+      "strategy_ops": {
+        "index": 48.7,
+        "price": 0.048,
+        "time": 1.3,
+        "tokens": 35.3
+      },
+      "universal_50_50": {
+        "index": 45.3,
+        "price": 0.075,
+        "time": 2.0,
+        "tokens": 52.4
+      },
+      "intelligence_index": 36.0,
+      "engineering_index": 41.8,
+      "strategy_ops_index": 48.7,
+      "universal_index": 45.3,
+      "mult": {
+        "api": 1,
+        "20": 12.0,
+        "100": 15.0,
+        "200": 18.0
+      },
+      "first_seen_at": "2026-11-22"
+    },
+    {
+      "id": "tencent-tencent-hy4-max",
+      "name": "Tencent Tencent Hy4 (max)",
+      "creator": "Tencent",
+      "model": "Tencent Hy4",
+      "level": "max",
+      "intelligence": {
+        "index": 34.6,
+        "price": 1.031,
+        "time": 13.6,
+        "tokens": 78.1
+      },
+      "engineering": {
+        "index": 41.1,
+        "price": 0.751,
+        "time": 11.4,
+        "tokens": 65.2
+      },
+      "strategy_ops": {
+        "index": 48.7,
+        "price": 0.503,
+        "time": 8.3,
+        "tokens": 45.7
+      },
+      "universal_50_50": {
+        "index": 44.9,
+        "price": 0.627,
+        "time": 9.9,
+        "tokens": 55.5
+      },
+      "intelligence_index": 34.6,
+      "engineering_index": 41.1,
+      "strategy_ops_index": 48.7,
+      "universal_index": 44.9,
+      "mult": {
+        "api": 1,
+        "20": 10.0,
+        "100": 10.0,
+        "200": 10.0
+      },
+      "first_seen_at": "2026-11-22"
+    }
+  ]
+}
 </script>
 </body>
 </html>
