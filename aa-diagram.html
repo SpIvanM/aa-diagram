@@ -3571,7 +3571,7 @@ const state = {
   plan: "100",        // default: 100$
   latestOnly: true,   // default: hide superseded older versions
   above20: true,      // default: only models with active index >= 20
-  paretoFrontier: true, // default: show dashed Pareto frontier + 0.9x Pareto zone and hide non-frontier models
+  paretoFrontier: true, // default: show dashed Pareto frontier + 0.8x Pareto zone and hide non-frontier models
   urgency: 0.5,       // default: Interactive (0.5)
   session: 0.5,       // default: Long sessions (0.5)
   logX: { cost: true, volume: true, speed: true, tokens: true, tokSec: true, costHour: true, hoursDay: true, composite: true },
@@ -3872,7 +3872,7 @@ function renderVendors() {
   paretoBtn.type = "button";
   paretoBtn.id = "paretoToggle";
   paretoBtn.className = "pill-toggle" + (state.paretoFrontier ? " on" : "");
-  paretoBtn.title = state.lang === "ru" ? "Граница Парето и зона 0.9x" : "Pareto frontier and 0.9x zone";
+  paretoBtn.title = state.lang === "ru" ? "Граница Парето и зона 0.8x" : "Pareto frontier and 0.8x zone";
   paretoBtn.textContent = "Pareto frontier";
   paretoBtn.addEventListener("click", () => {
     state.paretoFrontier = !state.paretoFrontier;
@@ -4128,7 +4128,7 @@ function drawScatter(cfg) {
     drawGradient(svg, ns, cfg.svgId, pad, plotW, plotH, isDark);
   }
 
-  // Pareto frontier dashed line + 0.9x (-10%) Pareto zone (Pareto * 0.9 on X and Y)
+  // Pareto frontier dashed line + 0.8x (-20%) Pareto zone (Pareto * 0.8 on X and Y)
   if (cfg.showPareto && state.paretoFrontier && paretoPts.length >= 2) {
     const clipId = cfg.svgId + "-plot-clip";
     const defs = svg.querySelector("defs") || svg.insertBefore(document.createElementNS(ns, "defs"), svg.firstChild);
@@ -4145,8 +4145,8 @@ function drawScatter(cfg) {
     const paretoColor = isDark ? "#4ade80" : "#15803d";
     const frontierScreen = paretoPts.map(p => [xScale(p.x), yScale(p.y)]);
     const zoneScreen = paretoPts.map(p => {
-      const zx = cfg.invertX ? (p.x / 0.9) : (p.x * 0.9);
-      const zy = p.y * 0.9;
+      const zx = cfg.invertX ? (p.x / 0.8) : (p.x * 0.8);
+      const zy = p.y * 0.8;
       return [xScale(zx), yScale(zy)];
     });
 
