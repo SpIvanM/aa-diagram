@@ -13951,10 +13951,11 @@ const DATA = [
 // Handle missing cost/time nulls cleanly without treating null as 0
 for (let i = DATA.length - 1; i >= 0; i--) {
   const d = DATA[i];
-  d.ui = (d.ei != null && d.so != null) ? Number((0.5 * d.ei + 0.5 * d.so).toFixed(1)) : null;
-  d.costUI = (d.costEI != null && d.costSO != null) ? Number((0.5 * d.costEI + 0.5 * d.costSO).toFixed(3)) : null;
-  d.timeUI = (d.timeEI != null && d.timeSO != null) ? Number((0.5 * d.timeEI + 0.5 * d.timeSO).toFixed(1)) : null;
-  d.tokUI = (d.tokEI != null && d.tokSO != null) ? Number((0.5 * d.tokEI + 0.5 * d.tokSO).toFixed(1)) : null;
+  const halfUp = (v, dec) => Number((v + 1e-9).toFixed(dec));
+  if (d.ui == null && d.ei != null && d.so != null) d.ui = halfUp(0.5 * d.ei + 0.5 * d.so, 1);
+  if (d.costUI == null && d.costEI != null && d.costSO != null) d.costUI = halfUp(0.5 * d.costEI + 0.5 * d.costSO, 3);
+  if (d.timeUI == null && d.timeEI != null && d.timeSO != null) d.timeUI = halfUp(0.5 * d.timeEI + 0.5 * d.timeSO, 1);
+  if (d.tokUI == null && d.tokEI != null && d.tokSO != null) d.tokUI = halfUp(0.5 * d.tokEI + 0.5 * d.tokSO, 1);
 }
 
 // Older superseded versions hidden when "Latest" toggle is ON
@@ -14401,7 +14402,7 @@ const VENDOR_META = [
   { name: "Tencent", color: "#0891b2", darkColor: "#22d3ee" }
 ];
 
-const LEVEL_RADII = { nr: 2.0, low: 2.4, medium: 3.6, high: 4.8, xhigh: 6.1, max: 7.5 };
+const LEVEL_RADII = { nr: 2.0, minimal: 2.2, low: 2.4, medium: 3.6, default: 4.0, high: 4.8, xhigh: 6.1, max: 7.5 };
 
 function levelCircleSvg(level) {
   const r = LEVEL_RADII[level] ?? 3.5;
@@ -14621,6 +14622,8 @@ function isBaseVisible(d) {
   );
 }
 
+const userPinnedVendors = new Set();
+
 function isModelVisible(d) {
   return state.vendors.has(d.vendor) && isBaseVisible(d);
 }
@@ -14823,6 +14826,9 @@ function renderVendors() {
     }
   }
 
+  for (const vn of userPinnedVendors) {
+    if (visibleVendorNames.has(vn)) state.vendors.add(vn);
+  }
   if (visibleVendorNames.size > 0) {
     for (const vn of [...state.vendors]) {
       if (!visibleVendorNames.has(vn)) state.vendors.delete(vn);
@@ -14839,9 +14845,13 @@ function renderVendors() {
     btn.addEventListener("click", () => {
       if (state.vendors.has(v.name)) {
         const visibleActiveCount = visibleVendors.filter(vv => state.vendors.has(vv.name)).length;
-        if (visibleActiveCount > 1) state.vendors.delete(v.name);
+        if (visibleActiveCount > 1) {
+          state.vendors.delete(v.name);
+          userPinnedVendors.delete(v.name);
+        }
       } else {
         state.vendors.add(v.name);
+        userPinnedVendors.add(v.name);
       }
       renderAll();
     });
@@ -15312,6 +15322,8 @@ function drawScatter(cfg) {
   });
 
   const placedLabels = [];
+  const allMarkers = [];
+  const labelTargets = [];
   const tooltip = document.getElementById("tooltip");
   const tr = I18N[state.lang];
 
@@ -15320,14 +15332,19 @@ function drawScatter(cfg) {
   const labelsLayer = document.createElementNS(ns, "g");
 
   Object.values(byModel).forEach(pts => {
-    const levelOrder = { nr: 0, low: 1, medium: 2, high: 3, xhigh: 4, max: 5 };
+    const levelOrder = { nr: 0, minimal: 0.5, low: 1, medium: 2, default: 2.5, high: 3, xhigh: 4, max: 5 };
     pts.sort((a, b) => (levelOrder[a.level] ?? 0) - (levelOrder[b.level] ?? 0));
 
     const lineColor = isDark ? pts[0].darkColor : pts[0].color;
+    const ptsCoords = pts.map(p => ({
+      x: xScale(cfg.getX(p)),
+      y: yScale(cfg.getY(p)),
+      r: LEVEL_RADII[p.level] ?? 5.5
+    }));
 
     if (pts.length > 1) {
       const poly = document.createElementNS(ns, "polyline");
-      const coords = pts.map(p => `${xScale(cfg.getX(p))},${yScale(cfg.getY(p))}`).join(" ");
+      const coords = ptsCoords.map(c => `${c.x},${c.y}`).join(" ");
       poly.setAttribute("points", coords);
       poly.setAttribute("fill", "none");
       poly.setAttribute("stroke", lineColor);
@@ -15337,10 +15354,12 @@ function drawScatter(cfg) {
     }
 
     pts.forEach((p, idx) => {
-      const cx = xScale(cfg.getX(p));
-      const cy = yScale(cfg.getY(p));
+      const cx = ptsCoords[idx].x;
+      const cy = ptsCoords[idx].y;
+      const mr = ptsCoords[idx].r;
+      allMarkers.push({ x: cx, y: cy, r: mr });
 
-      const marker = createMarker(p.level, cx, cy, LEVEL_RADII[p.level] ?? 5.5, lineColor, bgCard);
+      const marker = createMarker(p.level, cx, cy, mr, lineColor, bgCard);
 
       const showTip = (clientX, clientY) => {
         const costTask = getCostPerTask(p);
@@ -15378,7 +15397,7 @@ function drawScatter(cfg) {
         const hit = document.createElementNS(ns, "circle");
         hit.setAttribute("cx", cx);
         hit.setAttribute("cy", cy);
-        hit.setAttribute("r", Math.max((LEVEL_RADII[p.level] ?? 5.5) + 9, 14));
+        hit.setAttribute("r", Math.max(mr + 9, 14));
         hit.setAttribute("fill", "transparent");
         hit.style.cursor = "pointer";
         return hit;
@@ -15397,45 +15416,114 @@ function drawScatter(cfg) {
       });
       markersLayer.appendChild(marker);
       if (isMobile) markersLayer.appendChild(targetEl);
-
-      if (idx === 0) {
-        const labelText = p.model;
-        const estW = labelText.length * 6.7;
-        const estH = 14.5;
-
-        let placeLeft = (cx - 9 - estW) >= pad.left + 4;
-        let lx = placeLeft ? (cx - 9) : (cx + 9);
-        let anchor = placeLeft ? "end" : "start";
-        let ly = cy + 4;
-
-        let tries = 0;
-        while (tries < 16) {
-          const boxX = anchor === "end" ? lx - estW : lx;
-          const overlap = placedLabels.some(b =>
-            Math.abs(b.y - ly) < estH && !(boxX + estW < b.x || boxX > b.x + b.w)
-          );
-          if (!overlap) break;
-          ly += (tries % 2 === 0 ? 14 : -26);
-          tries++;
-        }
-        placedLabels.push({ x: anchor === "end" ? lx - estW : lx, y: ly, w: estW });
-
-        const lbl = document.createElementNS(ns, "text");
-        lbl.setAttribute("x", lx);
-        lbl.setAttribute("y", ly);
-        lbl.setAttribute("text-anchor", anchor);
-        lbl.setAttribute("font-size", labelFontSize);
-        lbl.setAttribute("font-weight", "800");
-        lbl.setAttribute("fill", lineColor);
-        lbl.setAttribute("stroke", isDark ? "#0f172a" : "#ffffff");
-        lbl.setAttribute("stroke-width", "3.5");
-        lbl.setAttribute("stroke-linejoin", "round");
-        lbl.setAttribute("paint-order", "stroke fill");
-        lbl.style.pointerEvents = "none";
-        lbl.textContent = labelText;
-        labelsLayer.appendChild(lbl);
-      }
     });
+
+    labelTargets.push({ model: pts[0].model, coords: ptsCoords, lineColor });
+  });
+
+  // Place model labels in a second pass aware of all plotted markers and existing labels
+  labelTargets.forEach(({ model: labelText, coords: ptsCoords, lineColor }) => {
+    const estW = Math.ceil(labelText.length * (isMobile ? 7.2 : 6.7)) + 4;
+    const estH = 14.5;
+    const anchors = [{ ax: ptsCoords[0].x, ay: ptsCoords[0].y, ar: ptsCoords[0].r, anchorPen: 0 }];
+    if (ptsCoords.length > 1) {
+      const last = ptsCoords[ptsCoords.length - 1];
+      anchors.push({ ax: last.x, ay: last.y, ar: last.r, anchorPen: 18 });
+    }
+
+    let best = null;
+    for (const { ax, ay, ar, anchorPen } of anchors) {
+      const gx = ar + 4.5;
+      const gxWide = ar + 8;
+      const offsets = [
+        [-gx, 4, "end", 0],
+        [gx, 4, "start", 1.5],
+        [-gxWide, 4, "end", 2.5],
+        [gxWide, 4, "start", 3],
+        [-gx, -8, "end", 4],
+        [gx, -8, "start", 4.5],
+        [-gx, 16, "end", 4],
+        [gx, 16, "start", 4.5],
+        [0, -(ar + 5), "middle", 5.5],
+        [0, ar + 13, "middle", 5.5],
+        [0, -(ar + 8), "middle", 6.5],
+        [0, ar + 16, "middle", 6.5],
+        [-(gx + 6), -16, "end", 10],
+        [gx + 6, -16, "start", 10],
+        [-(gx + 6), 24, "end", 10],
+        [gx + 6, 24, "start", 10],
+        [0, -(ar + 17), "middle", 12],
+        [0, ar + 25, "middle", 12],
+        [-(gx + 10), -26, "end", 18],
+        [gx + 10, -26, "start", 18],
+        [-(gx + 10), 34, "end", 18],
+        [gx + 10, 34, "start", 18]
+      ];
+      for (const [dx, dy, anchor, pref] of offsets) {
+        const lx = ax + dx;
+        const ly = ay + dy;
+        const bx1 = anchor === "end" ? lx - estW : anchor === "middle" ? lx - estW / 2 : lx;
+        const bx2 = bx1 + estW;
+        const by1 = ly - 11.5;
+        const by2 = by1 + estH;
+
+        let score = Math.hypot(dx, dy - 4) * 0.4 + pref + anchorPen;
+        if (bx1 < pad.left + 2 || bx2 > pad.left + plotW - 2 || by1 < pad.top + 2 || by2 > pad.top + plotH - 2) {
+          score += 50000;
+        }
+        for (const b of placedLabels) {
+          if (bx1 < b.x + b.w && bx2 > b.x && by1 < b.y + b.h && by2 > b.y) {
+            const ow = Math.min(bx2, b.x + b.w) - Math.max(bx1, b.x);
+            const oh = Math.min(by2, b.y + b.h) - Math.max(by1, b.y);
+            score += 10000 + ow * oh;
+          }
+        }
+        for (const m of allMarkers) {
+          const qx = Math.max(bx1, Math.min(m.x, bx2));
+          const qy = Math.max(by1, Math.min(m.y, by2));
+          const dist = Math.hypot(m.x - qx, m.y - qy);
+          if (dist < m.r + 2.5) {
+            score += 2000 + (m.r + 2.5 - dist) * 150;
+          }
+        }
+        if (!best || score < best.score) {
+          best = { score, lx, ly, anchor, bx1, by1, bx2, by2, ax, ay, ar };
+        }
+      }
+      if (best && best.score < 1000) break;
+    }
+
+    placedLabels.push({ x: best.bx1, y: best.by1, w: estW, h: estH });
+
+    const qx = Math.max(best.bx1, Math.min(best.ax, best.bx2));
+    const qy = Math.max(best.by1, Math.min(best.ay, best.by2));
+    if (Math.hypot(best.ax - qx, best.ay - qy) > best.ar + 14) {
+      const leader = document.createElementNS(ns, "line");
+      leader.setAttribute("x1", best.ax);
+      leader.setAttribute("y1", best.ay);
+      leader.setAttribute("x2", qx);
+      leader.setAttribute("y2", qy);
+      leader.setAttribute("stroke", lineColor);
+      leader.setAttribute("stroke-width", "1");
+      leader.setAttribute("stroke-opacity", "0.45");
+      leader.setAttribute("stroke-dasharray", "2,2");
+      linesLayer.appendChild(leader);
+    }
+
+    const lbl = document.createElementNS(ns, "text");
+    lbl.setAttribute("x", best.lx);
+    lbl.setAttribute("y", best.ly);
+    lbl.setAttribute("text-anchor", best.anchor);
+    lbl.setAttribute("font-size", labelFontSize);
+    lbl.setAttribute("font-weight", "800");
+    lbl.setAttribute("fill", lineColor);
+    lbl.setAttribute("stroke", isDark ? "#0f172a" : "#ffffff");
+    lbl.setAttribute("stroke-width", "3.5");
+    lbl.setAttribute("stroke-linejoin", "round");
+    lbl.setAttribute("paint-order", "stroke fill");
+    lbl.style.pointerEvents = "none";
+    lbl.textContent = labelText;
+    labelsLayer.appendChild(lbl);
   });
 
   // Append layers strictly in z-order: lines -> markers -> foreground labels -> corner watermarks (on top, pointer-events: none)
