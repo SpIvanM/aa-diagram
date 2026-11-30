@@ -13960,6 +13960,119 @@ for (let i = DATA.length - 1; i >= 0; i--) {
 // Older superseded versions hidden when "Latest" toggle is ON
 const LEGACY_MODELS = new Set(["Astra 6", "Sol 6.1", "Flash 3.8", "Qwen3.8 Max", "Argon 4", "Gemini 4 Argon"]);
 
+const LINEAGE_RULES = [
+  ["Google::Gemini", /^Gemini\s+(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["Google::Gemma", /^Gemma\s+(\d+(?:\.\d+)?)\w*\s+(.*)$/i, m => m[2].replace(/\s+Instruct$/i, "").trim().toLowerCase(), m => parseFloat(m[1])],
+  ["Open AI::GPT", /^GPT-(\d+(?:\.\d+)?)\b(.*)$/i, m => {
+    const s = m[2].toLowerCase();
+    if (/\bastra\b/.test(s)) return "astra";
+    if (/\bsol\b/.test(s)) return "sol";
+    if (/\bterra\b/.test(s)) return "terra";
+    if (/\bluna\b/.test(s)) return "luna";
+    if (/\bcodex\s+mini\b/.test(s)) return "codex-mini";
+    if (/\bcodex\b/.test(s)) return "codex";
+    if (/\bpro\b/.test(s)) return "pro";
+    if (/\bmini\b/.test(s)) return "mini";
+    if (/\bnano\b/.test(s)) return "nano";
+    if (/\binstant\b/.test(s)) return "instant";
+    return "base";
+  }, m => parseFloat(m[1])],
+  ["Open AI::o", /^o(\d+(?:\.\d+)?)\b(.*)$/i, m => (/\bpro\b/i.test(m[2]) ? "pro" : "base"), m => parseFloat(m[1])],
+  ["Claude::Claude", /^Claude\s+(?:(Fable|Opus|Sonnet|Haiku)\s+(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s+(Fable|Opus|Sonnet|Haiku))\b/i, m => (m[1] || m[4]).toLowerCase(), m => parseFloat(m[2] || m[3])],
+  ["Qwen::Qwen", /^Qwen(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["DeepSeek::V", /^DeepSeek\s+V(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["DeepSeek::R", /^DeepSeek\s+R(\d+(?:\.\d+)?)\b(.*)$/i, m => (/\bdistill\b/i.test(m[2]) ? m[2].trim().toLowerCase() : "base"), m => parseFloat(m[1])],
+  ["GLM::GLM", /^GLM-(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["Kimi::K", /^Kimi\s+K(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["MiniMax::M", /^MiniMax-M(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["MiMo::V", /^MiMo-V(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["SpaceXAI::Grok", /^Grok\s+(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["StepFun::Step", /^Step\s+(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["Tencent::Hy", /^(?:Tencent\s+)?Hy(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["Thinking Machines::Inkling", /^Inkling(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Upstage::Solar", /^Solar\s+(Mini|Pro)(?:\s+(\d+(?:\.\d+)?))?\b/i, m => m[1].toLowerCase(), m => (m[2] ? parseFloat(m[2]) : 1)],
+  ["InclusionAI::Ling", /^Ling[\s-]+(?:flash-)?(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["NVIDIA::Nemotron", /^(?:NVIDIA\s+)?Nemotron\s+(?:Nano\s+\d+B\s+v(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?))\b/i, null, m => parseFloat(m[1] || m[2])],
+  ["Mistral::Large", /^Mistral\s+Large(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Mistral::Medium", /^Mistral\s+Medium(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Mistral::Small", /^Mistral\s+Small(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Muse::Llama", /^Llama\s+(\d+(?:\.\d+)?)\b(.*)$/i, m => (/\b8B\b/i.test(m[2]) ? "8b" : /\b70B\b/i.test(m[2]) ? "70b" : "base"), m => parseFloat(m[1])],
+  ["Muse::Spark", /^Muse\s+Spark\s+(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["Amazon::Nova", /^Nova\s+(?:(\d+(?:\.\d+)?)\s+)?(Lite|Micro|Pro)\b/i, m => m[2].toLowerCase(), m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Inception::Mercury", /^Mercury\s+(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["Reka AI::Reka Flash", /^Reka\s+Flash(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Cohere::Command A", /^Command\s+A(\+)?$/i, null, m => (m[1] ? 2 : 1)]
+];
+
+function parseModelLineage(d) {
+  const name = (d.model || "").trim();
+  const isPreview = /\bpreview\b|\(experimental\)/i.test(name);
+  for (const [family, re, tierFn, verFn] of LINEAGE_RULES) {
+    const m = name.match(re);
+    if (!m) continue;
+    const version = verFn(m);
+    if (!Number.isFinite(version)) continue;
+    const tier = tierFn ? tierFn(m) : null;
+    return {
+      key: (d.vendor || "") + "::" + name,
+      family,
+      tierKey: tier ? (family + "::" + tier) : family,
+      major: Math.floor(version + 1e-9),
+      version,
+      isPreview
+    };
+  }
+  return null;
+}
+
+function computeSupersededModels(items, indexKey) {
+  const maxMajorByFamily = new Map();
+  const maxVerByTier = new Map();
+  const hasFinalByTierVer = new Set();
+  const parsed = [];
+
+  for (const d of items) {
+    const info = parseModelLineage(d);
+    if (!info) continue;
+    parsed.push({ d, info });
+    if (LEGACY_MODELS.has(d.model)) continue;
+    if (indexKey && d[indexKey] == null) continue;
+    const prevMaj = maxMajorByFamily.get(info.family) ?? -Infinity;
+    if (info.major > prevMaj) maxMajorByFamily.set(info.family, info.major);
+    const prevVer = maxVerByTier.get(info.tierKey) ?? -Infinity;
+    if (info.version > prevVer) maxVerByTier.set(info.tierKey, info.version);
+    if (!info.isPreview) hasFinalByTierVer.add(info.tierKey + "@" + info.version);
+  }
+
+  const superseded = new Set();
+  for (const { d, info } of parsed) {
+    if (LEGACY_MODELS.has(d.model)) {
+      superseded.add(info.key);
+      continue;
+    }
+    const maxMaj = maxMajorByFamily.get(info.family);
+    const maxVer = maxVerByTier.get(info.tierKey);
+    if (
+      (maxMaj !== undefined && info.major < maxMaj) ||
+      (maxVer !== undefined && info.version < maxVer - 1e-9) ||
+      (info.isPreview && hasFinalByTierVer.has(info.tierKey + "@" + info.version))
+    ) {
+      superseded.add(info.key);
+    }
+  }
+  return superseded;
+}
+
+const SUPERSEDED_BY_INDEX = {};
+function isLatestModel(d) {
+  if (LEGACY_MODELS.has(d.model)) return false;
+  const idx = state.index || "ui";
+  if (!SUPERSEDED_BY_INDEX[idx]) {
+    SUPERSEDED_BY_INDEX[idx] = computeSupersededModels(DATA, idx);
+  }
+  return !SUPERSEDED_BY_INDEX[idx].has((d.vendor || "") + "::" + d.model);
+}
+
 // Translations
 const I18N = {
   ru: {
@@ -14503,7 +14616,7 @@ function isLevelVisible(level) {
 function isBaseVisible(d) {
   return (
     isLevelVisible(d.level) &&
-    (!state.latestOnly || !LEGACY_MODELS.has(d.model)) &&
+    (!state.latestOnly || isLatestModel(d)) &&
     (!state.above20 || (d[state.index] != null && d[state.index] >= 20))
   );
 }
@@ -14627,13 +14740,6 @@ function getVendorMaxScore(vendorName) {
   return maxVis > -Infinity ? maxVis : maxAny;
 }
 
-function activateFullSetIfUnfiltered() {
-  if (!state.above20 && !state.paretoFrontier) {
-    getVendorList().forEach(v => state.vendors.add(v.name));
-    state.disabledModels.clear();
-  }
-}
-
 function renderVendors() {
   const bar = document.getElementById("vendorBar");
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
@@ -14651,7 +14757,6 @@ function renderVendors() {
   above20Btn.textContent = ">20";
   above20Btn.addEventListener("click", () => {
     state.above20 = !state.above20;
-    activateFullSetIfUnfiltered();
     renderAll();
   });
   bar.appendChild(above20Btn);
@@ -14660,12 +14765,11 @@ function renderVendors() {
   paretoBtn.type = "button";
   paretoBtn.id = "paretoToggle";
   paretoBtn.className = "pill-toggle" + (state.paretoFrontier ? " on" : "");
-  paretoBtn.title = state.lang === "ru" ? "Граница Парето и зона 0.8x" : "Pareto frontier and 0.8x zone";
+  paretoBtn.title = state.lang === "ru" ? "Фильтр точек по зоне Парето 0.8x" : "Filter points to 0.8x Pareto zone";
   paretoBtn.textContent = "Pareto frontier";
   paretoBtn.addEventListener("click", () => {
     state.paretoFrontier = !state.paretoFrontier;
     if (!state.paretoFrontier) state.paretoOnly = false;
-    activateFullSetIfUnfiltered();
     renderAll();
   });
   bar.appendChild(paretoBtn);
@@ -14945,14 +15049,21 @@ function drawScatter(cfg) {
 
   const paretoPts = cfg.showPareto ? computeParetoFrontier(validItems, cfg.getX, cfg.getY, cfg.invertX) : [];
 
-  // When "Pareto frontier" is active: in strict Pareto-only mode keep only frontier models, otherwise keep models inside the 0.8x Pareto zone
+  // When "Pareto frontier" is active: in strict Pareto-only mode keep only frontier points,
+  // otherwise keep ALL reasoning levels of models that have at least one point inside the 0.8x Pareto zone
   if (cfg.showPareto && state.paretoFrontier && paretoPts.length > 0) {
     if (state.paretoOnly) {
       const frontierSet = new Set(paretoPts.map(p => p.d));
       const kept = validItems.filter(d => frontierSet.has(d));
       if (kept.length > 0) validItems = kept;
     } else {
-      const kept = validItems.filter(d => isPointInParetoZone({ d, x: cfg.getX(d), y: cfg.getY(d) }, paretoPts, cfg));
+      const inZoneModels = new Set();
+      for (const d of validItems) {
+        if (isPointInParetoZone({ d, x: cfg.getX(d), y: cfg.getY(d) }, paretoPts, cfg)) {
+          inZoneModels.add(d.vendor + "::" + d.model);
+        }
+      }
+      const kept = validItems.filter(d => inZoneModels.has(d.vendor + "::" + d.model));
       if (kept.length > 0) validItems = kept;
     }
   }
@@ -14995,8 +15106,8 @@ function drawScatter(cfg) {
     drawGradient(svg, ns, cfg.svgId, pad, plotW, plotH, isDark);
   }
 
-  // Pareto frontier dashed line + 0.8x (-20%) Pareto zone (Pareto * 0.8 on X and Y)
-  if (cfg.showPareto && state.paretoFrontier && paretoPts.length >= 2) {
+  // Pareto frontier dashed line + 0.8x (-20%) Pareto zone (always shown on main chart)
+  if (cfg.showPareto && paretoPts.length >= 2) {
     const clipId = cfg.svgId + "-plot-clip";
     const defs = svg.querySelector("defs") || svg.insertBefore(document.createElementNS(ns, "defs"), svg.firstChild);
     const clip = document.createElementNS(ns, "clipPath");
