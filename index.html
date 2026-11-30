@@ -3266,7 +3266,7 @@ for (let i = DATA.length - 1; i >= 0; i--) {
 }
 
 // Older superseded versions hidden when "Latest" toggle is ON
-const LEGACY_MODELS = new Set(["Astra 6", "Sol 6.1", "Flash 3.8", "Qwen3.8 Max", "Argon 4"]);
+const LEGACY_MODELS = new Set(["Astra 6", "Sol 6.1", "Flash 3.8", "Qwen3.8 Max", "Argon 4", "Gemini 4 Argon"]);
 
 // Translations
 const I18N = {
@@ -3570,9 +3570,8 @@ const state = {
   index: "ui",        // default: Universal Index (UI)
   plan: "100",        // default: 100$
   latestOnly: true,   // default: hide superseded older versions
-  above20: true,      // default: only models with active index >= 20; hides vendors with 0 visible models
-  paretoFrontier: true, // default: show dashed Pareto frontier + 0.8x Pareto zone
-  paretoExcludeThreshold: 0.40, // normalized [0,1]^2 distance threshold X from Pareto frontier
+  above20: true,      // default: only models with active index >= 20
+  paretoFrontier: true, // default: show dashed Pareto frontier + 0.9x Pareto zone and hide non-frontier models
   urgency: 0.5,       // default: Interactive (0.5)
   session: 0.5,       // default: Long sessions (0.5)
   logX: { cost: true, volume: true, speed: true, tokens: true, tokSec: true, costHour: true, hoursDay: true, composite: true },
@@ -3632,7 +3631,7 @@ function getCostPerTask(d) {
   if (state.index === "so") base = d.costSO;
   else if (state.index === "ei") base = d.costEI;
   if (base == null || base <= 0) return null;
-  const m = d.mult[state.plan] || 1;
+  const m = (d.mult && d.mult[state.plan]) || 1;
   return base / m;
 }
 
@@ -3798,13 +3797,31 @@ function isModelVisible(d) {
   return state.vendors.has(d.vendor) && isBaseVisible(d);
 }
 
+function getVendorList() {
+  const known = new Set(VENDOR_META.map(v => v.name));
+  const extra = [];
+  DATA.forEach(d => {
+    if (d.vendor && !known.has(d.vendor)) {
+      known.add(d.vendor);
+      extra.push({ name: d.vendor, color: d.color || "#6366f1", darkColor: d.darkColor || "#818cf8" });
+    }
+  });
+  return [...VENDOR_META, ...extra];
+}
+
+function activateFullSetIfUnfiltered() {
+  if (!state.above20 && !state.paretoFrontier) {
+    getVendorList().forEach(v => state.vendors.add(v.name));
+    state.disabledModels.clear();
+  }
+}
+
 function renderVendors() {
   const bar = document.getElementById("vendorBar");
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   bar.innerHTML = "";
-  VENDOR_META.forEach(v => {
-    const hasVisible = DATA.some(d => d.vendor === v.name && isBaseVisible(d) && !state.disabledModels.has(d.model));
-    if (state.above20 && !hasVisible) return;
+  const allVendors = getVendorList();
+  allVendors.forEach(v => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = state.vendors.has(v.name) ? "" : "off";
@@ -3812,7 +3829,8 @@ function renderVendors() {
     btn.innerHTML = `<span class="swatch" style="background:${c}"></span>${v.name}`;
     btn.addEventListener("click", () => {
       if (state.vendors.has(v.name)) {
-        if (state.vendors.size > 1) state.vendors.delete(v.name);
+        const activeCount = allVendors.filter(vv => state.vendors.has(vv.name)).length;
+        if (activeCount > 1) state.vendors.delete(v.name);
       } else {
         state.vendors.add(v.name);
       }
@@ -3845,7 +3863,7 @@ function renderVendors() {
   above20Btn.addEventListener("click", () => {
     state.above20 = !state.above20;
     above20Btn.classList.toggle("on", state.above20);
-    renderVendors();
+    activateFullSetIfUnfiltered();
     renderAll();
   });
   bar.appendChild(above20Btn);
@@ -3854,11 +3872,12 @@ function renderVendors() {
   paretoBtn.type = "button";
   paretoBtn.id = "paretoToggle";
   paretoBtn.className = "pill-toggle" + (state.paretoFrontier ? " on" : "");
-  paretoBtn.title = state.lang === "ru" ? "Граница Парето и зона 0.8x" : "Pareto frontier and 0.8x zone";
+  paretoBtn.title = state.lang === "ru" ? "Граница Парето и зона 0.9x" : "Pareto frontier and 0.9x zone";
   paretoBtn.textContent = "Pareto frontier";
   paretoBtn.addEventListener("click", () => {
     state.paretoFrontier = !state.paretoFrontier;
     paretoBtn.classList.toggle("on", state.paretoFrontier);
+    activateFullSetIfUnfiltered();
     renderAll();
   });
   bar.appendChild(paretoBtn);
@@ -4036,32 +4055,6 @@ function computeParetoFrontier(items, getX, getY, invertX) {
   return frontier;
 }
 
-function pointToSegmentDistSq(px, py, ax, ay, bx, by) {
-  const dx = bx - ax;
-  const dy = by - ay;
-  const lenSq = dx * dx + dy * dy;
-  if (lenSq <= 1e-12) return (px - ax) * (px - ax) + (py - ay) * (py - ay);
-  const t = Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
-  const cx = ax + t * dx;
-  const cy = ay + t * dy;
-  return (px - cx) * (px - cx) + (py - cy) * (py - cy);
-}
-
-function distToParetoNormalized(px, py, polyNorm) {
-  if (!polyNorm.length) return 0;
-  if (polyNorm.length === 1) {
-    const dx = px - polyNorm[0][0];
-    const dy = py - polyNorm[0][1];
-    return Math.sqrt(dx * dx + dy * dy);
-  }
-  let minSq = Infinity;
-  for (let i = 0; i < polyNorm.length - 1; i++) {
-    const dSq = pointToSegmentDistSq(px, py, polyNorm[i][0], polyNorm[i][1], polyNorm[i + 1][0], polyNorm[i + 1][1]);
-    if (dSq < minSq) minSq = dSq;
-  }
-  return Math.sqrt(minSq);
-}
-
 function drawScatter(cfg) {
   const svg = document.getElementById(cfg.svgId);
   const ns = "http://www.w3.org/2000/svg";
@@ -4090,32 +4083,10 @@ function drawScatter(cfg) {
 
   const paretoPts = cfg.showPareto ? computeParetoFrontier(validItems, cfg.getX, cfg.getY, cfg.invertX) : [];
 
-  // Auto-exclude models whose every visible point is farther than threshold X from the Pareto frontier
-  if (cfg.showPareto && cfg.paretoExcludeThreshold != null && Number.isFinite(cfg.paretoExcludeThreshold) && paretoPts.length >= 2) {
-    const preX = cfg.customX || computeTightTicks(validItems.map(cfg.getX), isLogX, cfg.invertX);
-    const preY = cfg.customY || computeTightTicks(validItems.map(cfg.getY), isLogY, false);
-    const pLogMinX = isLogX ? Math.log10(preX.min) : 0;
-    const pLogMaxX = isLogX ? Math.log10(preX.max) : 1;
-    const pLogMinY = isLogY ? Math.log10(preY.min) : 0;
-    const pLogMaxY = isLogY ? Math.log10(preY.max) : 1;
-    const normX = v => {
-      let n = isLogX
-        ? (Math.log10(Math.max(preX.min, v)) - pLogMinX) / Math.max(1e-6, pLogMaxX - pLogMinX)
-        : (v - preX.min) / Math.max(1e-6, preX.max - preX.min);
-      return preX.invert ? 1 - n : n;
-    };
-    const normY = v => isLogY
-      ? (Math.log10(Math.max(preY.min, v)) - pLogMinY) / Math.max(1e-6, pLogMaxY - pLogMinY)
-      : (v - preY.min) / Math.max(1e-6, preY.max - preY.min);
-    const paretoNorm = paretoPts.map(p => [normX(p.x), normY(p.y)]);
-
-    const modelMinDist = {};
-    validItems.forEach(d => {
-      const key = d.vendor + "::" + d.model;
-      const dist = distToParetoNormalized(normX(cfg.getX(d)), normY(cfg.getY(d)), paretoNorm);
-      if (modelMinDist[key] === undefined || dist < modelMinDist[key]) modelMinDist[key] = dist;
-    });
-    const kept = validItems.filter(d => modelMinDist[d.vendor + "::" + d.model] <= cfg.paretoExcludeThreshold);
+  // When "Pareto frontier" is active, hide all non-frontier models relative to the currently activated models/vendors
+  if (cfg.showPareto && state.paretoFrontier && paretoPts.length > 0) {
+    const frontierModels = new Set(paretoPts.map(p => p.d.vendor + "::" + p.d.model));
+    const kept = validItems.filter(d => frontierModels.has(d.vendor + "::" + d.model));
     if (kept.length > 0) validItems = kept;
   }
 
@@ -4138,7 +4109,7 @@ function drawScatter(cfg) {
   const logMaxX = isLogX ? Math.log10(xStats.max) : 1;
   const xScale = val => {
     let norm = isLogX
-      ? (Math.log10(Math.max(xStats.min, val)) - logMinX) / Math.max(1e-6, logMaxX - logMinX)
+      ? (Math.log10(Math.max(1e-12, val)) - logMinX) / Math.max(1e-6, logMaxX - logMinX)
       : (val - xStats.min) / Math.max(1e-6, xStats.max - xStats.min);
     if (xStats.invert) norm = 1 - norm;
     return pad.left + norm * plotW;
@@ -4148,7 +4119,7 @@ function drawScatter(cfg) {
   const logMaxY = isLogY ? Math.log10(yStats.max) : 1;
   const yScale = val => {
     const norm = isLogY
-      ? (Math.log10(Math.max(yStats.min, val)) - logMinY) / Math.max(1e-6, logMaxY - logMinY)
+      ? (Math.log10(Math.max(1e-12, val)) - logMinY) / Math.max(1e-6, logMaxY - logMinY)
       : (val - yStats.min) / Math.max(1e-6, yStats.max - yStats.min);
     return pad.top + plotH - norm * plotH;
   };
@@ -4157,7 +4128,7 @@ function drawScatter(cfg) {
     drawGradient(svg, ns, cfg.svgId, pad, plotW, plotH, isDark);
   }
 
-  // Pareto frontier dashed line + 0.8x Pareto zone (Pareto * 0.8 on X and Y)
+  // Pareto frontier dashed line + 0.9x (-10%) Pareto zone (Pareto * 0.9 on X and Y)
   if (cfg.showPareto && state.paretoFrontier && paretoPts.length >= 2) {
     const clipId = cfg.svgId + "-plot-clip";
     const defs = svg.querySelector("defs") || svg.insertBefore(document.createElementNS(ns, "defs"), svg.firstChild);
@@ -4174,8 +4145,8 @@ function drawScatter(cfg) {
     const paretoColor = isDark ? "#4ade80" : "#15803d";
     const frontierScreen = paretoPts.map(p => [xScale(p.x), yScale(p.y)]);
     const zoneScreen = paretoPts.map(p => {
-      const zx = cfg.invertX ? (p.x / 0.8) : (p.x * 0.8);
-      const zy = p.y * 0.8;
+      const zx = cfg.invertX ? (p.x / 0.9) : (p.x * 0.9);
+      const zy = p.y * 0.9;
       return [xScale(zx), yScale(zy)];
     });
 
@@ -4572,8 +4543,7 @@ function renderCharts() {
     getY: d => getYMetric(d),
     yLabel: yTitleTxt,
     customY,
-    showPareto: true,
-    paretoExcludeThreshold: state.paretoExcludeThreshold
+    showPareto: true
   };
 
   if (m === "cost") {
@@ -4677,7 +4647,7 @@ function renderCharts() {
     }
     const cost = idx === "so" ? d.costSO : idx === "ei" ? d.costEI : d.costUI;
     if (cost == null || cost <= 0) return null;
-    const costPerTask = cost / (d.mult[state.plan] || 1);
+    const costPerTask = cost / ((d.mult && d.mult[state.plan]) || 1);
     return 1 / costPerTask;
   };
   const getMatAxisLabel = idx => {
@@ -4759,6 +4729,9 @@ function renderTable(items) {
   };
   tbody.innerHTML = items.map(d => {
     const enabled = !state.disabledModels.has(d.model);
+    const mult = d.mult || {};
+    const fmtMult = p => mult[p] != null ? mult[p].toFixed(1) + "x" : "—";
+    const fmtApiEq = (p, base) => mult[p] != null ? "$" + Math.round(base * mult[p]).toLocaleString("en-US") : "—";
     return `
       <tr class="${enabled ? "" : "row-disabled"}">
         <td class="chk-col"><input type="checkbox" class="model-chk" data-model="${escAttr(d.model)}" ${enabled ? "checked" : ""} aria-label="Toggle ${escAttr(d.model)}"></td>
@@ -4775,8 +4748,8 @@ function renderTable(items) {
         <td>${d.timeSO != null ? d.timeSO.toFixed(1) : "—"}</td>
         <td>${d.timeEI != null ? d.timeEI.toFixed(1) : "—"}</td>
         <td>${d.tokUI != null ? Math.round(d.tokUI) + "k" : "—"} / ${d.tokSO != null ? Math.round(d.tokSO) + "k" : "—"} / ${d.tokEI != null ? Math.round(d.tokEI) + "k" : "—"}</td>
-        <td>${d.mult["20"].toFixed(1)}x / ${d.mult["100"].toFixed(1)}x / ${d.mult["200"].toFixed(1)}x</td>
-        <td>$${Math.round(20 * d.mult["20"]).toLocaleString("en-US")} / $${Math.round(100 * d.mult["100"]).toLocaleString("en-US")} / $${Math.round(200 * d.mult["200"]).toLocaleString("en-US")}</td>
+        <td>${fmtMult("20")} / ${fmtMult("100")} / ${fmtMult("200")}</td>
+        <td>${fmtApiEq("20", 20)} / ${fmtApiEq("100", 100)} / ${fmtApiEq("200", 200)}</td>
       </tr>
     `;
   }).join("");
