@@ -689,33 +689,32 @@
 
         <div class="x-axis-col">
           <div class="seg" id="apiXModeSeg">
-            <button type="button" class="on" data-val="costMix" data-i18n="apiBtnCostMix">Стоимость</button>
+            <button type="button" data-val="costMix" data-i18n="apiBtnCostMix">Стоимость</button>
             <button type="button" data-val="timeMix" data-i18n="apiBtnTimeMix">Время</button>
             <button type="button" data-val="speedMix" data-i18n="apiBtnSpeedMix">Скорость</button>
             <button type="button" data-val="avail" data-i18n="apiBtnAvail">Доступность</button>
             <button type="button" data-val="cacheHit" data-i18n="apiBtnCacheHit">% попадания в кеш</button>
-            <button type="button" data-val="composite" data-i18n="apiBtnComposite">Композит</button>
+            <button type="button" class="on" data-val="composite" data-i18n="apiBtnComposite">Композит</button>
           </div>
 
           <div class="x-sub-controls" id="apiSubControls">
-            <div class="ctrl-group weight-group" id="apiPropGrp">
+            <div class="ctrl-group weight-group hidden" id="apiPropGrp">
               <span class="ctrl-lbl" data-i18n="lblProportions">Пропорции:</span>
               <label class="weight-box" for="apiWCache"><span data-i18n="lblWCache">Кеш</span> <input type="number" id="apiWCache" value="100" min="0" step="any"></label>
               <label class="weight-box" for="apiWIn"><span data-i18n="lblWIn">Входящие</span> <input type="number" id="apiWIn" value="10" min="0" step="any"></label>
               <label class="weight-box" for="apiWOut"><span data-i18n="lblWOut">Исходящие</span> <input type="number" id="apiWOut" value="1" min="0" step="any"></label>
-              <span class="weight-formula" id="apiFormulaHint"></span>
             </div>
 
-            <div class="ctrl-group hidden" id="apiUrgGrp">
+            <div class="ctrl-group" id="apiUrgGrp">
               <span class="ctrl-lbl" data-i18n="lblUrg">Срочность:</span>
               <div class="seg" id="apiUrgencySeg">
                 <button type="button" data-val="0" data-i18n="apiUrg0">Нет</button>
-                <button type="button" class="on" data-val="0.5" data-i18n="apiUrg05">Умеренная</button>
-                <button type="button" data-val="1" data-i18n="apiUrg1">Есть</button>
+                <button type="button" data-val="0.5" data-i18n="apiUrg05">Умеренная</button>
+                <button type="button" class="on" data-val="1" data-i18n="apiUrg1">Есть</button>
               </div>
             </div>
 
-            <div class="ctrl-group hidden" id="apiConcGrp">
+            <div class="ctrl-group" id="apiConcGrp">
               <span class="ctrl-lbl" data-i18n="lblConciseness">Лаконичность:</span>
               <div class="seg" id="apiConcisenessSeg">
                 <button type="button" data-val="0" data-i18n="apiConc0">Нет</button>
@@ -727,11 +726,11 @@
 
           <div class="x-sub-controls" id="apiTaskWeightWrap" style="margin-top: 6px;">
             <div class="ctrl-group">
-              <span class="ctrl-lbl" data-i18n="lblTaskWeight">Учитывать значение бенчмарков в расчете на выполненную задачу:</span>
+              <span class="ctrl-lbl" data-i18n="lblTaskWeight">Учитывать бенчмарк:</span>
               <div class="seg" id="taskWeightSeg">
                 <button type="button" data-val="0" data-i18n="twNone">Нет</button>
-                <button type="button" data-val="0.25" data-i18n="twWeak">Слабо</button>
-                <button type="button" class="on" data-val="0.5" data-i18n="twMed">Средне</button>
+                <button type="button" class="on" data-val="0.25" data-i18n="twWeak">Слабо</button>
+                <button type="button" data-val="0.5" data-i18n="twMed">Средне</button>
                 <button type="button" data-val="0.75" data-i18n="twStrong">Сильно</button>
                 <button type="button" data-val="1" data-i18n="twYes">Да</button>
               </div>
@@ -20164,7 +20163,7 @@ const I18N = {
 
       <h4>Режим «Композит» и почему лаконичность недооценивают</h4>
       <ul>
-        <li><strong>Зачем нужен Композит:</strong> в реальной работе приходится балансировать сразу три ограничения — бюджет, время ожидания и расход контекста. Вместо переключения трех графиков режим <strong>Композит</strong> сводит их на одну ось X по формуле <code>(Скорость^Срочность × Лаконичность^Сессии) / Стоимость</code>. Веса задаются понятными пресетами: <strong>Срочность</strong> (от <code>На ночь</code> — скорость не важна, до <code>На лету</code> — критична каждая секунда) и <strong>Сессии</strong> (от <code>Короткие</code> до <code>Длинные</code> агентские цепочки).</li>
+        <li><strong>Зачем нужен Композит:</strong> в реальной работе приходится балансировать сразу три ограничения — бюджет, время ожидания и расход контекста. Вместо переключения трех графиков режим <strong>Композит</strong> сводит их на одну ось X по формуле <code>(Скорость<sup>Срочность</sup> × Лаконичность<sup>Сессии</sup>) / Стоимость</code>. Веса задаются понятными пресетами: <strong>Срочность</strong> (от <code>На ночь</code> — скорость не важна, до <code>На лету</code> — критична каждая секунда) и <strong>Сессии</strong> (от <code>Короткие</code> до <code>Длинные</code> агентские цепочки).</li>
         <li><strong>Почему лаконичность недооценивают:</strong> почти все смотрят на цену и скорость, но игнорируют объем выходных токенов на задачу. Разговорчивая модель забивает контекстное окно в 3–5 раз быстрее. В длинных сессиях это бьет дважды: около 128k токенов контекста у моделей начинает деградировать внимание, а после 256k заметно падает точность следования инструкциям — модель чаще ошибается и «теряет» условия задачи. Кроме того, раздутый контекст удорожает каждый следующий шаг диалога. <strong>Лаконичность</strong> считается как <code>100 / тыс. выходных токенов на задачу</code> (сколько задач помещается в 100k выходных токенов).</li>
       </ul>
 
@@ -20289,7 +20288,7 @@ const I18N = {
     tipComp: "Композит",
     tabMain: "Для агентов",
     tabApi: "Для единичных вызовов по API",
-    lblTaskWeight: "Учитывать значение бенчмарков в расчете на выполненную задачу:",
+    lblTaskWeight: "Учитывать бенчмарк:",
     twNone: "Нет",
     twWeak: "Слабо",
     twMed: "Средне",
@@ -20312,14 +20311,14 @@ const I18N = {
     apiBtnAvail: "Доступность",
     apiBtnCacheHit: "% попадания в кеш",
     apiBtnComposite: "Композит",
-    apiXCostMix: "Смешанная стоимость (Cost_mix)",
-    apiXTimeMix: "Смешанное время (Time_mix, с)",
-    apiXSpeedMix: "Смешанная скорость (1 / Time_mix)",
+    apiXCostMix: "Смешанная стоимость (Cost)",
+    apiXTimeMix: "Смешанное время (Time, с)",
+    apiXSpeedMix: "Смешанная скорость (1 / Time)",
     apiXAvail: "Доступность (%)",
     apiXCacheHit: "% попадания в кеш",
-    apiXComposite: "Скорость_mix",
-    apiXCompositeMid: " × (Доступность/100) × Лаконичность",
-    apiXCompositeDenom: " / Стоимость_mix",
+    apiXComposite: "Скорость",
+    apiXCompositeMid: " × Доступность × Лаконичность",
+    apiXCompositeDenom: " / Стоимость",
     apiTableSummary: "Таблица единичных API вызовов",
     thAvail: "Доступность (%)",
     thCacheHit: "Кеш-хит (%)"
@@ -20345,7 +20344,7 @@ const I18N = {
 
       <h4>Composite mode and why conciseness is underestimated</h4>
       <ul>
-        <li><strong>Why Composite matters:</strong> real workflows balance three constraints at once — budget, wait time, and context bloat. Instead of juggling three charts, <strong>Composite</strong> combines them on one X-axis via <code>(Speed^Urgency × Conciseness^Session) / Cost</code>. Weights are controlled with plain presets: <strong>Urgency</strong> (from <code>Overnight</code> — speed does not matter, to <code>On the fly</code> — every second counts) and <strong>Sessions</strong> (from <code>Short</code> to <code>Long</code> agentic chains).</li>
+        <li><strong>Why Composite matters:</strong> real workflows balance three constraints at once — budget, wait time, and context bloat. Instead of juggling three charts, <strong>Composite</strong> combines them on one X-axis via <code>(Speed<sup>Urgency</sup> × Conciseness<sup>Session</sup>) / Cost</code>. Weights are controlled with plain presets: <strong>Urgency</strong> (from <code>Overnight</code> — speed does not matter, to <code>On the fly</code> — every second counts) and <strong>Sessions</strong> (from <code>Short</code> to <code>Long</code> agentic chains).</li>
         <li><strong>Why conciseness is underestimated:</strong> almost everyone compares price and speed, but ignores how many output tokens a model burns per task. A verbose model fills the context window 3–5x faster. In long sessions this hurts twice: attention starts degrading around 128k context tokens, and past 256k instruction-following accuracy drops noticeably — the model loses track of constraints and makes more errors. Bloated context also increases input costs on every subsequent turn. <strong>Conciseness</strong> is <code>100 / thousands of output tokens per task</code> (tasks per 100k output tokens).</li>
       </ul>
 
@@ -20470,7 +20469,7 @@ const I18N = {
     tipComp: "Composite",
     tabMain: "For Agents",
     tabApi: "For Single API Calls",
-    lblTaskWeight: "Include benchmark values per completed task:",
+    lblTaskWeight: "Include benchmark:",
     twNone: "None",
     twWeak: "Weak",
     twMed: "Medium",
@@ -20493,14 +20492,14 @@ const I18N = {
     apiBtnAvail: "Availability",
     apiBtnCacheHit: "Cache hit %",
     apiBtnComposite: "Composite",
-    apiXCostMix: "Blended Cost (Cost_mix)",
-    apiXTimeMix: "Blended Time (Time_mix, s)",
-    apiXSpeedMix: "Blended Speed (1 / Time_mix)",
+    apiXCostMix: "Blended Cost (Cost)",
+    apiXTimeMix: "Blended Time (Time, s)",
+    apiXSpeedMix: "Blended Speed (1 / Time)",
     apiXAvail: "Availability (%)",
     apiXCacheHit: "Cache hit (%)",
-    apiXComposite: "Speed_mix",
-    apiXCompositeMid: " × (Availability/100) × Conciseness",
-    apiXCompositeDenom: " / Cost_mix",
+    apiXComposite: "Speed",
+    apiXCompositeMid: " × Availability × Conciseness",
+    apiXCompositeDenom: " / Cost",
     apiTableSummary: "Single API Call Table",
     thAvail: "Availability (%)",
     thCacheHit: "Cache hit (%)"
@@ -20523,12 +20522,12 @@ const state = {
   logX: { cost: true, volume: true, speed: true, tokens: true, tokSec: true, costHour: true, hoursDay: true, composite: true },
   matMode: "score",   // default: by index score
   page: "main",       // "main" | "api"
-  taskWeight: 0.5,    // w_task (0, 0.25, 0.5, 0.75, 1) -> k = 1 - w_task
+  taskWeight: 0.25,   // w_task (0, 0.25, 0.5, 0.75, 1) -> k = 1 - w_task
   wCache: 100,
   wIn: 10,
   wOut: 1,
-  apiXMode: "costMix",
-  apiUrgency: 0.5,
+  apiXMode: "composite",
+  apiUrgency: 1,
   apiConciseness: 0.5,
   apiLogX: { costMix: true, timeMix: true, speedMix: true, avail: false, cacheHit: false, composite: true },
   vendors: new Set(DATA.map(d => d.vendor)),
@@ -21083,28 +21082,43 @@ function renderVendors() {
   });
   bar.appendChild(latestBtn);
 
-  const spec = getMainScatterSpec();
+  const isApi = state.page === "api";
+  const spec = isApi ? getApiScatterSpec() : getMainScatterSpec();
+  const isSingleNoLevel = isApi && Boolean(spec.singlePointNoLevel);
+  let baseEligible = DATA.filter(d =>
+    (isSingleNoLevel || isLevelVisible(d.level)) &&
+    (!state.latestOnly || isLatestModel(d)) &&
+    (!state.above20 || (d[state.index] != null && d[state.index] >= 20)) &&
+    !state.disabledModels.has(d.model) &&
+    d[state.index] != null &&
+    isValidScatterPoint(d, spec)
+  );
+  if (isSingleNoLevel) baseEligible = collapseToSingleLevel(baseEligible);
+
   let visibleVendorNames = null;
-  if (state.paretoFrontier) {
-    const baseEligible = DATA.filter(
-      d => isBaseVisible(d) && !state.disabledModels.has(d.model) && d[state.index] != null && isValidScatterPoint(d, spec)
-    );
+  if (state.paretoFrontier && spec.showPareto) {
     const activeItems = baseEligible.filter(d => state.vendors.has(d.vendor));
     const activeParetoPts = computeParetoFrontier(activeItems, spec.getX, spec.getY, spec.invertX);
     if (activeParetoPts.length > 0) {
       visibleVendorNames = new Set();
-      for (const d of baseEligible) {
-        if (isPointInParetoZone({ d, x: spec.getX(d), y: spec.getY(d) }, activeParetoPts, spec)) {
-          visibleVendorNames.add(d.vendor);
+      if (state.paretoOnly) {
+        for (const p of activeParetoPts) visibleVendorNames.add(p.d.vendor);
+        for (const d of baseEligible) {
+          if (!state.vendors.has(d.vendor) && isPointInParetoZone({ d, x: spec.getX(d), y: spec.getY(d) }, activeParetoPts, spec)) {
+            visibleVendorNames.add(d.vendor);
+          }
+        }
+      } else {
+        for (const d of baseEligible) {
+          if (isPointInParetoZone({ d, x: spec.getX(d), y: spec.getY(d) }, activeParetoPts, spec)) {
+            visibleVendorNames.add(d.vendor);
+          }
         }
       }
     }
   }
   if (visibleVendorNames === null) {
-    visibleVendorNames = new Set();
-    for (const d of DATA) {
-      if (isBaseVisible(d) && d[state.index] != null) visibleVendorNames.add(d.vendor);
-    }
+    visibleVendorNames = new Set(baseEligible.map(d => d.vendor));
   }
 
   const visibleVendors = allVendors.filter(v => visibleVendorNames.has(v.name));
@@ -21942,38 +21956,56 @@ function fmtCoef(n) {
   return Number(n).toFixed(2).replace(/\.?0+$/, "");
 }
 
+function toSup(val) {
+  const map = { "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹", ".": "·", "-": "⁻" };
+  return String(val).replace(/[0-9.-]/g, ch => map[ch] || ch);
+}
+
+function formatCallCostExpr(wC, wI, wO, isRu) {
+  const total = wC + wI + wO;
+  if (total <= 0) return "0";
+  const terms = [
+    [wC, isRu ? "Кеш" : "Cache"],
+    [wI, isRu ? "Вход" : "In"],
+    [wO, isRu ? "Выход" : "Out"]
+  ]
+    .filter(([w]) => w > 0)
+    .map(([w, lbl]) => (w === 1 ? lbl : `${fmtCoef(w)}·${lbl}`));
+  const expr = terms.join(" + ");
+  return total === 1 ? expr : `(${expr}) / ${fmtCoef(total)}`;
+}
+
 function getApiAxisFormula(mode) {
   const isRu = state.lang === "ru";
   const w = state.taskWeight;
   const k = 1 - w;
-  const wStr = fmtCoef(w);
-  const kStr = fmtCoef(k);
+  const wSup = toSup(fmtCoef(w));
+  const kSup = toSup(fmtCoef(k));
   const wC = Math.max(0, state.wCache || 0);
   const wI = Math.max(0, state.wIn || 0);
   const wO = Math.max(0, state.wOut || 0);
-  const denom = fmtCoef(wC + wI + wO);
-  const callCostExpr = `(${fmtCoef(wC)}×cr×eff + ${fmtCoef(wI)}×in + ${fmtCoef(wO)}×out)/${denom}`;
+  const callCostExpr = formatCallCostExpr(wC, wI, wO, isRu);
+  const callCostFactor = callCostExpr.startsWith("(") ? callCostExpr : `(${callCostExpr})`;
   const callTimeExpr = `TTFT + 1000 / TPS`;
-  const taskCostLbl = isRu ? "Стоимость_задачи" : "Task_cost";
-  const taskTimeLbl = isRu ? "Время_задачи" : "Task_time";
+  const taskLbl = isRu ? "Задача" : "Task";
 
   if (mode === "costMix") {
-    const prefix = isRu ? "Стоимость" : "Cost";
+    const prefix = isRu ? "Стоимость ($)" : "Cost ($)";
     if (w === 0) return `${prefix} = ${callCostExpr}`;
-    if (w === 1) return `${prefix} = ${taskCostLbl} ($)`;
-    return `${prefix} = ${taskCostLbl}^${wStr} × (${callCostExpr})^${kStr}`;
+    if (w === 1) return `${prefix} = ${taskLbl}`;
+    return `${prefix} = ${taskLbl}${wSup} × (${callCostFactor})${kSup}`;
   }
   if (mode === "timeMix") {
     const prefix = isRu ? "Время (с)" : "Time (s)";
     if (w === 0) return `${prefix} = ${callTimeExpr}`;
-    if (w === 1) return `${prefix} = ${taskTimeLbl}`;
-    return `${prefix} = ${taskTimeLbl}^${wStr} × (${callTimeExpr})^${kStr}`;
+    if (w === 1) return `${prefix} = ${taskLbl}`;
+    return `${prefix} = ${taskLbl}${wSup} × (${callTimeExpr})${kSup}`;
   }
   if (mode === "speedMix") {
     const prefix = isRu ? "Скорость" : "Speed";
     if (w === 0) return `${prefix} = 1 / (${callTimeExpr})`;
-    if (w === 1) return `${prefix} = 1 / ${taskTimeLbl}`;
-    return `${prefix} = 1 / (${taskTimeLbl}^${wStr} × (${callTimeExpr})^${kStr})`;
+    if (w === 1) return `${prefix} = 1 / ${taskLbl}`;
+    return `${prefix} = 1 / (${taskLbl}${wSup} × (${callTimeExpr})${kSup})`;
   }
   return "";
 }
@@ -21981,24 +22013,49 @@ function getApiAxisFormula(mode) {
 function getApiMixFormulaHint(mode) {
   const isRu = state.lang === "ru";
   const w = state.taskWeight;
-  const k = 1 - w;
   const wStr = fmtCoef(w);
-  const kStr = fmtCoef(k);
-  const tTask = isRu ? "Время_задачи" : "Task_time";
-  const tCall = isRu ? "Время_вызова" : "Call_time";
-  const cTask = isRu ? "Стоимость_задачи" : "Task_cost";
-  const cCall = isRu ? "Стоимость_вызова" : "Call_cost";
-  if (mode === "costMix") return `${cTask}^${wStr} × ${cCall}^${kStr}`;
-  if (mode === "timeMix") return `${tTask}^${wStr} × ${tCall}^${kStr}`;
-  if (mode === "speedMix") return `1 / (${tTask}^${wStr} × ${tCall}^${kStr})`;
+  const kStr = fmtCoef(1 - w);
+  const tTask = isRu ? "Время задачи" : "Task time";
+  const tCall = isRu ? "Время вызова" : "Call time";
+  const cTask = isRu ? "Стоимость задачи" : "Task cost";
+  const cCall = isRu ? "Стоимость вызова" : "Call cost";
+  const taskLbl = isRu ? "Задача" : "Task";
+  const callLbl = isRu ? "Вызов" : "Call";
+
+  if (w === 0) {
+    if (mode === "costMix") return cCall;
+    if (mode === "timeMix") return tCall;
+    if (mode === "speedMix") return `1 / ${tCall}`;
+    if (mode === "composite") {
+      return isRu
+        ? `Скорость = 1 / ${tCall}<br>Стоимость = ${cCall}`
+        : `Speed = 1 / ${tCall}<br>Cost = ${cCall}`;
+    }
+    return callLbl;
+  }
+  if (w === 1) {
+    if (mode === "costMix") return cTask;
+    if (mode === "timeMix") return tTask;
+    if (mode === "speedMix") return `1 / ${tTask}`;
+    if (mode === "composite") {
+      return isRu
+        ? `Скорость = 1 / ${tTask}<br>Стоимость = ${cTask}`
+        : `Speed = 1 / ${tTask}<br>Cost = ${cTask}`;
+    }
+    return taskLbl;
+  }
+
+  const wSup = `<sup>${wStr}</sup>`;
+  const kSup = `<sup>${kStr}</sup>`;
+  if (mode === "costMix") return `${cTask}${wSup} × ${cCall}${kSup}`;
+  if (mode === "timeMix") return `${tTask}${wSup} × ${tCall}${kSup}`;
+  if (mode === "speedMix") return `1 / (${tTask}${wSup} × ${tCall}${kSup})`;
   if (mode === "composite") {
     return isRu
-      ? `Скорость = 1/(${tTask}^${wStr}×${tCall}^${kStr}), Стоимость = ${cTask}^${wStr}×${cCall}^${kStr}`
-      : `Speed = 1/(${tTask}^${wStr}×${tCall}^${kStr}), Cost = ${cTask}^${wStr}×${cCall}^${kStr}`;
+      ? `Скорость = 1 / (${tTask}${wSup} × ${tCall}${kSup})<br>Стоимость = ${cTask}${wSup} × ${cCall}${kSup}`
+      : `Speed = 1 / (${tTask}${wSup} × ${tCall}${kSup})<br>Cost = ${cTask}${wSup} × ${cCall}${kSup}`;
   }
-  return isRu
-    ? `Смешанное = Задача^${wStr} × Вызов^${kStr}`
-    : `Blended = Task^${wStr} × Call^${kStr}`;
+  return `${taskLbl}${wSup} × ${callLbl}${kSup}`;
 }
 
 function collapseToSingleLevel(items) {
@@ -22097,14 +22154,9 @@ function renderApiTable(items) {
 }
 
 function renderApiPage() {
-  const hint = document.getElementById("apiFormulaHint");
-  if (hint) {
-    const k = fmtCoef(1 - state.taskWeight);
-    hint.textContent = `k=${k}, (${state.wCache}×cr + ${state.wIn}×in + ${state.wOut}×out)`;
-  }
   const mixHint = document.getElementById("apiMixFormulaHint");
   if (mixHint) {
-    mixHint.textContent = getApiMixFormulaHint(state.apiXMode);
+    mixHint.innerHTML = getApiMixFormulaHint(state.apiXMode);
   }
   const spec = getApiScatterSpec();
   const isSingleNoLevel = Boolean(spec.singlePointNoLevel);
