@@ -21100,7 +21100,7 @@ const I18N = {
         <li><strong>Правый нижний угол:</strong> быстро и дешево, но ошибок заметно больше. Подходит для черновиков, массовой рутины и задач с быстрой и дешевой проверкой.</li>
         <li><strong>Правый верхний угол (зеленая зона):</strong> оптимум — минимум ошибок при минимальных затратах денег и времени.</li>
         <li><strong>Правило выбора (граница Парето):</strong> смотрите только на внешний право-верхний край облака точек. Если у модели есть сосед, который одновременно выше и правее, выбирать ее нет смысла — она проигрывает и по качеству, и по затратам. Вдоль самой границы выбирайте точку исходя из вашей <strong>терпимости к ошибкам</strong> и <strong>терпимости к стоимости и медлительности</strong>.</li>
-        <li><strong>Линии и размер точек:</strong> каждая линия соединяет уровни рассуждений одной модели — от <code>NR</code> (<em>Non-reasoning</em>, режим без цепочки рассуждений, по умолчанию выключен) и <code>low</code> до <code>max</code>; размер точки показывает глубину рассуждений. Кнопка <code>Latest</code> (по умолчанию включена) скрывает устаревшие версии линеек с более низким индексом (например, <code>Astra 6</code>, <code>Sol 6.1</code>, <code>Flash 3.8</code>, <code>Qwen3.8 Max</code>). На кривой сразу видно, где дополнительное «думание» реально снижает риск ошибки, а где лишь кратно растит чек и время ожидания.</li>
+        <li><strong>Линии и размер точек:</strong> каждая линия соединяет уровни рассуждений одной модели — от <code>NR</code> (<em>Non-reasoning</em>, режим без цепочки рассуждений, по умолчанию выключен) и <code>low</code> до <code>max</code>; размер точки показывает глубину рассуждений. Фильтры <code>min</code> / <code>max</code> оставляют самый слабый / самый сильный режим каждой модели, <code>med</code> — <code>medium</code> или средний из доступных, <code>high</code> / <code>xhigh</code> — точное совпадение. Кнопка <code>Latest</code> (по умолчанию включена) скрывает устаревшие версии линеек с более низким индексом (например, <code>Astra 6</code>, <code>Sol 6.1</code>, <code>Flash 3.8</code>, <code>Qwen3.8 Max</code>). На кривой сразу видно, где дополнительное «думание» реально снижает риск ошибки, а где лишь кратно растит чек и время ожидания.</li>
         <li><strong>Ось Y («Сила» vs «Сила/Риски»):</strong> режим <strong>Сила</strong> показывает сырой балл индекса по шкале 0–100. Режим <strong>Сила/Риски</strong> (по умолчанию) считает отношение успеха к риску ошибки: <code>Индекс / (100 − Индекс)</code>. При росте индекса с 50 до 60 сырой балл растет на 20%, а соотношение успеха к ошибкам — в 1.5 раза.</li>
       </ul>
 
@@ -21281,7 +21281,7 @@ const I18N = {
         <li><strong>Bottom-right corner:</strong> fast and cheap, but higher error rates. Best for drafts, high-volume routine work, and tasks that are cheap to verify.</li>
         <li><strong>Top-right corner (green zone):</strong> optimal — minimum errors at minimum cost and wait time.</li>
         <li><strong>Selection rule (Pareto frontier):</strong> focus only on the outer upper-right edge of the cloud. If another model sits both above and to the right, there is no reason to pick the dominated one — it loses on both quality and cost/speed. Along the frontier, pick based on your <strong>error tolerance</strong> versus your <strong>cost and latency tolerance</strong>.</li>
-        <li><strong>Lines and dot size:</strong> each line connects reasoning levels of the same model — from <code>NR</code> (<em>Non-reasoning</em>, off by default) and <code>low</code> up to <code>max</code>; dot size reflects reasoning depth. The <code>Latest</code> toggle (on by default) hides superseded older versions with lower scores (such as <code>Astra 6</code>, <code>Sol 6.1</code>, <code>Flash 3.8</code>, <code>Qwen3.8 Max</code>). You can immediately see where extra thinking genuinely reduces error risk and where it only multiplies cost and latency.</li>
+        <li><strong>Lines and dot size:</strong> each line connects reasoning levels of the same model — from <code>NR</code> (<em>Non-reasoning</em>, off by default) and <code>low</code> up to <code>max</code>; dot size reflects reasoning depth. The <code>min</code> / <code>max</code> filters keep the weakest / strongest level of each model, <code>med</code> keeps <code>medium</code> or the middle available level, <code>high</code> / <code>xhigh</code> match exactly. The <code>Latest</code> toggle (on by default) hides superseded older versions with lower scores (such as <code>Astra 6</code>, <code>Sol 6.1</code>, <code>Flash 3.8</code>, <code>Qwen3.8 Max</code>). You can immediately see where extra thinking genuinely reduces error risk and where it only multiplies cost and latency.</li>
         <li><strong>Y-axis (Power vs Power/Risk):</strong> <strong>Power</strong> shows the raw index score on the 0–100 scale. <strong>Power/Risk</strong> (default) plots success-to-failure odds: <code>Index / (100 − Index)</code>. Going from 50 to 60 increases the raw score by 20%, but improves success-to-error odds by 1.5x.</li>
       </ul>
 
@@ -21504,7 +21504,7 @@ function levelCircleSvg(level) {
 
 const LEVEL_META = [
   { val: "nr", label: "NR", svg: levelCircleSvg("nr") },
-  { val: "low", label: "low", svg: levelCircleSvg("low") },
+  { val: "low", label: "min", svg: levelCircleSvg("low") },
   { val: "medium", label: "med", svg: levelCircleSvg("medium") },
   { val: "high", label: "high", svg: levelCircleSvg("high") },
   { val: "xhigh", label: "xhigh", svg: levelCircleSvg("xhigh") },
@@ -21830,18 +21830,58 @@ const EXTRA_VENDOR_PALETTE = [
   ["#ef4444", "#f87171"]
 ];
 
-function isLevelVisible(level) {
-  if (state.levels.has(level)) return true;
-  if (level === "minimal") return state.levels.has("low");
-  if (level === "default") {
-    return ["low", "medium", "high", "xhigh", "max"].some(l => state.levels.has(l));
+// Reasoning strength order; "nr" is handled separately by the NR button.
+const LEVEL_RANK = { minimal: 1, low: 2, medium: 3, default: 3.5, high: 4, xhigh: 5, max: 6 };
+const levelSpanCache = new Map();
+
+// Per model: { min, med, max } levels among entries that have data for the current index.
+function getModelLevelSpan(d) {
+  let byIndex = levelSpanCache.get(state.index);
+  if (!byIndex) {
+    const groups = new Map();
+    DATA.forEach(x => {
+      if (x.level === "nr" || x.level == null || x[state.index] == null) return;
+      const key = x.vendor + "::" + x.model;
+      if (!groups.has(key)) groups.set(key, new Set());
+      groups.get(key).add(x.level);
+    });
+    byIndex = new Map();
+    groups.forEach((set, key) => {
+      const lv = [...set].sort((a, b) => (LEVEL_RANK[a] ?? 3.5) - (LEVEL_RANK[b] ?? 3.5));
+      const med = set.has("medium") ? "medium" : lv[Math.floor((lv.length - 1) / 2)];
+      byIndex.set(key, { min: lv[0], med, max: lv[lv.length - 1], all: lv });
+    });
+    levelSpanCache.set(state.index, byIndex);
   }
-  return false;
+  return byIndex.get(d.vendor + "::" + d.model) || null;
+}
+
+// Buttons: NR = non-reasoning; min/max = weakest/strongest level of each model;
+// med = "medium" if present, else the middle level; high/xhigh = exact match.
+// A level matched by no button is shown when the nearest anchors on both sides are on.
+function isLevelVisible(d) {
+  const level = d.level;
+  if (level === "nr") return state.levels.has("nr");
+  const span = getModelLevelSpan(d);
+  if (!span) return state.levels.has(level);
+  const anchors = new Map(); // level -> button on?
+  const addAnchor = (lv, on) => { if (lv) anchors.set(lv, (anchors.get(lv) || false) || on); };
+  addAnchor(span.min, state.levels.has("low"));
+  addAnchor(span.med, state.levels.has("medium"));
+  addAnchor(span.max, state.levels.has("max"));
+  ["high", "xhigh"].forEach(lv => { if (span.all.includes(lv)) addAnchor(lv, state.levels.has(lv)); });
+  if (anchors.has(level)) return anchors.get(level);
+  const idx = span.all.indexOf(level);
+  if (idx < 0) return false;
+  let lower = null, upper = null;
+  for (let i = idx - 1; i >= 0 && lower === null; i--) if (anchors.has(span.all[i])) lower = anchors.get(span.all[i]);
+  for (let i = idx + 1; i < span.all.length && upper === null; i++) if (anchors.has(span.all[i])) upper = anchors.get(span.all[i]);
+  return Boolean(lower && upper);
 }
 
 function isBaseVisible(d) {
   return (
-    isLevelVisible(d.level) &&
+    isLevelVisible(d) &&
     (!state.latestOnly || isLatestModel(d)) &&
     (!state.above20 || (d[state.index] != null && d[state.index] >= 20))
   );
@@ -22029,7 +22069,7 @@ function renderVendors() {
   const spec = isApi ? getApiScatterSpec() : getMainScatterSpec();
   const isSingleNoLevel = isApi && Boolean(spec.singlePointNoLevel);
   let baseEligible = DATA.filter(d =>
-    (isSingleNoLevel || isLevelVisible(d.level)) &&
+    (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
     (!state.above20 || (d[state.index] != null && d[state.index] >= 20)) &&
     !state.disabledModels.has(d.model) &&
@@ -23105,7 +23145,7 @@ function renderApiPage() {
   const isSingleNoLevel = Boolean(spec.singlePointNoLevel);
   const items = DATA.filter(d =>
     state.vendors.has(d.vendor) &&
-    (isSingleNoLevel || isLevelVisible(d.level)) &&
+    (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
     (!state.above20 || (d[state.index] != null && d[state.index] >= 20)) &&
     !state.disabledModels.has(d.model)
