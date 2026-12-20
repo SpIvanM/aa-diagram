@@ -23233,13 +23233,28 @@ function fmtTableRate(v) {
 }
 
 function applyParetoOnlyFilter(items, spec) {
-  if (!state.paretoFrontier || !state.paretoOnly || !spec || !spec.showPareto) return items;
-  const validForPareto = items.filter(d => isValidScatterPoint(d, spec));
-  if (validForPareto.length === 0) return [];
-  const paretoPts = computeParetoFrontier(validForPareto, spec.getX, spec.getY, spec.invertX);
-  if (paretoPts.length === 0) return [];
-  const frontierSet = new Set(paretoPts.map(p => p.d));
-  return items.filter(d => frontierSet.has(d));
+  if (!spec) return items;
+  let valid = items.filter(d => isValidScatterPoint(d, spec));
+  if (state.paretoFrontier && spec.showPareto && valid.length > 0) {
+    const paretoPts = computeParetoFrontier(valid, spec.getX, spec.getY, spec.invertX);
+    if (paretoPts.length > 0) {
+      if (state.paretoOnly) {
+        const frontierSet = new Set(paretoPts.map(p => p.d));
+        const kept = valid.filter(d => frontierSet.has(d));
+        if (kept.length > 0) valid = kept;
+      } else {
+        const inZoneModels = new Set();
+        for (const d of valid) {
+          if (isPointInParetoZone({ d, x: spec.getX(d), y: spec.getY(d) }, paretoPts, spec)) {
+            inZoneModels.add(d.vendor + "::" + d.model);
+          }
+        }
+        const kept = valid.filter(d => inZoneModels.has(d.vendor + "::" + d.model));
+        if (kept.length > 0) valid = kept;
+      }
+    }
+  }
+  return valid;
 }
 
 function sortTableItems(items, sortState, getters) {
@@ -23486,7 +23501,7 @@ function onModelToggleUpdate() {
   syncTableCheckboxes("#apiTable tbody", "toggleAllApiModels");
   renderVendors();
   renderCharts();
-  if (state.paretoFrontier && state.paretoOnly) {
+  if (state.paretoFrontier) {
     renderTable(applyParetoOnlyFilter(DATA.filter(d => isModelVisible(d) && d[state.index] != null), getMainScatterSpec()));
   }
   renderApiPage();
