@@ -21575,7 +21575,7 @@ const VENDOR_META = [
   { name: "Tencent", color: "#0891b2", darkColor: "#22d3ee" }
 ];
 
-const LEVEL_RADII = { nr: 2.0, minimal: 2.2, low: 2.4, medium: 3.6, default: 4.0, high: 4.8, xhigh: 6.1, persistent: 6.8, max: 7.5 };
+const LEVEL_RADII = { nr: 2.0, minimal: 2.2, low: 2.4, medium: 3.6, default: 4.0, high: 4.8, xhigh: 6.1, max: 6.8, persistent: 7.5 };
 
 function levelCircleSvg(level) {
   const r = LEVEL_RADII[level] ?? 3.5;
@@ -21918,7 +21918,7 @@ const EXTRA_VENDOR_PALETTE = [
 ];
 
 // Reasoning strength order; "nr" is handled separately by the NR button.
-const LEVEL_RANK = { nr: 0, minimal: 1, low: 2, medium: 3, default: 3.5, high: 4, xhigh: 5, persistent: 5.5, max: 6 };
+const LEVEL_RANK = { nr: 0, minimal: 1, low: 2, medium: 3, default: 3.5, high: 4, xhigh: 5, max: 6, persistent: 7 };
 const levelSpanCache = new Map();
 
 // Per model: { min, med, max } levels among entries that have data for the current index.
@@ -21944,7 +21944,7 @@ function getModelLevelSpan(d) {
 }
 
 // Buttons: NR = non-reasoning; min/max = weakest/strongest level of each model;
-// med = "medium" if present, else the middle level; high/xhigh = exact match.
+// med = "medium" if present, else the middle level; high/xhigh/max = exact match.
 // A level matched by no button is shown when the nearest anchors on both sides are on.
 function isLevelVisible(d) {
   const level = d.level;
@@ -21956,7 +21956,7 @@ function isLevelVisible(d) {
   addAnchor(span.min, state.levels.has("low"));
   addAnchor(span.med, state.levels.has("medium"));
   addAnchor(span.max, state.levels.has("max"));
-  ["high", "xhigh"].forEach(lv => { if (span.all.includes(lv)) addAnchor(lv, state.levels.has(lv)); });
+  ["high", "xhigh", "max"].forEach(lv => { if (span.all.includes(lv)) addAnchor(lv, state.levels.has(lv)); });
   if (anchors.has(level)) return anchors.get(level);
   const idx = span.all.indexOf(level);
   if (idx < 0) return false;
@@ -22685,7 +22685,7 @@ function drawScatter(cfg) {
   const labelsLayer = document.createElementNS(ns, "g");
 
   Object.values(byModel).forEach(pts => {
-    const levelOrder = { nr: 0, minimal: 0.5, low: 1, medium: 2, default: 2.5, high: 3, xhigh: 4, max: 5 };
+    const levelOrder = { nr: 0, minimal: 0.5, low: 1, medium: 2, default: 2.5, high: 3, xhigh: 4, max: 5, persistent: 6 };
     pts.sort((a, b) => (levelOrder[a.level] ?? 0) - (levelOrder[b.level] ?? 0));
 
     const lineColor = isDark ? pts[0].darkColor : pts[0].color;
@@ -23128,7 +23128,7 @@ function getApiMixFormulaHint(mode) {
 }
 
 function collapseToSingleLevel(items) {
-  const levelOrder = { nr: 0, minimal: 0.5, low: 1, medium: 2, default: 2.5, high: 3, xhigh: 4, persistent: 4.5, max: 5 };
+  const levelOrder = { nr: 0, minimal: 0.5, low: 1, medium: 2, default: 2.5, high: 3, xhigh: 4, max: 5, persistent: 6 };
   const byModel = new Map();
   for (const d of items) {
     const key = d.vendor + "::" + d.model;
