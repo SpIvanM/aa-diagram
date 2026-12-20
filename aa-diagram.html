@@ -21035,7 +21035,14 @@ const LINEAGE_RULES = [
   ["Open AI::o", /^o(\d+(?:\.\d+)?)\b(.*)$/i, m => (/\bpro\b/i.test(m[2]) ? "pro" : "base"), m => parseFloat(m[1])],
   ["Claude::Claude", /^Claude\s+(?:(Fable|Opus|Sonnet|Haiku)\s+(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s+(Fable|Opus|Sonnet|Haiku))\b/i, m => (m[1] || m[4]).toLowerCase(), m => parseFloat(m[2] || m[3])],
   ["Qwen::Qwen", /^Qwen(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
-  ["DeepSeek::V", /^DeepSeek\s+V(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["DeepSeek::V", /^DeepSeek\s+V(\d+(?:\.\d+)?)\b(.*)$/i, m => {
+    const s = m[2].toLowerCase();
+    if (/\bpro\b/.test(s)) return "pro";
+    if (/\bflash\b/.test(s)) return "flash";
+    if (/\blite\b/.test(s)) return "lite";
+    if (/\bmini\b/.test(s)) return "mini";
+    return "base";
+  }, m => parseFloat(m[1])],
   ["DeepSeek::R", /^DeepSeek\s+R(\d+(?:\.\d+)?)\b(.*)$/i, m => (/\bdistill\b/i.test(m[2]) ? m[2].trim().toLowerCase() : "base"), m => parseFloat(m[1])],
   ["GLM::GLM", /^GLM-(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
   ["Kimi::K", /^Kimi\s+K(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
@@ -21052,16 +21059,31 @@ const LINEAGE_RULES = [
   ["Mistral::Medium", /^Mistral\s+Medium(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
   ["Mistral::Small", /^Mistral\s+Small(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
   ["Muse::Llama", /^Llama\s+(\d+(?:\.\d+)?)\b(.*)$/i, m => (/\b8B\b/i.test(m[2]) ? "8b" : /\b70B\b/i.test(m[2]) ? "70b" : "base"), m => parseFloat(m[1])],
-  ["Muse::Spark", /^Muse\s+Spark\s+(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
+  ["Muse::Spark", /^Muse\s+Spark(?:\s+(\d+(?:\.\d+)?))?\b(.*)$/i, m => (/\bopen\b/i.test(m[2]) ? "open" : "base"), m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Muse::Ember", /^Muse\s+Ember(?:\s+(\d+(?:\.\d+)?))?\b(.*)$/i, m => (/\bfull\b/i.test(m[2]) ? "full" : "base"), m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Muse::Glimmer", /^Muse\s+Glimmer(?:\s+(\d+(?:\.\d+)?))?\b(.*)$/i, m => (/\bfull\b/i.test(m[2]) ? "full" : "base"), m => (m[1] ? parseFloat(m[1]) : 1)],
+  ["Muse::Wonder", /^Muse\s+Wonder(?:\s+(\d+(?:\.\d+)?))?\b(.*)$/i, m => (/\bfull\b/i.test(m[2]) ? "full" : "base"), m => (m[1] ? parseFloat(m[1]) : 1)],
   ["Amazon::Nova", /^Nova\s+(?:(\d+(?:\.\d+)?)\s+)?(Lite|Micro|Pro)\b/i, m => m[2].toLowerCase(), m => (m[1] ? parseFloat(m[1]) : 1)],
   ["Inception::Mercury", /^Mercury\s+(\d+(?:\.\d+)?)\b/i, null, m => parseFloat(m[1])],
   ["Reka AI::Reka Flash", /^Reka\s+Flash(?:\s+(\d+(?:\.\d+)?))?\b/i, null, m => (m[1] ? parseFloat(m[1]) : 1)],
   ["Cohere::Command A", /^Command\s+A(\+)?$/i, null, m => (m[1] ? 2 : 1)]
 ];
 
+function extractDateStamp(name) {
+  const m = String(name || "").match(/(?:^|[\s-])(\d{4})(?:\s*(?:preview|beta|\(experimental\)))*$/i);
+  if (!m) return 0;
+  const n = parseInt(m[1], 10);
+  const mm = Math.floor(n / 100);
+  const dd = n % 100;
+  if (mm >= 1 && mm <= 12 && dd >= 1 && dd <= 31) return n;
+  if (n >= 2401 && n <= 3912 && dd >= 1 && dd <= 12) return n;
+  return 0;
+}
+
 function parseModelLineage(d) {
   const name = (d.model || "").trim();
   const isPreview = /\bpreview\b|\(experimental\)/i.test(name);
+  const dateStamp = extractDateStamp(name);
   for (const [family, re, tierFn, verFn] of LINEAGE_RULES) {
     const m = name.match(re);
     if (!m) continue;
@@ -21074,6 +21096,7 @@ function parseModelLineage(d) {
       tierKey: tier ? (family + "::" + tier) : family,
       major: Math.floor(version + 1e-9),
       version,
+      dateStamp,
       isPreview
     };
   }
@@ -21083,20 +21106,31 @@ function parseModelLineage(d) {
 function computeSupersededModels(items, indexKey) {
   const maxMajorByFamily = new Map();
   const maxVerByTier = new Map();
-  const hasFinalByTierVer = new Set();
+  const maxDateByTierVer = new Map();
+  const hasFinalByTierVerDate = new Set();
+  const activeModelsByVendor = new Map();
   const parsed = [];
 
   for (const d of items) {
+    const modelName = (d.model || "").trim();
+    const vendor = d.vendor || "";
+    const eligible = !LEGACY_MODELS.has(d.model) && (!indexKey || d[indexKey] != null);
+    if (eligible) {
+      if (!activeModelsByVendor.has(vendor)) activeModelsByVendor.set(vendor, new Set());
+      activeModelsByVendor.get(vendor).add(modelName);
+    }
     const info = parseModelLineage(d);
     if (!info) continue;
     parsed.push({ d, info });
-    if (LEGACY_MODELS.has(d.model)) continue;
-    if (indexKey && d[indexKey] == null) continue;
+    if (!eligible) continue;
     const prevMaj = maxMajorByFamily.get(info.family) ?? -Infinity;
     if (info.major > prevMaj) maxMajorByFamily.set(info.family, info.major);
     const prevVer = maxVerByTier.get(info.tierKey) ?? -Infinity;
     if (info.version > prevVer) maxVerByTier.set(info.tierKey, info.version);
-    if (!info.isPreview) hasFinalByTierVer.add(info.tierKey + "@" + info.version);
+    const tvKey = info.tierKey + "@" + info.version;
+    const prevDate = maxDateByTierVer.get(tvKey) ?? -1;
+    if (info.dateStamp > prevDate) maxDateByTierVer.set(tvKey, info.dateStamp);
+    if (!info.isPreview) hasFinalByTierVerDate.add(tvKey + "#" + info.dateStamp);
   }
 
   const superseded = new Set();
@@ -21107,14 +21141,29 @@ function computeSupersededModels(items, indexKey) {
     }
     const maxMaj = maxMajorByFamily.get(info.family);
     const maxVer = maxVerByTier.get(info.tierKey);
+    const tvKey = info.tierKey + "@" + info.version;
+    const maxDate = maxDateByTierVer.get(tvKey);
     if (
       (maxMaj !== undefined && info.major < maxMaj) ||
       (maxVer !== undefined && info.version < maxVer - 1e-9) ||
-      (info.isPreview && hasFinalByTierVer.has(info.tierKey + "@" + info.version))
+      (maxDate !== undefined && info.dateStamp < maxDate) ||
+      (info.isPreview && hasFinalByTierVerDate.has(tvKey + "#" + info.dateStamp))
     ) {
       superseded.add(info.key);
     }
   }
+  // Universal fallback: if same vendor has both "Name" and "Name X.Y" (version, not 4-digit date), hide unversioned "Name".
+  activeModelsByVendor.forEach((names, vendor) => {
+    names.forEach(name => {
+      const m = name.match(/^(.+?)\s+(\d+(?:\.\d+)?)$/);
+      if (!m) return;
+      if (m[2].length === 4 && !m[2].includes(".")) return;
+      const baseName = m[1].trim();
+      if (names.has(baseName)) {
+        superseded.add(vendor + "::" + baseName);
+      }
+    });
+  });
   return superseded;
 }
 
@@ -22994,7 +23043,7 @@ function renderCharts() {
     if (matMode === "conciseness") return `${tr.matAxisConciseness} — ${fullName}`;
     return `${tr.xTasksPerDollar} — ${fullName}`;
   };
-  const matItems = DATA.filter(d => isModelVisible(d) && !state.disabledModels.has(getRowKey(d)) && d[matX] != null && d[matY] != null);
+  const matItems = getMainTableBaseItems().filter(d => !state.disabledModels.has(getRowKey(d)) && d[matX] != null && d[matY] != null);
   const matrixWatermarks = [
     {
       pos: "tl",
@@ -23183,6 +23232,31 @@ function getApiScatterSpec() {
     xAfterSup: tr.apiXCompositeDenom,
     onToggleLogX: () => { state.apiLogX.composite = !state.apiLogX.composite; renderAll(); }
   };
+}
+
+function getMainTableBaseItems() {
+  return applyParetoOnlyFilter(
+    DATA.filter(d => isModelVisible(d) && d[state.index] != null),
+    getMainScatterSpec()
+  ).filter(hasEiTaskPrice);
+}
+
+function getModelGroupKey(d) {
+  return `${d.vendor}::${d.model}`;
+}
+
+function getGroupKeyFromRowKey(rowKey) {
+  const idx = String(rowKey || "").lastIndexOf("::");
+  return idx >= 0 ? rowKey.slice(0, idx) : String(rowKey || "");
+}
+
+function setModelGroupEnabled(groupKey, enabled) {
+  for (const d of DATA) {
+    if (getModelGroupKey(d) !== groupKey) continue;
+    const rk = getRowKey(d);
+    if (enabled) state.disabledModels.delete(rk);
+    else state.disabledModels.add(rk);
+  }
 }
 
 function getRowKey(d) {
@@ -23418,12 +23492,7 @@ function renderApiPage() {
 function renderAll() {
   renderVendors();
   renderCharts();
-  const mainSpec = getMainScatterSpec();
-  const mainTableItems = applyParetoOnlyFilter(
-    DATA.filter(d => isModelVisible(d) && d[state.index] != null),
-    mainSpec
-  );
-  renderTable(mainTableItems);
+  renderTable(getMainTableBaseItems());
   renderApiPage();
 }
 
@@ -23502,7 +23571,7 @@ function onModelToggleUpdate() {
   renderVendors();
   renderCharts();
   if (state.paretoFrontier) {
-    renderTable(applyParetoOnlyFilter(DATA.filter(d => isModelVisible(d) && d[state.index] != null), getMainScatterSpec()));
+    renderTable(getMainTableBaseItems());
   }
   renderApiPage();
 }
@@ -23510,20 +23579,18 @@ function onModelToggleUpdate() {
 function bindTableCheckboxHandlers(tbodySel, headerId) {
   document.getElementById(headerId)?.addEventListener("change", e => {
     const checked = e.target.checked;
-    const boxes = document.querySelectorAll(`${tbodySel} input.model-chk`);
-    boxes.forEach(cb => {
-      if (checked) state.disabledModels.delete(cb.dataset.rowKey);
-      else state.disabledModels.add(cb.dataset.rowKey);
+    const groups = new Set();
+    document.querySelectorAll(`${tbodySel} input.model-chk`).forEach(cb => {
+      groups.add(getGroupKeyFromRowKey(cb.dataset.rowKey));
     });
+    groups.forEach(groupKey => setModelGroupEnabled(groupKey, checked));
     onModelToggleUpdate();
   });
 
   document.querySelector(tbodySel)?.addEventListener("change", e => {
     const cb = e.target;
     if (!cb.classList || !cb.classList.contains("model-chk")) return;
-    const key = cb.dataset.rowKey;
-    if (cb.checked) state.disabledModels.delete(key);
-    else state.disabledModels.add(key);
+    setModelGroupEnabled(getGroupKeyFromRowKey(cb.dataset.rowKey), cb.checked);
     onModelToggleUpdate();
   });
 }
