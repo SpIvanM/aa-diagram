@@ -351,10 +351,15 @@
     cursor: pointer;
     user-select: none;
   }
-  .tbl-wrap { overflow-x: auto; margin-top: 12px; }
+  .tbl-wrap { overflow: auto; max-height: 70vh; margin-top: 12px; }
   table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
   th, td { padding: 7px 9px; border-bottom: 1px solid var(--border); white-space: nowrap; }
   th { background: var(--card2); font-weight: 700; color: var(--text); }
+  thead th { position: sticky; top: 0; z-index: 2; }
+  th.num-col, td.num-col { text-align: right; font-variant-numeric: tabular-nums; }
+  th[data-sort] { cursor: pointer; user-select: none; }
+  th[data-sort]:hover { color: var(--accent); }
+  .sort-ind { margin-left: 4px; font-size: 10px; opacity: 0.75; }
   tr:hover td { background: color-mix(in srgb, var(--accent) 5%, transparent); }
   th.chk-col, td.chk-col { width: 32px; text-align: center; padding: 7px 6px; }
   th.chk-col input, td.chk-col input { cursor: pointer; accent-color: var(--accent); width: 14px; height: 14px; vertical-align: middle; }
@@ -663,22 +668,22 @@
       <table id="dataTable">
         <thead>
           <tr>
-            <th class="chk-col"><input type="checkbox" id="toggleAllModels" checked aria-label="Toggle all models"></th>
-            <th data-i18n="thVendor">Вендор</th>
-            <th data-i18n="thModel">Модель</th>
-            <th data-i18n="thLevel">Уровень</th>
-            <th>UI</th>
-            <th>SO</th>
-            <th>EI</th>
-            <th>Cost UI ($)</th>
-            <th>Cost SO ($)</th>
-            <th>Cost EI ($)</th>
-            <th data-i18n="thTimeUI">Time UI (мин)</th>
-            <th data-i18n="thTimeSO">Time SO (мин)</th>
-            <th data-i18n="thTimeEI">Time EI (мин)</th>
-            <th data-i18n="thTok">Tok UI / SO / EI (k)</th>
-            <th data-i18n="thMult">Мульт. 20$ / 100$ / 200$</th>
-            <th data-i18n="thApiEq">API-экв. $/мес (20$ / 100$ / 200$)</th>
+            <th class="chk-col"><input type="checkbox" id="toggleAllModels" checked aria-label="Переключить все модели"></th>
+            <th data-sort="vendor"><span data-i18n="thVendor">Вендор</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th data-sort="model"><span data-i18n="thModel">Модель</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th data-sort="level"><span data-i18n="thLevel">Уровень</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="ui"><span data-i18n="thUI">UI</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="so"><span data-i18n="thSO">SO</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="ei"><span data-i18n="thEI">EI</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="costUI"><span data-i18n="thCostUI">Стоимость UI ($)</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="costSO"><span data-i18n="thCostSO">Стоимость SO ($)</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="costEI"><span data-i18n="thCostEI">Стоимость EI ($)</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="timeUI"><span data-i18n="thTimeUI">Время UI (мин)</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="timeSO"><span data-i18n="thTimeSO">Время SO (мин)</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="timeEI"><span data-i18n="thTimeEI">Время EI (мин)</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="tok"><span data-i18n="thTok">Токены UI / SO / EI (k)</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="mult"><span data-i18n="thMult">Мульт. 20$ / 100$ / 200$</span><span class="sort-ind" aria-hidden="true"></span></th>
+            <th class="num-col" data-sort="apiEq"><span data-i18n="thApiEq">API-экв. $/мес (20$ / 100$ / 200$)</span><span class="sort-ind" aria-hidden="true"></span></th>
           </tr>
         </thead>
         <tbody></tbody>
@@ -754,20 +759,21 @@
         <table id="apiTable">
           <thead>
             <tr>
-              <th data-i18n="thVendor">Вендор</th>
-              <th data-i18n="thModel">Модель</th>
-              <th data-i18n="thLevel">Уровень</th>
-              <th>UI / SO / EI</th>
-              <th>Cost mix ($)</th>
-              <th>Cost call ($/1M)</th>
-              <th>Cost task ($)</th>
-              <th>Time mix (s)</th>
-              <th>Speed mix (1/s)</th>
-              <th>in / cache / out ($/1M)</th>
-              <th>TPS</th>
-              <th>TTFT (s)</th>
-              <th data-i18n="thAvail">Доступность (%)</th>
-              <th data-i18n="thCacheHit">Кеш-хит (%)</th>
+              <th class="chk-col"><input type="checkbox" id="toggleAllApiModels" checked aria-label="Переключить все модели"></th>
+              <th data-sort="vendor"><span data-i18n="thVendor">Вендор</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th data-sort="model"><span data-i18n="thModel">Модель</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th data-sort="level"><span data-i18n="thLevel">Уровень</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="idx"><span data-i18n="thIdxMix">UI / SO / EI</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="costMix"><span data-i18n="thCostMix">Стоимость микс ($)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="costCall"><span data-i18n="thCostCall">Вызов ($/1M)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="costTask"><span data-i18n="thCostTask">Задача ($)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="timeMix"><span data-i18n="thTimeMix">Время микс (с)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="speedMix"><span data-i18n="thSpeedMix">Скорость микс (1/с)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="price"><span data-i18n="thPriceICO">вход / кеш / выход ($/1M)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="tps"><span data-i18n="thTps">TPS</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="ttft"><span data-i18n="thTtft">TTFT (с)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="avail"><span data-i18n="thAvail">Доступность (%)</span><span class="sort-ind" aria-hidden="true"></span></th>
+              <th class="num-col" data-sort="cacheHit"><span data-i18n="thCacheHit">Кеш-хит (%)</span><span class="sort-ind" aria-hidden="true"></span></th>
             </tr>
           </thead>
           <tbody></tbody>
@@ -21240,10 +21246,16 @@ const I18N = {
     thVendor: "Вендор",
     thModel: "Модель",
     thLevel: "Уровень",
-    thTimeUI: "Time UI (мин)",
-    thTimeSO: "Time SO (мин)",
-    thTimeEI: "Time EI (мин)",
-    thTok: "Tok UI / SO / EI (k)",
+    thUI: "UI",
+    thSO: "SO",
+    thEI: "EI",
+    thCostUI: "Стоимость UI ($)",
+    thCostSO: "Стоимость SO ($)",
+    thCostEI: "Стоимость EI ($)",
+    thTimeUI: "Время UI (мин)",
+    thTimeSO: "Время SO (мин)",
+    thTimeEI: "Время EI (мин)",
+    thTok: "Токены UI / SO / EI (k)",
     thMult: "Мульт. 20$ / 100$ / 200$",
     thApiEq: "API-экв. $/мес (20$ / 100$ / 200$)",
     dataSource: "Источник данных:",
@@ -21302,8 +21314,20 @@ const I18N = {
     apiXCompositeMid: " × Доступность × Лаконичность",
     apiXCompositeDenom: " / Стоимость",
     apiTableSummary: "Таблица единичных API вызовов",
+    thIdxMix: "UI / SO / EI",
+    thCostMix: "Стоимость микс ($)",
+    thCostCall: "Вызов ($/1M)",
+    thCostTask: "Задача ($)",
+    thTimeMix: "Время микс (с)",
+    thSpeedMix: "Скорость микс (1/с)",
+    thPriceICO: "вход / кеш / выход ($/1M)",
+    thTps: "TPS",
+    thTtft: "TTFT (с)",
     thAvail: "Доступность (%)",
-    thCacheHit: "Кеш-хит (%)"
+    thCacheHit: "Кеш-хит (%)",
+    lblBlended: "смеш.",
+    ariaToggleAll: "Переключить все модели",
+    ariaToggleRow: "Переключить"
   },
   en: {
     title: "Model Comparison",
@@ -21421,6 +21445,12 @@ const I18N = {
     thVendor: "Vendor",
     thModel: "Model",
     thLevel: "Level",
+    thUI: "UI",
+    thSO: "SO",
+    thEI: "EI",
+    thCostUI: "Cost UI ($)",
+    thCostSO: "Cost SO ($)",
+    thCostEI: "Cost EI ($)",
     thTimeUI: "Time UI (min)",
     thTimeSO: "Time SO (min)",
     thTimeEI: "Time EI (min)",
@@ -21483,8 +21513,20 @@ const I18N = {
     apiXCompositeMid: " × Availability × Conciseness",
     apiXCompositeDenom: " / Cost",
     apiTableSummary: "Single API Call Table",
+    thIdxMix: "UI / SO / EI",
+    thCostMix: "Cost mix ($)",
+    thCostCall: "Cost call ($/1M)",
+    thCostTask: "Cost task ($)",
+    thTimeMix: "Time mix (s)",
+    thSpeedMix: "Speed mix (1/s)",
+    thPriceICO: "in / cache / out ($/1M)",
+    thTps: "TPS",
+    thTtft: "TTFT (s)",
     thAvail: "Availability (%)",
-    thCacheHit: "Cache hit (%)"
+    thCacheHit: "Cache hit (%)",
+    lblBlended: "blended",
+    ariaToggleAll: "Toggle all models",
+    ariaToggleRow: "Toggle"
   }
 };
 
@@ -21514,7 +21556,9 @@ const state = {
   apiLogX: { costMix: true, timeMix: true, speedMix: true, avail: false, cacheHit: false, composite: true },
   vendors: new Set(DATA.map(d => d.vendor)),
   levels: new Set(["low", "medium", "high", "xhigh", "max"]),
-  disabledModels: new Set()
+  disabledModels: new Set(),
+  dataSort: { key: null, dir: "desc" },
+  apiSort: { key: null, dir: "desc" }
 };
 
 const VENDOR_META = [
@@ -21531,7 +21575,7 @@ const VENDOR_META = [
   { name: "Tencent", color: "#0891b2", darkColor: "#22d3ee" }
 ];
 
-const LEVEL_RADII = { nr: 2.0, minimal: 2.2, low: 2.4, medium: 3.6, default: 4.0, high: 4.8, xhigh: 6.1, max: 7.5 };
+const LEVEL_RADII = { nr: 2.0, minimal: 2.2, low: 2.4, medium: 3.6, default: 4.0, high: 4.8, xhigh: 6.1, persistent: 6.8, max: 7.5 };
 
 function levelCircleSvg(level) {
   const r = LEVEL_RADII[level] ?? 3.5;
@@ -21667,7 +21711,7 @@ function getApiTaskTime(d) {
   let t = d.timeUI;
   if (state.index === "so") t = d.timeSO;
   else if (state.index === "ei") t = d.timeEI;
-  return t != null && t > 0 ? t : null;
+  return t != null && t > 0 ? t * 60 : null;
 }
 
 function getApiMixTime(d) {
@@ -21760,6 +21804,10 @@ function applyLang(lang) {
     const key = el.getAttribute("data-i18n");
     if (t[key]) el.textContent = t[key];
   });
+  const togAllMain = document.getElementById("toggleAllModels");
+  if (togAllMain) togAllMain.setAttribute("aria-label", t.ariaToggleAll);
+  const togAllApi = document.getElementById("toggleAllApiModels");
+  if (togAllApi) togAllApi.setAttribute("aria-label", t.ariaToggleAll);
 
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   themeBtn.textContent = isDark ? t.themeLight : t.themeDark;
@@ -21870,7 +21918,7 @@ const EXTRA_VENDOR_PALETTE = [
 ];
 
 // Reasoning strength order; "nr" is handled separately by the NR button.
-const LEVEL_RANK = { minimal: 1, low: 2, medium: 3, default: 3.5, high: 4, xhigh: 5, max: 6 };
+const LEVEL_RANK = { nr: 0, minimal: 1, low: 2, medium: 3, default: 3.5, high: 4, xhigh: 5, persistent: 5.5, max: 6 };
 const levelSpanCache = new Map();
 
 // Per model: { min, med, max } levels among entries that have data for the current index.
@@ -22111,7 +22159,6 @@ function renderVendors() {
     (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
     (!state.above20 || (d[state.index] != null && d[state.index] >= 20)) &&
-    !state.disabledModels.has(d.model) &&
     d[state.index] != null &&
     isValidScatterPoint(d, spec)
   );
@@ -22895,7 +22942,7 @@ function drawScatter(cfg) {
 }
 
 function renderCharts() {
-  const items = DATA.filter(d => isModelVisible(d) && !state.disabledModels.has(d.model) && d[state.index] != null);
+  const items = DATA.filter(d => isModelVisible(d) && !state.disabledModels.has(getRowKey(d)) && d[state.index] != null);
   const tr = I18N[state.lang];
   const isDark = document.documentElement.getAttribute("data-theme") === "dark";
   const customY = (state.yMode === "power")
@@ -22947,7 +22994,7 @@ function renderCharts() {
     if (matMode === "conciseness") return `${tr.matAxisConciseness} — ${fullName}`;
     return `${tr.xTasksPerDollar} — ${fullName}`;
   };
-  const matItems = DATA.filter(d => isModelVisible(d) && !state.disabledModels.has(d.model) && d[matX] != null && d[matY] != null);
+  const matItems = DATA.filter(d => isModelVisible(d) && !state.disabledModels.has(getRowKey(d)) && d[matX] != null && d[matY] != null);
   const matrixWatermarks = [
     {
       pos: "tl",
@@ -23081,7 +23128,7 @@ function getApiMixFormulaHint(mode) {
 }
 
 function collapseToSingleLevel(items) {
-  const levelOrder = { nr: 0, minimal: 0.5, low: 1, medium: 2, default: 2.5, high: 3, xhigh: 4, max: 5 };
+  const levelOrder = { nr: 0, minimal: 0.5, low: 1, medium: 2, default: 2.5, high: 3, xhigh: 4, persistent: 4.5, max: 5 };
   const byModel = new Map();
   for (const d of items) {
     const key = d.vendor + "::" + d.model;
@@ -23138,41 +23185,186 @@ function getApiScatterSpec() {
   };
 }
 
+function getRowKey(d) {
+  return `${d.vendor}::${d.model}::${d.level}`;
+}
+
+function escHtml(s) {
+  return String(s ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function escAttr(s) {
+  return escHtml(s);
+}
+
+function fmtTablePrice(v) {
+  if (v == null || !Number.isFinite(v)) return "—";
+  if (v === 0) return "$0";
+  if (v >= 1) return "$" + v.toFixed(2);
+  if (v >= 0.0001) return "$" + v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+  return "$" + v.toPrecision(2);
+}
+
+function fmtTableCost(v) {
+  if (v == null || !Number.isFinite(v) || v <= 0) return "—";
+  if (v >= 10) return "$" + v.toFixed(2);
+  if (v >= 0.001) return "$" + v.toFixed(3);
+  return "$" + v.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
+}
+
+function fmtTableTime(v) {
+  if (v == null || !Number.isFinite(v) || v <= 0) return "—";
+  if (v >= 100) return v.toFixed(0);
+  if (v >= 10) return v.toFixed(1);
+  return v.toFixed(2);
+}
+
+function fmtTableRate(v) {
+  if (v == null || !Number.isFinite(v) || v <= 0) return "—";
+  if (v >= 1) return v.toFixed(2);
+  if (v >= 0.01) return v.toFixed(3);
+  if (v >= 0.0001) return v.toFixed(4);
+  return v.toExponential(2);
+}
+
+function applyParetoOnlyFilter(items, spec) {
+  if (!state.paretoFrontier || !state.paretoOnly || !spec || !spec.showPareto) return items;
+  const validForPareto = items.filter(d => isValidScatterPoint(d, spec));
+  if (validForPareto.length === 0) return [];
+  const paretoPts = computeParetoFrontier(validForPareto, spec.getX, spec.getY, spec.invertX);
+  if (paretoPts.length === 0) return [];
+  const frontierSet = new Set(paretoPts.map(p => p.d));
+  return items.filter(d => frontierSet.has(d));
+}
+
+function sortTableItems(items, sortState, getters) {
+  const activeKey = (sortState && sortState.key) || state.index;
+  const dir = (sortState && sortState.dir) === "asc" ? 1 : -1;
+  const getter = getters[activeKey] || (d => d[state.index]);
+  return [...items].sort((a, b) => {
+    const va = getter(a);
+    const vb = getter(b);
+    const aNull = va == null || (typeof va === "number" && !Number.isFinite(va)) || va === "";
+    const bNull = vb == null || (typeof vb === "number" && !Number.isFinite(vb)) || vb === "";
+    if (aNull !== bNull) return aNull ? 1 : -1;
+    if (!aNull && !bNull) {
+      let cmp = 0;
+      if (typeof va === "string" || typeof vb === "string") {
+        cmp = String(va).localeCompare(String(vb), undefined, { sensitivity: "base" });
+      } else {
+        cmp = va - vb;
+      }
+      if (cmp !== 0) return cmp * dir;
+    }
+    const vCmp = String(a.vendor || "").localeCompare(String(b.vendor || ""), undefined, { sensitivity: "base" });
+    if (vCmp !== 0) return vCmp;
+    const mCmp = String(a.model || "").localeCompare(String(b.model || ""), undefined, { sensitivity: "base" });
+    if (mCmp !== 0) return mCmp;
+    return (LEVEL_RANK[a.level] ?? 3.5) - (LEVEL_RANK[b.level] ?? 3.5);
+  });
+}
+
+function updateSortHeaders(tableSel, sortState) {
+  const activeKey = (sortState && sortState.key) || state.index;
+  const activeDir = (sortState && sortState.dir) === "asc" ? "asc" : "desc";
+  const ths = document.querySelectorAll(`${tableSel} thead th[data-sort]`);
+  if (!ths || !ths.forEach) return;
+  ths.forEach(th => {
+    const key = th.getAttribute("data-sort");
+    const ind = th.querySelector(".sort-ind");
+    if (key === activeKey || (activeKey === state.index && tableSel === "#apiTable" && key === "idx" && !sortState.key)) {
+      th.setAttribute("aria-sort", activeDir === "asc" ? "ascending" : "descending");
+      if (ind) ind.textContent = activeDir === "asc" ? "▲" : "▼";
+    } else {
+      th.setAttribute("aria-sort", "none");
+      if (ind) ind.textContent = "";
+    }
+  });
+}
+
+const DATA_TABLE_SORT_GETTERS = {
+  vendor: d => d.vendor,
+  model: d => d.model,
+  level: d => LEVEL_RANK[d.level] ?? 3.5,
+  ui: d => d.ui,
+  so: d => d.so,
+  ei: d => d.ei,
+  costUI: d => (d.costUI != null && d.costUI > 0 ? d.costUI : null),
+  costSO: d => (d.costSO != null && d.costSO > 0 ? d.costSO : null),
+  costEI: d => (d.costEI != null && d.costEI > 0 ? d.costEI : null),
+  timeUI: d => d.timeUI,
+  timeSO: d => d.timeSO,
+  timeEI: d => d.timeEI,
+  tok: d => getTokensPerTask(d),
+  mult: d => (d.mult ? (d.mult["100"] ?? d.mult["20"] ?? d.mult["200"] ?? null) : null),
+  apiEq: d => (d.mult && d.mult["100"] != null ? 100 * d.mult["100"] : null)
+};
+
+const API_TABLE_SORT_GETTERS = {
+  vendor: d => d.vendor,
+  model: d => d.model,
+  level: d => LEVEL_RANK[d.level] ?? 3.5,
+  idx: d => d[state.index],
+  ui: d => d.ui,
+  so: d => d.so,
+  ei: d => d.ei,
+  costMix: d => { const c = getApiMixCost(d); return c != null && c > 0 ? c : null; },
+  costCall: d => { const c = getApiCallCost(d); return c != null && c > 0 ? c : null; },
+  costTask: d => getApiTaskCost(d),
+  timeMix: d => getApiMixTime(d),
+  speedMix: d => getApiMixSpeed(d),
+  price: d => { const c = getApiCallCost(d); return c != null && c > 0 ? c : null; },
+  tps: d => d.tps,
+  ttft: d => d.ttft,
+  avail: d => d.avail,
+  cacheHit: d => d.cacheHit
+};
+
 function renderApiTable(items) {
   const tbody = document.querySelector("#apiTable tbody");
   if (!tbody) return;
-  const sorted = [...items].sort((a, b) => (b[state.index] ?? -1) - (a[state.index] ?? -1));
+  const tr = I18N[state.lang];
+  const sorted = sortTableItems(items, state.apiSort, API_TABLE_SORT_GETTERS);
   tbody.innerHTML = sorted.map(d => {
+    const key = getRowKey(d);
+    const enabled = !state.disabledModels.has(key);
+    const ariaLbl = `${tr.ariaToggleRow} ${d.vendor} ${d.model} (${d.level})`;
     const cMix = getApiMixCost(d);
     const cCall = getApiCallCost(d);
     const cTask = getApiTaskCost(d);
     const tMix = getApiMixTime(d);
     const sMix = getApiMixSpeed(d);
-    const pIn = d.priceIn != null ? "$" + formatNum(d.priceIn) : "—";
-    const pCr = d.priceCache != null ? "$" + formatNum(d.priceCache) : "—";
-    const pOut = d.priceOut != null ? "$" + formatNum(d.priceOut) : "—";
-    const priceCell = (d.priceIn == null && d.priceOut == null && d.priceBlended != null)
-      ? `~$${formatNum(d.priceBlended)} (blended)`
-      : `${pIn} / ${pCr} / ${pOut}`;
+    const noInOut = (d.priceIn == null || d.priceIn <= 0) && (d.priceOut == null || d.priceOut <= 0);
+    const priceCell = (noInOut && d.priceBlended != null && d.priceBlended > 0)
+      ? `~${fmtTablePrice(d.priceBlended)} (${tr.lblBlended})`
+      : `${fmtTablePrice(d.priceIn)} / ${fmtTablePrice(d.priceCache)} / ${fmtTablePrice(d.priceOut)}`;
     return `
-      <tr>
-        <td><strong>${d.vendor}</strong></td>
-        <td>${d.model}</td>
-        <td>${d.level}</td>
-        <td>${d.ui != null ? d.ui.toFixed(1) : "—"} / ${d.so != null ? d.so.toFixed(1) : "—"} / ${d.ei != null ? d.ei.toFixed(1) : "—"}</td>
-        <td>${cMix != null ? "$" + formatNum(cMix) : "—"}</td>
-        <td>${cCall != null ? "$" + formatNum(cCall) : "—"}</td>
-        <td>${cTask != null ? "$" + formatNum(cTask) : "—"}</td>
-        <td>${tMix != null ? formatNum(tMix) : "—"}</td>
-        <td>${sMix != null ? formatNum(sMix) : "—"}</td>
-        <td>${priceCell}</td>
-        <td>${d.tps != null ? d.tps.toFixed(1) : "—"}</td>
-        <td>${d.ttft != null ? d.ttft.toFixed(2) : "—"}</td>
-        <td>${d.avail != null ? d.avail.toFixed(2) + "%" : "—"}</td>
-        <td>${d.cacheHit != null ? d.cacheHit.toFixed(1) + "%" : "—"}</td>
+      <tr class="${enabled ? "" : "row-disabled"}">
+        <td class="chk-col"><input type="checkbox" class="model-chk" data-row-key="${escAttr(key)}" ${enabled ? "checked" : ""} aria-label="${escAttr(ariaLbl)}"></td>
+        <td><strong>${escHtml(d.vendor)}</strong></td>
+        <td>${escHtml(d.model)}</td>
+        <td>${escHtml(d.level)}</td>
+        <td class="num-col">${d.ui != null ? d.ui.toFixed(1) : "—"} / ${d.so != null ? d.so.toFixed(1) : "—"} / ${d.ei != null ? d.ei.toFixed(1) : "—"}</td>
+        <td class="num-col">${fmtTableCost(cMix)}</td>
+        <td class="num-col">${fmtTableCost(cCall)}</td>
+        <td class="num-col">${fmtTableCost(cTask)}</td>
+        <td class="num-col">${fmtTableTime(tMix)}</td>
+        <td class="num-col">${fmtTableRate(sMix)}</td>
+        <td class="num-col">${priceCell}</td>
+        <td class="num-col">${d.tps != null ? d.tps.toFixed(1) : "—"}</td>
+        <td class="num-col">${d.ttft != null ? d.ttft.toFixed(2) : "—"}</td>
+        <td class="num-col">${d.avail != null ? d.avail.toFixed(2) + "%" : "—"}</td>
+        <td class="num-col">${d.cacheHit != null ? d.cacheHit.toFixed(1) + "%" : "—"}</td>
       </tr>
     `;
   }).join("");
+  syncTableCheckboxes("#apiTable tbody", "toggleAllApiModels");
+  updateSortHeaders("#apiTable", state.apiSort);
 }
 
 function renderApiPage() {
@@ -23187,11 +23379,11 @@ function renderApiPage() {
     (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
     (!state.above20 || (d[state.index] != null && d[state.index] >= 20)) &&
-    !state.disabledModels.has(d.model)
+    d[state.index] != null
   );
+  const baseItems = isSingleNoLevel ? collapseToSingleLevel(items) : items;
   if (state.page === "api") {
-    let valid = items.filter(d => isValidScatterPoint(d, spec));
-    if (isSingleNoLevel) valid = collapseToSingleLevel(valid);
+    const valid = baseItems.filter(d => !state.disabledModels.has(getRowKey(d)) && isValidScatterPoint(d, spec));
     drawScatter({
       svgId: "apiChart",
       width: 1000,
@@ -23200,103 +23392,149 @@ function renderApiPage() {
       ...spec
     });
   }
-  renderApiTable(items);
+  const tableItems = applyParetoOnlyFilter(baseItems, spec);
+  renderApiTable(tableItems);
 }
 
 function renderAll() {
   renderVendors();
   renderCharts();
-  renderTable(DATA.filter(d => isModelVisible(d)));
+  const mainSpec = getMainScatterSpec();
+  const mainTableItems = applyParetoOnlyFilter(
+    DATA.filter(d => isModelVisible(d) && d[state.index] != null),
+    mainSpec
+  );
+  renderTable(mainTableItems);
   renderApiPage();
 }
 
-function escAttr(s) {
-  return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-}
-
-function syncTableCheckboxes() {
-  const tbody = document.querySelector("#dataTable tbody");
-  const headerChk = document.getElementById("toggleAllModels");
+function syncTableCheckboxes(tbodySel = "#dataTable tbody", headerId = "toggleAllModels") {
+  const tbody = document.querySelector(tbodySel);
+  const headerChk = document.getElementById(headerId);
   if (!tbody) return;
   const boxes = tbody.querySelectorAll("input.model-chk");
-  const visibleModels = new Set();
-  const enabledModels = new Set();
+  const visibleKeys = new Set();
+  const enabledKeys = new Set();
   boxes.forEach(cb => {
-    const model = cb.dataset.model;
-    const enabled = !state.disabledModels.has(model);
+    const key = cb.dataset.rowKey;
+    const enabled = !state.disabledModels.has(key);
     cb.checked = enabled;
     const tr = cb.closest("tr");
     if (tr) tr.classList.toggle("row-disabled", !enabled);
-    visibleModels.add(model);
-    if (enabled) enabledModels.add(model);
+    visibleKeys.add(key);
+    if (enabled) enabledKeys.add(key);
   });
   if (headerChk) {
-    headerChk.disabled = visibleModels.size === 0;
-    headerChk.checked = visibleModels.size > 0 && enabledModels.size === visibleModels.size;
-    headerChk.indeterminate = enabledModels.size > 0 && enabledModels.size < visibleModels.size;
+    headerChk.disabled = visibleKeys.size === 0;
+    headerChk.checked = visibleKeys.size > 0 && enabledKeys.size === visibleKeys.size;
+    headerChk.indeterminate = enabledKeys.size > 0 && enabledKeys.size < visibleKeys.size;
   }
 }
 
 function renderTable(items) {
   const tbody = document.querySelector("#dataTable tbody");
+  if (!tbody) return;
+  const tr = I18N[state.lang];
   const shapeIcons = {
     nr: levelCircleSvg("nr"),
     low: levelCircleSvg("low"),
     medium: levelCircleSvg("medium"),
     high: levelCircleSvg("high"),
     xhigh: levelCircleSvg("xhigh"),
+    persistent: levelCircleSvg("persistent"),
     max: levelCircleSvg("max")
   };
-  tbody.innerHTML = items.map(d => {
-    const enabled = !state.disabledModels.has(d.model);
+  const sorted = sortTableItems(items, state.dataSort, DATA_TABLE_SORT_GETTERS);
+  tbody.innerHTML = sorted.map(d => {
+    const key = getRowKey(d);
+    const enabled = !state.disabledModels.has(key);
+    const ariaLbl = `${tr.ariaToggleRow} ${d.vendor} ${d.model} (${d.level})`;
     const mult = d.mult || {};
     const fmtMult = p => mult[p] != null ? mult[p].toFixed(1) + "x" : "—";
     const fmtApiEq = (p, base) => mult[p] != null ? "$" + Math.round(base * mult[p]).toLocaleString("en-US") : "—";
     return `
       <tr class="${enabled ? "" : "row-disabled"}">
-        <td class="chk-col"><input type="checkbox" class="model-chk" data-model="${escAttr(d.model)}" ${enabled ? "checked" : ""} aria-label="Toggle ${escAttr(d.model)}"></td>
-        <td><strong>${d.vendor}</strong></td>
-        <td>${d.model}</td>
-        <td><span style="display:inline-flex;align-items:center;gap:4px">${shapeIcons[d.level] || levelCircleSvg(d.level)} ${d.level}</span></td>
-        <td>${d.ui != null ? d.ui.toFixed(1) : "—"}</td>
-        <td>${d.so != null ? d.so.toFixed(1) : "—"}</td>
-        <td>${d.ei != null ? d.ei.toFixed(1) : "—"}</td>
-        <td>${d.costUI != null ? "$" + d.costUI.toFixed(3) : "—"}</td>
-        <td>${d.costSO != null ? "$" + d.costSO.toFixed(3) : "—"}</td>
-        <td>${d.costEI != null ? "$" + d.costEI.toFixed(3) : "—"}</td>
-        <td>${d.timeUI != null ? d.timeUI.toFixed(1) : "—"}</td>
-        <td>${d.timeSO != null ? d.timeSO.toFixed(1) : "—"}</td>
-        <td>${d.timeEI != null ? d.timeEI.toFixed(1) : "—"}</td>
-        <td>${d.tokUI != null ? Math.round(d.tokUI) + "k" : "—"} / ${d.tokSO != null ? Math.round(d.tokSO) + "k" : "—"} / ${d.tokEI != null ? Math.round(d.tokEI) + "k" : "—"}</td>
-        <td>${fmtMult("20")} / ${fmtMult("100")} / ${fmtMult("200")}</td>
-        <td>${fmtApiEq("20", 20)} / ${fmtApiEq("100", 100)} / ${fmtApiEq("200", 200)}</td>
+        <td class="chk-col"><input type="checkbox" class="model-chk" data-row-key="${escAttr(key)}" ${enabled ? "checked" : ""} aria-label="${escAttr(ariaLbl)}"></td>
+        <td><strong>${escHtml(d.vendor)}</strong></td>
+        <td>${escHtml(d.model)}</td>
+        <td><span style="display:inline-flex;align-items:center;gap:4px">${shapeIcons[d.level] || levelCircleSvg(d.level)} ${escHtml(d.level)}</span></td>
+        <td class="num-col">${d.ui != null ? d.ui.toFixed(1) : "—"}</td>
+        <td class="num-col">${d.so != null ? d.so.toFixed(1) : "—"}</td>
+        <td class="num-col">${d.ei != null ? d.ei.toFixed(1) : "—"}</td>
+        <td class="num-col">${fmtTableCost(d.costUI)}</td>
+        <td class="num-col">${fmtTableCost(d.costSO)}</td>
+        <td class="num-col">${fmtTableCost(d.costEI)}</td>
+        <td class="num-col">${d.timeUI != null ? d.timeUI.toFixed(1) : "—"}</td>
+        <td class="num-col">${d.timeSO != null ? d.timeSO.toFixed(1) : "—"}</td>
+        <td class="num-col">${d.timeEI != null ? d.timeEI.toFixed(1) : "—"}</td>
+        <td class="num-col">${d.tokUI != null ? Math.round(d.tokUI) + "k" : "—"} / ${d.tokSO != null ? Math.round(d.tokSO) + "k" : "—"} / ${d.tokEI != null ? Math.round(d.tokEI) + "k" : "—"}</td>
+        <td class="num-col">${fmtMult("20")} / ${fmtMult("100")} / ${fmtMult("200")}</td>
+        <td class="num-col">${fmtApiEq("20", 20)} / ${fmtApiEq("100", 100)} / ${fmtApiEq("200", 200)}</td>
       </tr>
     `;
   }).join("");
-  syncTableCheckboxes();
+  syncTableCheckboxes("#dataTable tbody", "toggleAllModels");
+  updateSortHeaders("#dataTable", state.dataSort);
 }
 
-document.getElementById("toggleAllModels")?.addEventListener("change", e => {
-  const checked = e.target.checked;
-  const boxes = document.querySelectorAll("#dataTable tbody input.model-chk");
-  boxes.forEach(cb => {
-    if (checked) state.disabledModels.delete(cb.dataset.model);
-    else state.disabledModels.add(cb.dataset.model);
-  });
-  syncTableCheckboxes();
+function onModelToggleUpdate() {
+  syncTableCheckboxes("#dataTable tbody", "toggleAllModels");
+  syncTableCheckboxes("#apiTable tbody", "toggleAllApiModels");
   renderVendors();
   renderCharts();
-});
+  if (state.paretoFrontier && state.paretoOnly) {
+    renderTable(applyParetoOnlyFilter(DATA.filter(d => isModelVisible(d) && d[state.index] != null), getMainScatterSpec()));
+  }
+  renderApiPage();
+}
 
-document.querySelector("#dataTable tbody")?.addEventListener("change", e => {
-  const cb = e.target;
-  if (!cb.classList || !cb.classList.contains("model-chk")) return;
-  const model = cb.dataset.model;
-  if (cb.checked) state.disabledModels.delete(model);
-  else state.disabledModels.add(model);
-  syncTableCheckboxes();
-  renderVendors();
-  renderCharts();
+function bindTableCheckboxHandlers(tbodySel, headerId) {
+  document.getElementById(headerId)?.addEventListener("change", e => {
+    const checked = e.target.checked;
+    const boxes = document.querySelectorAll(`${tbodySel} input.model-chk`);
+    boxes.forEach(cb => {
+      if (checked) state.disabledModels.delete(cb.dataset.rowKey);
+      else state.disabledModels.add(cb.dataset.rowKey);
+    });
+    onModelToggleUpdate();
+  });
+
+  document.querySelector(tbodySel)?.addEventListener("change", e => {
+    const cb = e.target;
+    if (!cb.classList || !cb.classList.contains("model-chk")) return;
+    const key = cb.dataset.rowKey;
+    if (cb.checked) state.disabledModels.delete(key);
+    else state.disabledModels.add(key);
+    onModelToggleUpdate();
+  });
+}
+
+function bindTableSortHeaders(tableSel, sortState, rerender) {
+  const ths = document.querySelectorAll(`${tableSel} thead th[data-sort]`);
+  if (!ths || !ths.forEach) return;
+  ths.forEach(th => {
+    th.addEventListener("click", () => {
+      const key = th.getAttribute("data-sort");
+      const currentKey = sortState.key || (tableSel === "#apiTable" ? "idx" : state.index);
+      if (currentKey === key) {
+        sortState.key = key;
+        sortState.dir = sortState.dir === "desc" ? "asc" : "desc";
+      } else {
+        sortState.key = key;
+        sortState.dir = (key === "vendor" || key === "model") ? "asc" : "desc";
+      }
+      rerender();
+    });
+  });
+}
+
+bindTableCheckboxHandlers("#dataTable tbody", "toggleAllModels");
+bindTableCheckboxHandlers("#apiTable tbody", "toggleAllApiModels");
+bindTableSortHeaders("#dataTable", state.dataSort, () => {
+  renderTable(applyParetoOnlyFilter(DATA.filter(d => isModelVisible(d) && d[state.index] != null), getMainScatterSpec()));
+});
+bindTableSortHeaders("#apiTable", state.apiSort, () => {
+  renderApiPage();
 });
 
 updateContextualUI();
