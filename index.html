@@ -23325,11 +23325,15 @@ const API_TABLE_SORT_GETTERS = {
   cacheHit: d => d.cacheHit
 };
 
+function hasEiTaskPrice(d) {
+  return d != null && d.costEI != null && Number.isFinite(d.costEI) && d.costEI > 0;
+}
+
 function renderApiTable(items) {
   const tbody = document.querySelector("#apiTable tbody");
   if (!tbody) return;
   const tr = I18N[state.lang];
-  const sorted = sortTableItems(items, state.apiSort, API_TABLE_SORT_GETTERS);
+  const sorted = sortTableItems(items.filter(hasEiTaskPrice), state.apiSort, API_TABLE_SORT_GETTERS);
   tbody.innerHTML = sorted.map(d => {
     const key = getRowKey(d);
     const enabled = !state.disabledModels.has(key);
@@ -23444,7 +23448,7 @@ function renderTable(items) {
     persistent: levelCircleSvg("persistent"),
     max: levelCircleSvg("max")
   };
-  const sorted = sortTableItems(items, state.dataSort, DATA_TABLE_SORT_GETTERS);
+  const sorted = sortTableItems(items.filter(hasEiTaskPrice), state.dataSort, DATA_TABLE_SORT_GETTERS);
   tbody.innerHTML = sorted.map(d => {
     const key = getRowKey(d);
     const enabled = !state.disabledModels.has(key);
