@@ -601,6 +601,7 @@
           <button type="button" data-val="volume" data-i18n="btnVolume">Объем</button>
           <button type="button" data-val="speed" data-i18n="btnSpeed">Скорость</button>
           <button type="button" data-val="tokens" data-i18n="btnTokens">Токены</button>
+          <button type="button" data-val="density" data-i18n="btnDensity">Плотность</button>
           <button type="button" data-val="tokSec" data-i18n="btnTokSec">Токенов в секунду</button>
           <button type="button" data-val="costHour" data-i18n="btnCostSpeed">Стоимость часа</button>
           <button type="button" data-val="hoursDay" data-i18n="btnHoursDay">Часов в день</button>
@@ -21812,6 +21813,7 @@ const I18N = {
     btnVolume: "Объем",
     btnSpeed: "Скорость",
     btnTokens: "Токены",
+    btnDensity: "Плотность",
     btnTokSec: "Токенов в секунду",
     btnCostSpeed: "Стоимость часа",
     btnHoursDay: "Часов в день",
@@ -21858,6 +21860,7 @@ const I18N = {
     xVolume: "Задач/мес",
     xSpeed: "Задач/час",
     xTokens: "Тыс. токенов на задачу (k tok)",
+    xDensity: "Индекс/Токены",
     xTokSec: "Токенов в секунду (tok/s)",
     preparedBy: "Подготовлено:",
     xCostHour: "$/час",
@@ -21870,6 +21873,7 @@ const I18N = {
     tipVol: "Задач/мес",
     tipSpeed: "Задач/час",
     tipTok: "Токенов/задачу",
+    tipDensity: "Плотность",
     tipTokSec: "Токенов/сек",
     tipConc: "Лаконичность",
     tipCostHr: "$/час",
@@ -22011,6 +22015,7 @@ const I18N = {
     btnVolume: "Volume",
     btnSpeed: "Speed",
     btnTokens: "Tokens",
+    btnDensity: "Density",
     btnTokSec: "Tokens/sec",
     btnCostSpeed: "Cost per hour",
     btnHoursDay: "Hours per day",
@@ -22058,6 +22063,7 @@ const I18N = {
     xVolume: "Tasks/mo",
     xSpeed: "Tasks/hr",
     xTokens: "Output tokens per task (k tok)",
+    xDensity: "Index/Tokens",
     xTokSec: "Tokens per second (tok/s)",
     xCostHour: "$/hr",
     xHoursDay: "Hours per day (at 20 working days per month)",
@@ -22069,6 +22075,7 @@ const I18N = {
     tipVol: "Tasks/mo",
     tipSpeed: "Tasks/hr",
     tipTok: "Tokens/task",
+    tipDensity: "Density",
     tipTokSec: "Tokens/sec",
     tipConc: "Conciseness",
     tipCostHr: "$/hr",
@@ -22138,7 +22145,7 @@ const state = {
   paretoOnly: false,  // default: false (include -20% zone); true = strict frontier line only
   urgency: 0.5,       // default: Interactive (0.5)
   session: 0.5,       // default: Long sessions (0.5)
-  logX: { cost: true, volume: true, speed: true, tokens: true, tokSec: true, costHour: true, hoursDay: true, composite: true },
+  logX: { cost: true, volume: true, speed: true, tokens: true, density: true, tokSec: true, costHour: true, hoursDay: true, composite: true },
   matMode: "score",   // default: by index score
   page: "main",       // "main" | "api"
   taskWeight: 0.25,   // w_task (0, 0.25, 0.5, 0.75, 1) -> k = 1 - w_task
@@ -22229,6 +22236,13 @@ function getTokensPerTask(d) {
   if (state.index === "so") tok = d.tokSO;
   else if (state.index === "ei") tok = d.tokEI;
   return tok != null ? tok : null;
+}
+
+function getDensity(d) {
+  const idx = d[state.index];
+  const tok = getTokensPerTask(d);
+  if (idx == null || tok == null || tok <= 0) return null;
+  return idx / tok;
 }
 
 function getTokensPerSec(d) {
@@ -22608,6 +22622,9 @@ function getMainScatterSpec() {
   }
   if (m === "tokens") {
     return { ...base, isLogX: state.logX.tokens, invertX: true, getX: d => getTokensPerTask(d), xFmt: v => formatNum(v) + "k", xLabel: tr.xTokens, onToggleLogX: () => { state.logX.tokens = !state.logX.tokens; renderAll(); } };
+  }
+  if (m === "density") {
+    return { ...base, isLogX: state.logX.density, invertX: false, getX: d => getDensity(d), xLabel: tr.xDensity, onToggleLogX: () => { state.logX.density = !state.logX.density; renderAll(); } };
   }
   if (m === "tokSec") {
     return { ...base, isLogX: state.logX.tokSec, invertX: false, getX: d => getTokensPerSec(d), xLabel: tr.xTokSec, onToggleLogX: () => { state.logX.tokSec = !state.logX.tokSec; renderAll(); } };
@@ -23314,6 +23331,7 @@ function drawScatter(cfg) {
         const tasksMo = getTasksPerMonth(p);
         const tasksHr = getTasksPerHour(p);
         const tokTask = getTokensPerTask(p);
+        const densityVal = getDensity(p);
         const tokSec = getTokensPerSec(p);
         const concVal = getConciseness(p);
         const costHr = getCostPerHour(p);
@@ -23327,6 +23345,7 @@ function drawScatter(cfg) {
           <div class="tip-row"><span>${tr.tipVol}:</span><strong>${tasksMo != null ? (tasksMo >= 100 ? Math.round(tasksMo) : tasksMo.toFixed(1)) : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipSpeed}:</span><strong>${tasksHr != null ? tasksHr.toFixed(1) : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipTok} (${state.index.toUpperCase()}):</span><strong>${tokTask != null ? tokTask.toFixed(0) + "k (" + tr.tipConc + ": " + concVal.toFixed(2) + ")" : "—"}</strong></div>
+          <div class="tip-row"><span>${tr.tipDensity} (${state.index.toUpperCase()}):</span><strong>${densityVal != null ? formatNum(densityVal) : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipTokSec}:</span><strong>${tokSec != null ? tokSec.toFixed(1) + " tok/s" : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipCostHr}:</span><strong>${costHr != null ? "$" + costHr.toFixed(2) : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipHoursDay}:</span><strong>${hrsDay != null ? hrsDay.toFixed(2) : "—"}</strong></div>
