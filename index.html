@@ -21788,7 +21788,7 @@ const I18N = {
 
       <h4>Базовые метрики и допущения</h4>
       <ul>
-        <li><strong>Порог пригодности:</strong> модели с Универсальным индексом ниже <strong>20</strong> считаются непригодными для практической работы и автоматически исключаются с графиков и из таблицы данных (например, <code>Luna 6</code> в режимах <code>NR</code> и <code>low</code>).</li>
+        <li><strong>Порог пригодности:</strong> модели с Универсальным индексом ниже <strong>30</strong> считаются непригодными для практической работы и автоматически исключаются с графиков и из таблицы данных (например, <code>Luna 6</code> в режимах <code>NR</code> и <code>low</code>).</li>
         <li><strong>Единица задачи:</strong> одна тестовая задача из набора Artificial Analysis — в среднем ~650 строк кода (или эквивалентный объем аналитической работы) с учетом правок и повторных прогонов.</li>
         <li><strong>Стоимость задачи:</strong> фактическая цена выполнения (с учетом % попадания в кеш, скидки на чтение и расхода токенов), деленная на мультипликатор тарифа.</li>
         <li><strong>Скорость:</strong> измеряется в <code>задачах/час</code>, а не в <code>tok/s</code> — важен темп закрытия задач, а не скорость печати текста.</li>
@@ -21990,7 +21990,7 @@ const I18N = {
 
       <h4>Core Metrics &amp; Assumptions</h4>
       <ul>
-        <li><strong>Usability threshold:</strong> models with a Universal Index below <strong>20</strong> are treated as unusable for practical work and are excluded from both charts and the raw data table (e.g., <code>Luna 6</code> at <code>NR</code> and <code>low</code>).</li>
+        <li><strong>Usability threshold:</strong> models with a Universal Index below <strong>30</strong> are treated as unusable for practical work and are excluded from both charts and the raw data table (e.g., <code>Luna 6</code> at <code>NR</code> and <code>low</code>).</li>
         <li><strong>Task unit:</strong> one benchmark task from Artificial Analysis — ~650 lines of code (or equivalent analytical work) on average including diffs and iterations.</li>
         <li><strong>Cost per task:</strong> actual task cost (reflecting cache hit rate, cache read discount, and token efficiency) divided by the selected plan multiplier.</li>
         <li><strong>Speed:</strong> measured in <code>tasks/hr</code>, not <code>tok/s</code> — completion throughput matters, not typing speed.</li>
@@ -22140,7 +22140,7 @@ const state = {
   index: "ui",        // default: Universal Index (UI)
   plan: "api",        // default: API
   latestOnly: true,   // default: hide superseded older versions
-  above20: true,      // default: only models with active index >= 20
+  above20: true,      // default: only models with active index >= 30
   paretoFrontier: true, // default: show dashed Pareto frontier + 0.8x Pareto zone and filter to zone
   paretoOnly: false,  // default: false (include -20% zone); true = strict frontier line only
   urgency: 0.5,       // default: Interactive (0.5)
@@ -22579,7 +22579,7 @@ function isBaseVisible(d) {
   return (
     isLevelVisible(d) &&
     (!state.latestOnly || isLatestModel(d)) &&
-    (!state.above20 || (d[state.index] != null && d[state.index] >= 20))
+    (!state.above20 || (d[state.index] != null && d[state.index] >= 30))
   );
 }
 
@@ -22718,8 +22718,8 @@ function renderVendors() {
   above20Btn.type = "button";
   above20Btn.id = "above20Toggle";
   above20Btn.className = "pill-toggle" + (state.above20 ? " on" : "");
-  above20Btn.title = state.lang === "ru" ? "Только модели с индексом >= 20" : "Only models with index >= 20";
-  above20Btn.textContent = ">20";
+  above20Btn.title = state.lang === "ru" ? "Только модели с индексом >= 30" : "Only models with index >= 30";
+  above20Btn.textContent = ">30";
   above20Btn.addEventListener("click", () => {
     state.above20 = !state.above20;
     renderAll();
@@ -22770,7 +22770,7 @@ function renderVendors() {
   let baseEligible = DATA.filter(d =>
     (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
-    (!state.above20 || (d[state.index] != null && d[state.index] >= 20)) &&
+    (!state.above20 || (d[state.index] != null && d[state.index] >= 30)) &&
     d[state.index] != null &&
     isValidScatterPoint(d, spec)
   );
@@ -24036,7 +24036,7 @@ function renderApiPage() {
     state.vendors.has(d.vendor) &&
     (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
-    (!state.above20 || (d[state.index] != null && d[state.index] >= 20)) &&
+    (!state.above20 || (d[state.index] != null && d[state.index] >= 30)) &&
     d[state.index] != null
   );
   const baseItems = isSingleNoLevel ? collapseToSingleLevel(items) : items;
