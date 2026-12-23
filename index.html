@@ -21749,6 +21749,7 @@ const I18N = {
       <ul>
         <li><strong>Зачем нужен Композит:</strong> в реальной работе приходится балансировать сразу три ограничения — бюджет, время ожидания и расход контекста. Вместо переключения трех графиков режим <strong>Композит</strong> сводит их на одну ось X по формуле <code>(Скорость<sup>Срочность</sup> × Лаконичность<sup>Сессии</sup>) / Стоимость</code>. Веса задаются понятными пресетами: <strong>Срочность</strong> (от <code>На ночь</code> — скорость не важна, до <code>На лету</code> — критична каждая секунда) и <strong>Сессии</strong> (от <code>Короткие</code> до <code>Длинные</code> агентские цепочки).</li>
         <li><strong>Почему лаконичность недооценивают:</strong> почти все смотрят на цену и скорость, но игнорируют объем выходных токенов на задачу. Разговорчивая модель забивает контекстное окно в 3–5 раз быстрее. В длинных сессиях это бьет дважды: около 128k токенов контекста у моделей начинает деградировать внимание, а после 256k заметно падает точность следования инструкциям — модель чаще ошибается и «теряет» условия задачи. Кроме того, раздутый контекст удорожает каждый следующий шаг диалога. <strong>Лаконичность</strong> считается как <code>100 / тыс. выходных токенов на задачу</code> (сколько задач помещается в 100k выходных токенов).</li>
+        <li><strong>Плотность (<code>индекс / 1k tok</code>):</strong> отношение активного индекса качества к числу выходных токенов на задачу в тысячах (<code>Индекс / тыс. токенов</code>) — показывает, сколько баллов качества модель выдает на каждую 1 000 выходных токенов.</li>
       </ul>
 
       <h4>Проблема стандартного индекса общего интеллекта и методология Универсального индекса (UI)</h4>
@@ -21788,7 +21789,7 @@ const I18N = {
 
       <h4>Базовые метрики и допущения</h4>
       <ul>
-        <li><strong>Порог пригодности:</strong> модели с Универсальным индексом ниже <strong>30</strong> считаются непригодными для практической работы и автоматически исключаются с графиков и из таблицы данных (например, <code>Luna 6</code> в режимах <code>NR</code> и <code>low</code>).</li>
+        <li><strong>Порог пригодности:</strong> модели с активным индексом не выше <strong>30</strong> (<code>≤ 30</code>) считаются непригодными для практической работы и при включенном фильтре <code>&gt;30</code> исключаются с графиков и из таблиц данных (например, <code>Luna 6</code> в режимах <code>NR</code>, <code>low</code>, <code>medium</code> и <code>high</code>; в <code>xhigh</code> и <code>max</code> индекс выше 30).</li>
         <li><strong>Единица задачи:</strong> одна тестовая задача из набора Artificial Analysis — в среднем ~650 строк кода (или эквивалентный объем аналитической работы) с учетом правок и повторных прогонов.</li>
         <li><strong>Стоимость задачи:</strong> фактическая цена выполнения (с учетом % попадания в кеш, скидки на чтение и расхода токенов), деленная на мультипликатор тарифа.</li>
         <li><strong>Скорость:</strong> измеряется в <code>задачах/час</code>, а не в <code>tok/s</code> — важен темп закрытия задач, а не скорость печати текста.</li>
@@ -21860,7 +21861,7 @@ const I18N = {
     xVolume: "Задач/мес",
     xSpeed: "Задач/час",
     xTokens: "Тыс. токенов на задачу (k tok)",
-    xDensity: "Индекс/Токены",
+    xDensity: "Плотность (индекс / 1k tok)",
     xTokSec: "Токенов в секунду (tok/s)",
     preparedBy: "Подготовлено:",
     xCostHour: "$/час",
@@ -21874,6 +21875,7 @@ const I18N = {
     tipSpeed: "Задач/час",
     tipTok: "Токенов/задачу",
     tipDensity: "Плотность",
+    unitDensity: "индекс / 1k tok",
     tipTokSec: "Токенов/сек",
     tipConc: "Лаконичность",
     tipCostHr: "$/час",
@@ -21951,6 +21953,7 @@ const I18N = {
       <ul>
         <li><strong>Why Composite matters:</strong> real workflows balance three constraints at once — budget, wait time, and context bloat. Instead of juggling three charts, <strong>Composite</strong> combines them on one X-axis via <code>(Speed<sup>Urgency</sup> × Conciseness<sup>Session</sup>) / Cost</code>. Weights are controlled with plain presets: <strong>Urgency</strong> (from <code>Overnight</code> — speed does not matter, to <code>On the fly</code> — every second counts) and <strong>Sessions</strong> (from <code>Short</code> to <code>Long</code> agentic chains).</li>
         <li><strong>Why conciseness is underestimated:</strong> almost everyone compares price and speed, but ignores how many output tokens a model burns per task. A verbose model fills the context window 3–5x faster. In long sessions this hurts twice: attention starts degrading around 128k context tokens, and past 256k instruction-following accuracy drops noticeably — the model loses track of constraints and makes more errors. Bloated context also increases input costs on every subsequent turn. <strong>Conciseness</strong> is <code>100 / thousands of output tokens per task</code> (tasks per 100k output tokens).</li>
+        <li><strong>Density (<code>index / 1k tok</code>):</strong> ratio of the active quality index to output tokens per task in thousands (<code>Index / k tok</code>) — measures how much quality a model delivers per 1,000 output tokens.</li>
       </ul>
 
       <h4>Why the standard Intelligence Index is skewed — and the new Universal Index (UI)</h4>
@@ -21990,7 +21993,7 @@ const I18N = {
 
       <h4>Core Metrics &amp; Assumptions</h4>
       <ul>
-        <li><strong>Usability threshold:</strong> models with a Universal Index below <strong>30</strong> are treated as unusable for practical work and are excluded from both charts and the raw data table (e.g., <code>Luna 6</code> at <code>NR</code> and <code>low</code>).</li>
+        <li><strong>Usability threshold:</strong> models with an active index at or below <strong>30</strong> (<code>≤ 30</code>) are treated as unusable for practical work and, when the <code>&gt;30</code> filter is on, are excluded from charts and data tables (e.g., <code>Luna 6</code> at <code>NR</code>, <code>low</code>, <code>medium</code>, and <code>high</code>; <code>xhigh</code> and <code>max</code> exceed 30).</li>
         <li><strong>Task unit:</strong> one benchmark task from Artificial Analysis — ~650 lines of code (or equivalent analytical work) on average including diffs and iterations.</li>
         <li><strong>Cost per task:</strong> actual task cost (reflecting cache hit rate, cache read discount, and token efficiency) divided by the selected plan multiplier.</li>
         <li><strong>Speed:</strong> measured in <code>tasks/hr</code>, not <code>tok/s</code> — completion throughput matters, not typing speed.</li>
@@ -22063,7 +22066,7 @@ const I18N = {
     xVolume: "Tasks/mo",
     xSpeed: "Tasks/hr",
     xTokens: "Output tokens per task (k tok)",
-    xDensity: "Index/Tokens",
+    xDensity: "Density (index / 1k tok)",
     xTokSec: "Tokens per second (tok/s)",
     xCostHour: "$/hr",
     xHoursDay: "Hours per day (at 20 working days per month)",
@@ -22076,6 +22079,7 @@ const I18N = {
     tipSpeed: "Tasks/hr",
     tipTok: "Tokens/task",
     tipDensity: "Density",
+    unitDensity: "index / 1k tok",
     tipTokSec: "Tokens/sec",
     tipConc: "Conciseness",
     tipCostHr: "$/hr",
@@ -22132,6 +22136,8 @@ const I18N = {
   }
 };
 
+const MIN_INDEX_THRESHOLD = 30;
+
 // State (with user-specified defaults: EI, 100$, Time II, Cost per task EI, Interactive 0.5, Matrix EI vs CO by score)
 const state = {
   lang: "ru",
@@ -22140,7 +22146,7 @@ const state = {
   index: "ui",        // default: Universal Index (UI)
   plan: "api",        // default: API
   latestOnly: true,   // default: hide superseded older versions
-  above20: true,      // default: only models with active index >= 30
+  minIndexThreshold: true, // default: only models with active index > MIN_INDEX_THRESHOLD
   paretoFrontier: true, // default: show dashed Pareto frontier + 0.8x Pareto zone and filter to zone
   paretoOnly: false,  // default: false (include -20% zone); true = strict frontier line only
   urgency: 0.5,       // default: Interactive (0.5)
@@ -22575,11 +22581,15 @@ function isLevelVisible(d) {
   return Boolean(lower && upper);
 }
 
+function passesMinIndexThreshold(d) {
+  return !state.minIndexThreshold || (d[state.index] != null && d[state.index] > MIN_INDEX_THRESHOLD);
+}
+
 function isBaseVisible(d) {
   return (
     isLevelVisible(d) &&
     (!state.latestOnly || isLatestModel(d)) &&
-    (!state.above20 || (d[state.index] != null && d[state.index] >= 30))
+    passesMinIndexThreshold(d)
   );
 }
 
@@ -22714,17 +22724,20 @@ function renderVendors() {
     .sort((a, b) => (b.maxScore - a.maxScore) || (a.idx - b.idx))
     .map(entry => entry.v);
 
-  const above20Btn = document.createElement("button");
-  above20Btn.type = "button";
-  above20Btn.id = "above20Toggle";
-  above20Btn.className = "pill-toggle" + (state.above20 ? " on" : "");
-  above20Btn.title = state.lang === "ru" ? "Только модели с индексом >= 30" : "Only models with index >= 30";
-  above20Btn.textContent = ">30";
-  above20Btn.addEventListener("click", () => {
-    state.above20 = !state.above20;
+  const thresholdBtn = document.createElement("button");
+  thresholdBtn.type = "button";
+  thresholdBtn.id = "thresholdToggle";
+  thresholdBtn.setAttribute("data-testid", "threshold-toggle");
+  thresholdBtn.className = "pill-toggle" + (state.minIndexThreshold ? " on" : "");
+  thresholdBtn.title = state.lang === "ru"
+    ? `Только модели с индексом > ${MIN_INDEX_THRESHOLD}`
+    : `Only models with index > ${MIN_INDEX_THRESHOLD}`;
+  thresholdBtn.textContent = `>${MIN_INDEX_THRESHOLD}`;
+  thresholdBtn.addEventListener("click", () => {
+    state.minIndexThreshold = !state.minIndexThreshold;
     renderAll();
   });
-  bar.appendChild(above20Btn);
+  bar.appendChild(thresholdBtn);
 
   const paretoBtn = document.createElement("button");
   paretoBtn.type = "button";
@@ -22770,7 +22783,7 @@ function renderVendors() {
   let baseEligible = DATA.filter(d =>
     (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
-    (!state.above20 || (d[state.index] != null && d[state.index] >= 30)) &&
+    passesMinIndexThreshold(d) &&
     d[state.index] != null &&
     isValidScatterPoint(d, spec)
   );
@@ -23345,7 +23358,7 @@ function drawScatter(cfg) {
           <div class="tip-row"><span>${tr.tipVol}:</span><strong>${tasksMo != null ? (tasksMo >= 100 ? Math.round(tasksMo) : tasksMo.toFixed(1)) : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipSpeed}:</span><strong>${tasksHr != null ? tasksHr.toFixed(1) : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipTok} (${state.index.toUpperCase()}):</span><strong>${tokTask != null ? tokTask.toFixed(0) + "k (" + tr.tipConc + ": " + concVal.toFixed(2) + ")" : "—"}</strong></div>
-          <div class="tip-row"><span>${tr.tipDensity} (${state.index.toUpperCase()}):</span><strong>${densityVal != null ? formatNum(densityVal) : "—"}</strong></div>
+          <div class="tip-row"><span>${tr.tipDensity} (${state.index.toUpperCase()}):</span><strong>${densityVal != null ? formatNum(densityVal) + " " + tr.unitDensity : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipTokSec}:</span><strong>${tokSec != null ? tokSec.toFixed(1) + " tok/s" : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipCostHr}:</span><strong>${costHr != null ? "$" + costHr.toFixed(2) : "—"}</strong></div>
           <div class="tip-row"><span>${tr.tipHoursDay}:</span><strong>${hrsDay != null ? hrsDay.toFixed(2) : "—"}</strong></div>
@@ -23389,44 +23402,56 @@ function drawScatter(cfg) {
     labelTargets.push({ model: pts[0].model, coords: ptsCoords, lineColor });
   });
 
-  // Place model labels in a second pass aware of all plotted markers and existing labels
+  // Place model labels in a second pass aware of all plotted markers and existing labels.
+  // Prioritize higher-scoring (topmost on Y) models and skip a label only when every nearby
+  // position (<= 28px) would collide with an already-placed label (dots remain hoverable).
+  labelTargets.sort((a, b) => Math.min(...a.coords.map(c => c.y)) - Math.min(...b.coords.map(c => c.y)));
   labelTargets.forEach(({ model: labelText, coords: ptsCoords, lineColor }) => {
     const estW = Math.ceil(labelText.length * (isMobile ? 7.2 : 6.7)) + 4;
     const estH = 14.5;
-    const anchors = [{ ax: ptsCoords[0].x, ay: ptsCoords[0].y, ar: ptsCoords[0].r, anchorPen: 0 }];
-    if (ptsCoords.length > 1) {
-      const last = ptsCoords[ptsCoords.length - 1];
-      anchors.push({ ax: last.x, ay: last.y, ar: last.r, anchorPen: 18 });
-    }
+    const anchors = ptsCoords.map((pt, idx) => ({
+      ax: pt.x,
+      ay: pt.y,
+      ar: pt.r,
+      anchorPen: idx === 0 ? 0 : idx === ptsCoords.length - 1 ? 10 : 6
+    }));
 
-    let best = null;
-    for (const { ax, ay, ar, anchorPen } of anchors) {
+    // Build compact candidate offsets around each anchor keeping box-to-center distance <= 28px.
+    const buildOffsets = ar => {
       const gx = ar + 4.5;
-      const gxWide = ar + 8;
-      const offsets = [
+      const out = [
         [-gx, 4, "end", 0],
         [gx, 4, "start", 1.5],
-        [-gxWide, 4, "end", 2.5],
-        [gxWide, 4, "start", 3],
+        [-gx - 4, 4, "end", 2.5],
+        [gx + 4, 4, "start", 3],
         [-gx, -8, "end", 4],
         [gx, -8, "start", 4.5],
         [-gx, 16, "end", 4],
         [gx, 16, "start", 4.5],
-        [0, -(ar + 5), "middle", 5.5],
-        [0, ar + 13, "middle", 5.5],
-        [0, -(ar + 8), "middle", 6.5],
-        [0, ar + 16, "middle", 6.5],
-        [-(gx + 6), -16, "end", 10],
-        [gx + 6, -16, "start", 10],
-        [-(gx + 6), 24, "end", 10],
-        [gx + 6, 24, "start", 10],
-        [0, -(ar + 17), "middle", 12],
-        [0, ar + 25, "middle", 12],
-        [-(gx + 10), -26, "end", 18],
-        [gx + 10, -26, "start", 18],
-        [-(gx + 10), 34, "end", 18],
-        [gx + 10, 34, "start", 18]
+        [0, -(ar + 5), "middle", 5],
+        [0, ar + 13, "middle", 5],
+        [0, -(ar + 11), "middle", 6],
+        [0, ar + 19, "middle", 6],
       ];
+      for (const yOff of [-22, -16, -12, -4, 0, 8, 12, 20, 26, 30]) {
+        out.push([-gx, yOff, "end", 7 + Math.abs(yOff - 4) * 0.15]);
+        out.push([gx, yOff, "start", 7.5 + Math.abs(yOff - 4) * 0.15]);
+      }
+      for (const yOff of [-25, -18, 22, 29]) {
+        out.push([0, yOff, "middle", 9 + Math.abs(yOff - 4) * 0.15]);
+      }
+      for (const xGap of [11, 17, 23]) {
+        for (const yOff of [-14, -4, 4, 14, 24]) {
+          out.push([-xGap, yOff, "end", 11 + xGap * 0.25 + Math.abs(yOff - 4) * 0.1]);
+          out.push([xGap, yOff, "start", 11.5 + xGap * 0.25 + Math.abs(yOff - 4) * 0.1]);
+        }
+      }
+      return out;
+    };
+
+    let best = null;
+    for (const { ax, ay, ar, anchorPen } of anchors) {
+      const offsets = buildOffsets(ar);
       for (const [dx, dy, anchor, pref] of offsets) {
         const lx = ax + dx;
         const ly = ay + dy;
@@ -23434,8 +23459,12 @@ function drawScatter(cfg) {
         const bx2 = bx1 + estW;
         const by1 = ly - 11.5;
         const by2 = by1 + estH;
+        const cx = Math.max(bx1, Math.min(ax, bx2));
+        const cy = Math.max(by1, Math.min(ay, by2));
+        const anchorDist = Math.hypot(ax - cx, ay - cy);
+        if (anchorDist > 28) continue;
 
-        let score = Math.hypot(dx, dy - 4) * 0.4 + pref + anchorPen;
+        let score = anchorDist * 0.45 + pref + anchorPen;
         if (bx1 < pad.left + 2 || bx2 > pad.left + plotW - 2 || by1 < pad.top + 2 || by2 > pad.top + plotH - 2) {
           score += 50000;
         }
@@ -23458,8 +23487,10 @@ function drawScatter(cfg) {
           best = { score, lx, ly, anchor, bx1, by1, bx2, by2, ax, ay, ar };
         }
       }
-      if (best && best.score < 1000) break;
+      if (best && best.score < 500) break;
     }
+
+    if (!best || best.score >= 10000) return;
 
     placedLabels.push({ x: best.bx1, y: best.by1, w: estW, h: estH });
 
@@ -24036,7 +24067,7 @@ function renderApiPage() {
     state.vendors.has(d.vendor) &&
     (isSingleNoLevel || isLevelVisible(d)) &&
     (!state.latestOnly || isLatestModel(d)) &&
-    (!state.above20 || (d[state.index] != null && d[state.index] >= 30)) &&
+    passesMinIndexThreshold(d) &&
     d[state.index] != null
   );
   const baseItems = isSingleNoLevel ? collapseToSingleLevel(items) : items;
