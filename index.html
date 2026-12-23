@@ -21789,7 +21789,7 @@ const I18N = {
 
       <h4>Базовые метрики и допущения</h4>
       <ul>
-        <li><strong>Порог пригодности:</strong> модели с активным индексом не выше <strong>30</strong> (<code>≤ 30</code>) считаются непригодными для практической работы и при включенном фильтре <code>&gt;30</code> исключаются с графиков и из таблиц данных (например, <code>Luna 6</code> в режимах <code>NR</code>, <code>low</code>, <code>medium</code> и <code>high</code>; в <code>xhigh</code> и <code>max</code> индекс выше 30).</li>
+        <li><strong>Порог пригодности:</strong> модели с активным индексом не выше <strong>35</strong> (<code>≤ 35</code>) считаются непригодными для практической работы и при включенном фильтре <code>&gt;35</code> исключаются с графиков и из таблиц данных (например, <code>Luna 6</code> в режимах <code>NR</code>, <code>low</code>, <code>medium</code> и <code>high</code>; в <code>xhigh</code> и <code>max</code> индекс выше 35).</li>
         <li><strong>Единица задачи:</strong> одна тестовая задача из набора Artificial Analysis — в среднем ~650 строк кода (или эквивалентный объем аналитической работы) с учетом правок и повторных прогонов.</li>
         <li><strong>Стоимость задачи:</strong> фактическая цена выполнения (с учетом % попадания в кеш, скидки на чтение и расхода токенов), деленная на мультипликатор тарифа.</li>
         <li><strong>Скорость:</strong> измеряется в <code>задачах/час</code>, а не в <code>tok/s</code> — важен темп закрытия задач, а не скорость печати текста.</li>
@@ -21993,7 +21993,7 @@ const I18N = {
 
       <h4>Core Metrics &amp; Assumptions</h4>
       <ul>
-        <li><strong>Usability threshold:</strong> models with an active index at or below <strong>30</strong> (<code>≤ 30</code>) are treated as unusable for practical work and, when the <code>&gt;30</code> filter is on, are excluded from charts and data tables (e.g., <code>Luna 6</code> at <code>NR</code>, <code>low</code>, <code>medium</code>, and <code>high</code>; <code>xhigh</code> and <code>max</code> exceed 30).</li>
+        <li><strong>Usability threshold:</strong> models with an active index at or below <strong>35</strong> (<code>≤ 35</code>) are treated as unusable for practical work and, when the <code>&gt;35</code> filter is on, are excluded from charts and data tables (e.g., <code>Luna 6</code> at <code>NR</code>, <code>low</code>, <code>medium</code>, and <code>high</code>; <code>xhigh</code> and <code>max</code> exceed 35).</li>
         <li><strong>Task unit:</strong> one benchmark task from Artificial Analysis — ~650 lines of code (or equivalent analytical work) on average including diffs and iterations.</li>
         <li><strong>Cost per task:</strong> actual task cost (reflecting cache hit rate, cache read discount, and token efficiency) divided by the selected plan multiplier.</li>
         <li><strong>Speed:</strong> measured in <code>tasks/hr</code>, not <code>tok/s</code> — completion throughput matters, not typing speed.</li>
@@ -22136,7 +22136,7 @@ const I18N = {
   }
 };
 
-const MIN_INDEX_THRESHOLD = 30;
+const MIN_INDEX_THRESHOLD = 35;
 
 // State (with user-specified defaults: EI, 100$, Time II, Cost per task EI, Interactive 0.5, Matrix EI vs CO by score)
 const state = {
